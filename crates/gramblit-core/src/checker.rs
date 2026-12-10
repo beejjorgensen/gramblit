@@ -1,6 +1,8 @@
 //! `Checker`: compile once, then check many buffers. Wires the pipeline stages together
 //! (see `docs/architecture.md` § Pipeline).
 
+use std::cell::RefCell;
+
 use crate::config::ResolvedConfig;
 use crate::config::select;
 use crate::diagnostic::{Diagnostic, Severity, sort_and_dedup};
@@ -11,8 +13,9 @@ use crate::lexicon::disambig::{self, Disambiguation};
 use crate::lexicon::tag::tag_sentence;
 use crate::markup::{self, InputFormat, LatexCommands};
 use crate::rules::pattern::{TokenView, Tokens};
-use crate::rules::run::{Env, pattern_diagnostics, regex_diagnostics};
+use crate::rules::run::{Env, Spell, pattern_diagnostics, regex_diagnostics};
 use crate::rules::{Example, Rule, RuleInfo, RuleSet, TestFailure, examples};
+use crate::spell::{Dictionary, LexiconSpeller, SpellChecker};
 use crate::text::{self, Abbreviations};
 
 /// Holds compiled rules, the lexicon, and settings. `check` is cheap and takes `&self`.
@@ -25,6 +28,18 @@ pub struct Checker {
     lexicon: Lexicon,
     abbrevs: Abbreviations,
     latex: LatexCommands,
+    dictionary: Dictionary,
+}
+
+/// What [`Checker::check_full`] found.
+#[derive(Debug, Default)]
+pub struct Report {
+    /// Sorted, deduplicated, and filtered by severity.
+    pub diagnostics: Vec<Diagnostic>,
+    /// Problems with inline directives.
+    pub warnings: Vec<Warning>,
+    /// Why the spell checker failed, if it did. Spelling stopped at that point.
+    pub spell_error: Option<String>,
 }
 
 impl Checker {
@@ -40,6 +55,10 @@ impl Checker {
             abbrevs.add(list);
         }
         let selection = select::apply(cfg, &mut rules.rules)?;
+        let mut dictionary = Dictionary::default();
+        for words in &cfg.words {
+            dictionary.add(words);
+        }
         let mut latex = LatexCommands::bundled();
         for more in cfg.layers.iter().filter_map(|l| l.settings.latex.as_ref()) {
             latex.extend(more);
@@ -52,24 +71,38 @@ impl Checker {
             lexicon,
             abbrevs,
             latex,
+            dictionary,
         })
     }
 
     /// Diagnostics for `src`, sorted and deduplicated, with spans into `src`.
     /// Diagnostics below the configured minimum severity are left out.
     pub fn check(&self, src: &str, format: InputFormat) -> Vec<Diagnostic> {
-        self.check_with_warnings(src, format).0
+        self.check_full(src, format, None).diagnostics
     }
 
-    /// Like [`Checker::check`], plus warnings about the document's inline directives.
-    pub fn check_with_warnings(
+    /// Like [`Checker::check`], with spell checking when `spell` is given and the
+    /// `spelling` rule is on, plus warnings about the document's inline directives.
+    pub fn check_full(
         &self,
         src: &str,
         format: InputFormat,
-    ) -> (Vec<Diagnostic>, Vec<Warning>) {
-        let (mut out, warnings) = self.check_with(src, format, &|i| self.enabled[i]);
-        out.retain(|d| d.severity <= self.min_severity);
-        (out, warnings)
+        spell: Option<&mut dyn SpellChecker>,
+    ) -> Report {
+        let mut report = self.check_with(src, format, &|i| self.enabled[i], spell);
+        report
+            .diagnostics
+            .retain(|d| d.severity <= self.min_severity);
+        report
+    }
+
+    /// Whether the `spelling` rule could run: it's loaded and enabled. (A directive can
+    /// still turn it on in one document.)
+    pub fn wants_spelling(&self) -> bool {
+        self.rules
+            .iter()
+            .zip(&self.enabled)
+            .any(|(r, on)| *on && r.info.id == "spelling")
     }
 
     /// Every loaded rule, with overrides applied, and whether it's enabled.
@@ -95,7 +128,9 @@ impl Checker {
     pub fn test_rules(&self) -> Vec<TestFailure> {
         let mut failures = disambig::run_examples(&self.disambig, |text| self.tokens(text));
         failures.extend(examples::run(&self.rules, |i, text| {
-            self.check_with(text, InputFormat::Text, &|j| j == i).0
+            let mut speller = LexiconSpeller(&self.lexicon);
+            self.check_with(text, InputFormat::Text, &|j| j == i, Some(&mut speller))
+                .diagnostics
         }));
         failures
     }
@@ -122,12 +157,21 @@ impl Checker {
         src: &str,
         format: InputFormat,
         on: &dyn Fn(usize) -> bool,
-    ) -> (Vec<Diagnostic>, Vec<Warning>) {
+        speller: Option<&mut dyn SpellChecker>,
+    ) -> Report {
         let prose = markup::filter(src, format, &self.latex);
         let directives = directives::resolve(&prose.directives, &self.rules);
+        let spell = speller.map(|checker| {
+            RefCell::new(Spell {
+                checker,
+                dict: &self.dictionary,
+                error: None,
+            })
+        });
         let env = Env {
             prose: &prose,
             lexicon: &self.lexicon,
+            spell: spell.as_ref(),
         };
         let active: Vec<&Rule> = self
             .rules
@@ -155,7 +199,12 @@ impl Checker {
         }
         directives.filter(src, &self.rules, on, &mut out);
         sort_and_dedup(&mut out);
-        (out, directives.warnings)
+        let spell_error = spell.as_ref().and_then(|s| s.borrow_mut().error.take());
+        Report {
+            diagnostics: out,
+            warnings: directives.warnings,
+            spell_error,
+        }
     }
 }
 
@@ -318,7 +367,11 @@ mod tests {
     fn directives_can_enable_off_rules_and_warn_about_unknown_names() {
         let c = bundled();
         let src = "It is very fine.\ngramblit: enable weasel-words, nope\nIt is very fine.\n";
-        let (diags, warnings) = c.check_with_warnings(src, InputFormat::Text);
+        let Report {
+            diagnostics: diags,
+            warnings,
+            ..
+        } = c.check_full(src, InputFormat::Text, None);
         let rules: Vec<&str> = diags.iter().map(|d| d.rule.as_str()).collect();
         assert_eq!(rules, ["weasel-words"]);
         assert!(diags[0].span.start > 17);
@@ -344,5 +397,82 @@ mod tests {
             rules,
             [("sentence-capital".to_owned(), md.find("then").unwrap())]
         );
+    }
+
+    /// Flags the words it's told to, at character offsets, and records each line.
+    struct Fake {
+        bad: &'static [&'static str],
+        lines: Vec<String>,
+    }
+
+    impl SpellChecker for Fake {
+        fn check_line(&mut self, line: &str) -> Result<Vec<crate::spell::Misspelling>, String> {
+            self.lines.push(line.to_owned());
+            let mut out = Vec::new();
+            for w in self.bad {
+                if let Some(b) = line.find(w) {
+                    out.push(crate::spell::Misspelling {
+                        offset: line[..b].chars().count(),
+                        word: (*w).to_owned(),
+                        suggestions: vec!["fixed".into()],
+                    });
+                }
+            }
+            Ok(out)
+        }
+    }
+
+    #[test]
+    fn spelling_pads_skipped_words_and_maps_offsets_back() {
+        let mut words = ResolvedConfig::default();
+        words.words.push("Gramblit\n".into());
+        let c = Checker::new(
+            &words,
+            RuleSetBuilder::bundled().build(),
+            LexiconBuilder::bundled().build(),
+        )
+        .unwrap();
+        let src = "# Café\n\nGramblit uses `snake_case` and fooBar; teh end.\n";
+        let mut fake = Fake {
+            bad: &["teh", "Café"],
+            lines: Vec::new(),
+        };
+        let r = c.check_full(src, InputFormat::Markdown, Some(&mut fake));
+        assert_eq!(fake.lines, ["Café", "         uses   and         teh end "]);
+        let spelled: Vec<(&str, &str)> = r
+            .diagnostics
+            .iter()
+            .filter(|d| d.rule == "spelling")
+            .map(|d| (&src[d.span.start..d.span.end], d.message.as_str()))
+            .collect();
+        assert_eq!(
+            spelled,
+            [
+                ("Café", "Unknown word \"Café\"."),
+                ("teh", "Unknown word \"teh\".")
+            ]
+        );
+        assert_eq!(
+            r.diagnostics
+                .iter()
+                .find(|d| d.rule == "spelling")
+                .unwrap()
+                .suggestions[0]
+                .replacement,
+            "Fixed",
+            "the suggestion takes the word's capital"
+        );
+    }
+
+    #[test]
+    fn spelling_errors_stop_spelling_and_are_reported() {
+        struct Broken;
+        impl SpellChecker for Broken {
+            fn check_line(&mut self, _: &str) -> Result<Vec<crate::spell::Misspelling>, String> {
+                Err("gone".into())
+            }
+        }
+        let r = bundled().check_full("One. Two.", InputFormat::Text, Some(&mut Broken));
+        assert_eq!(r.spell_error.as_deref(), Some("gone"));
     }
 }

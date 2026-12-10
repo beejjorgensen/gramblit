@@ -1,5 +1,6 @@
 //! Running a rule's matchers and turning matches into diagnostics.
 
+use std::cell::RefCell;
 use std::ops::Range;
 
 use super::pattern::{Match, Tokens};
@@ -8,11 +9,21 @@ use super::{Alternative, Matcher, Rule, Variant, regex};
 use crate::diagnostic::{Diagnostic, Suggestion};
 use crate::lexicon::Lexicon;
 use crate::markup::Prose;
+use crate::spell::{self, Dictionary, SpellChecker};
 
 /// What every match needs to become a diagnostic.
 pub(crate) struct Env<'a> {
     pub(crate) prose: &'a Prose,
     pub(crate) lexicon: &'a Lexicon,
+    /// The spell checker for the `spelling` builtin, if there is one.
+    pub(crate) spell: Option<&'a RefCell<Spell<'a>>>,
+}
+
+/// A spell checker, the personal words, and the first error, after which it isn't called.
+pub(crate) struct Spell<'a> {
+    pub(crate) checker: &'a mut dyn SpellChecker,
+    pub(crate) dict: &'a Dictionary,
+    pub(crate) error: Option<String>,
 }
 
 /// Diagnostics from `rule`'s regex variants over the paragraph at prose `para`.
@@ -102,7 +113,12 @@ fn builtin_diagnostics(
         let Matcher::Builtin(b) = &v.matcher else {
             continue;
         };
-        for hit in (b.run)(toks, &env.prose.text, &rule.info.params) {
+        let hits = if b.name == "spelling" {
+            spelling_hits(toks, env)
+        } else {
+            (b.run)(toks, &env.prose.text, &rule.info.params)
+        };
+        for hit in hits {
             let span = toks.prose_range(hit.tokens.clone());
             let groups = [&env.prose.text[span.clone()]];
             let mut names = hit.names.clone();
@@ -115,6 +131,28 @@ fn builtin_diagnostics(
                 widen: false,
             };
             out.push(emit(rule, v, &h, env));
+        }
+    }
+}
+
+fn spelling_hits(toks: &Tokens, env: &Env) -> Vec<super::builtin::Hit> {
+    let Some(cell) = env.spell else {
+        return Vec::new();
+    };
+    let mut spell = cell.borrow_mut();
+    if spell.error.is_some() {
+        return Vec::new();
+    }
+    let Spell {
+        checker,
+        dict,
+        error,
+    } = &mut *spell;
+    match spell::sentence_hits(toks, &env.prose.text, dict, &mut **checker) {
+        Ok(hits) => hits,
+        Err(e) => {
+            *error = Some(e);
+            Vec::new()
         }
     }
 }

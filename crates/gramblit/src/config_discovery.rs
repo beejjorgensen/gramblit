@@ -21,6 +21,7 @@ pub(crate) struct UserFiles {
     pub(crate) config: Option<Source>,
     pub(crate) rules: Vec<Source>,
     pub(crate) lexicon: Option<Source>,
+    pub(crate) dictionary: Option<Source>,
     pub(crate) abbreviations: Option<Source>,
 }
 
@@ -54,6 +55,7 @@ pub(crate) fn user_files(config: Option<&Path>, skip_conf: bool) -> Result<UserF
     };
     if let Some(dir) = &conf {
         files.lexicon = keep(read_optional(&dir.join("lexicon.txt")));
+        files.dictionary = keep(read_optional(&dir.join("dictionary.txt")));
         files.abbreviations = keep(read_optional(&dir.join("abbreviations.txt")));
         match sorted_dir(&dir.join("rules.d"), "toml") {
             Ok(paths) => files.rules.extend(
@@ -68,6 +70,24 @@ pub(crate) fn user_files(config: Option<&Path>, skip_conf: bool) -> Result<UserF
         Ok(files)
     } else {
         Err(errors)
+    }
+}
+
+/// A word-list path from a config layer: `~/` is the home directory, and a relative path
+/// is relative to the config file's directory (or the current one, for the command line).
+pub(crate) fn dictionary_path(path: &str, source: &str) -> PathBuf {
+    if let Some(rest) = path.strip_prefix("~/")
+        && let Some(home) = env::var_os("HOME")
+    {
+        return Path::new(&home).join(rest);
+    }
+    let p = Path::new(path);
+    let base = Path::new(source)
+        .parent()
+        .filter(|_| Path::new(source).is_file());
+    match base {
+        Some(dir) if p.is_relative() => dir.join(p),
+        _ => p.to_path_buf(),
     }
 }
 

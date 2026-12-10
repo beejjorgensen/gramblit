@@ -34,6 +34,7 @@ fn run(root: &Path, args: &[&str], env: &[(&str, &str)]) -> (i32, String, String
     ] {
         cmd.env_remove(var);
     }
+    cmd.env("GRAMBLIT_SPELL_BACKEND", "none");
     cmd.envs(env.iter().copied()).stdin(Stdio::null());
     let out = cmd.output().unwrap();
     let text = |b: Vec<u8>| String::from_utf8(b).unwrap();

@@ -100,6 +100,8 @@ pub struct ResolvedConfig {
     pub layers: Vec<Layer>,
     /// Extra abbreviation files' contents, in `abbreviations.txt` format.
     pub abbreviations: Vec<String>,
+    /// Personal word lists' contents: one word per line, `#` starts a comment.
+    pub words: Vec<String>,
 }
 
 impl ResolvedConfig {

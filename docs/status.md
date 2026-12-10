@@ -18,16 +18,14 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 5. Disambiguation rules ([text-model.md](text-model.md#disambiguation-rules))
 - [x] 6. Starter rule set, builtins, catalog test ([rule-catalog.md](rule-catalog.md))
 - [x] 7. Config resolution, profiles, discovery, `--check-config`, `--print-config` ([config.md](config.md))
-- [x] 8. The rest of the CLI switches and exit codes ([cli.md](cli.md)), except the spelling switches (stage 11) and `--diff`/`--write` (stage 12)
+- [x] 8. The rest of the CLI switches and exit codes ([cli.md](cli.md)), except `--diff`/`--write` (stage 12)
 - [x] 9. Inline directives ([config.md](config.md#inline-directives))
 - [x] 10. Markup filters: markdown, html, latex ([architecture.md](architecture.md#markup-filters))
-- [ ] 11. Spelling backend ([spelling.md](spelling.md))
+- [x] 11. Spelling backend ([spelling.md](spelling.md))
 - [ ] 12. `--diff` / `--write` ([cli.md](cli.md#fixing))
 - [ ] 13. Lexicon generator from Moby POS and WordNet (`tools/`)
 - [ ] 14. Golden tests for every format, and the performance targets ([architecture.md](architecture.md#performance-targets))
 
 ## Open to-dos
 
-- Add `hunspell hunspell-en-us` (Debian packages) to `.devcontainer/Dockerfile` before the spelling work starts.
-- Settle these spec gaps when their stage arrives, and log each in `decisions.md`:
-  - `spelling` needs `bad`/`good` examples, but `--test-rules` has no backend. Use a fake checker or exempt it.
+None right now.

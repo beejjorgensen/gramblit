@@ -103,6 +103,7 @@ impl Setup {
         let mut layers = Vec::new();
         let mut rule_files: Vec<Source> = self.user.rules.clone();
         let mut lexicons: Vec<Source> = self.user.lexicon.iter().cloned().collect();
+        let mut words: Vec<Source> = self.user.dictionary.iter().cloned().collect();
 
         if let (Some(c), Some(s)) = (&self.user.config, &self.user_settings) {
             layers.push(Layer {
@@ -130,6 +131,7 @@ impl Setup {
                         };
                         read(&p.rules, &mut rule_files);
                         read(&p.lexicon, &mut lexicons);
+                        read(&p.dictionary, &mut words);
                     }
                     layers.push(Layer {
                         source: name,
@@ -147,6 +149,14 @@ impl Setup {
             settings: self.cli.clone(),
         });
         rule_files.extend(self.extra_rules.iter().cloned());
+        for layer in &layers {
+            for d in &layer.settings.dictionaries {
+                match disc::read_required(&disc::dictionary_path(d, &layer.source)) {
+                    Ok(src) => words.push(src),
+                    Err(e) => errors.push(format!("{e} (from {})", layer.source)),
+                }
+            }
+        }
 
         let (rules, rule_errors) = self.rules(&rule_files);
         errors.extend(rule_errors);
@@ -164,6 +174,7 @@ impl Setup {
                 .iter()
                 .map(|a| a.text.clone())
                 .collect(),
+            words: words.into_iter().map(|w| w.text).collect(),
         };
         if !errors.is_empty() {
             return Err(errors);

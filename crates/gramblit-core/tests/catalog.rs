@@ -5,9 +5,6 @@ use std::collections::BTreeMap;
 
 use gramblit_core::RuleSetBuilder;
 
-/// Catalog rules that aren't bundled yet, with the stage that adds them.
-const PENDING: &[(&str, &str)] = &[("spelling", "stage 11: spelling backend")];
-
 type Row = (String, String, bool);
 
 /// `id → (category, severity, on by default)` from the catalog's two tables.
@@ -39,13 +36,7 @@ fn catalog() -> BTreeMap<String, Row> {
 
 #[test]
 fn catalog_matches_bundled_rules() {
-    let mut want = catalog();
-    for (id, _) in PENDING {
-        assert!(
-            want.remove(*id).is_some(),
-            "{id} is pending but not in the catalog"
-        );
-    }
+    let want = catalog();
     let got: BTreeMap<String, Row> = RuleSetBuilder::bundled()
         .build()
         .infos()

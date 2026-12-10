@@ -14,9 +14,10 @@ mod lexicon;
 mod lines;
 mod markup;
 mod rules;
+mod spell;
 mod text;
 
-pub use checker::Checker;
+pub use checker::{Checker, Report};
 pub use config::{
     Layer, Override, Pos, Profile, ProjectFiles, ResolvedConfig, Select, Settings, parse_config,
 };
@@ -28,3 +29,4 @@ pub use lexicon::{Lexicon, LexiconBuilder};
 pub use lines::LineIndex;
 pub use markup::{InputFormat, LatexCommands};
 pub use rules::{Example, RuleSet, RuleSetBuilder, TestFailure};
+pub use spell::{Misspelling, SpellChecker};

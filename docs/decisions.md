@@ -115,3 +115,13 @@ Why: removing inline code entirely left double spaces and broken sentences ("Run
 Lowercase list items and table cells are normal style, not errors.
 `html5ever` builds a tree that doesn't keep byte offsets for text, and a tag stripper does.
 Docs: architecture.md (markup filters), config.md (schema).
+
+## 2026-12-10: Spelling details settled in stage 11
+
+Decision: `--test-rules` runs `spelling`'s examples against the Gramblit lexicon instead of a backend.
+Gramblit sends the backend one sentence per line, not one prose line, and starts it only when a sentence has a word to check.
+`camelCase` means a lowercase first letter, so `GitHub` goes to the backend.
+Why: every bundled rule needs examples, and they must pass on machines without hunspell.
+Sentences are the unit the rest of the checker works in, so a misspelling maps straight to a token.
+Words like `GitHub` and `PayPal` are names that personal dictionaries are meant to settle, as the case rule's own example shows.
+Docs: spelling.md (backend selection, protocol, what gets checked).

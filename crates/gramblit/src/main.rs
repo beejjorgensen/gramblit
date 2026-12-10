@@ -8,6 +8,7 @@ mod output;
 mod print_config;
 mod run;
 mod setup;
+mod spell_process;
 mod stats;
 
 use std::process::ExitCode;

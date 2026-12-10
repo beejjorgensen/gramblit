@@ -1083,6 +1083,8 @@ dog	dog	NN
 dogs	dog	NNS
 cat	cat	NN
 cats	cat	NNS
+mat	mat	NN
+mats	mat	NNS
 door	door	NN
 doors	door	NNS
 school	school	NN

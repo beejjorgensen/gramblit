@@ -23,3 +23,15 @@ examples = [
   { good = "He said that that was fine." },
   { good = "It was the best." },
 ]
+
+[[rule]]
+id = "spelling"
+category = "typo"
+severity = "error"
+message = "Unknown word \"{0}\"."
+description = "Words the system spell checker (hunspell or aspell) doesn't know. See docs/spelling.md. Add your own words to a personal dictionary. In --test-rules, a word counts as known if it's in the Gramblit lexicon."
+builtin = "spelling"
+examples = [
+  { bad = "The cat was asleeep." },
+  { good = "The cat was on the mat." },
+]

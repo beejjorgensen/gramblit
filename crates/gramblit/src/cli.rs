@@ -40,6 +40,22 @@ pub(crate) struct Args {
     #[arg(long, value_name = "ID.PARAM=VALUE")]
     pub(crate) set: Vec<String>,
 
+    /// Turn spell checking on (the same as `-e spelling`).
+    #[arg(long)]
+    pub(crate) spell: bool,
+    /// Turn spell checking off (the same as `-d spelling`).
+    #[arg(long)]
+    pub(crate) no_spell: bool,
+    /// Spell checker: auto, hunspell, aspell, or none.
+    #[arg(long, value_name = "B", value_parser = ["auto", "hunspell", "aspell", "none"])]
+    pub(crate) spell_backend: Option<String>,
+    /// Dictionary language for the spell checker [default: en_US]
+    #[arg(long, value_name = "LANG")]
+    pub(crate) lang: Option<String>,
+    /// Extra personal word list (repeatable).
+    #[arg(long, value_name = "FILE")]
+    pub(crate) dict: Vec<String>,
+
     /// Load an extra rule file after all others (repeatable).
     #[arg(short = 'r', long, value_name = "FILE")]
     pub(crate) rules: Vec<PathBuf>,
@@ -156,9 +172,20 @@ pub(crate) fn parse() -> (Args, Vec<Select>) {
 
 fn selection_steps(m: &ArgMatches) -> Vec<Select> {
     let mut indexed: Vec<(usize, &str, &String)> = Vec::new();
+    let spelling = "spelling".to_owned();
     for id in ["enable", "disable", "only"] {
         if let (Some(vals), Some(idx)) = (m.get_many::<String>(id), m.indices_of(id)) {
             indexed.extend(idx.zip(vals).map(|(i, v)| (i, id, v)));
+        }
+    }
+    for (flag, id) in [("spell", "enable"), ("no_spell", "disable")] {
+        if m.get_flag(flag) {
+            indexed.extend(
+                m.indices_of(flag)
+                    .into_iter()
+                    .flatten()
+                    .map(|i| (i, id, &spelling)),
+            );
         }
     }
     indexed.sort_by_key(|(i, _, _)| *i);
@@ -201,6 +228,9 @@ pub(crate) fn settings(args: &Args, steps: Vec<Select>) -> Result<Settings, Stri
             .color
             .map(|c| c.to_possible_value().unwrap().get_name().to_owned()),
         max_suggestions: args.max_suggestions,
+        spell_backend: args.spell_backend.clone(),
+        spell_lang: args.lang.clone(),
+        dictionaries: args.dict.clone(),
         select: steps,
         overrides,
         ..Settings::default()

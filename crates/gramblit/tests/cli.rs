@@ -31,6 +31,7 @@ fn run(args: &[&str], stdin: &str) -> (i32, String, String) {
         .env_remove("GRAMBLIT_CONFIG")
         .env_remove("GRAMBLIT_PROFILE")
         .env_remove("GRAMBLIT_FORMAT")
+        .env("GRAMBLIT_SPELL_BACKEND", "none")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

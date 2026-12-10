@@ -9,7 +9,7 @@ Both speak the ispell pipe protocol (`-a`), which keeps the integration small an
 | `--spell-backend` | Behavior |
 |---|---|
 | `auto` (default) | Look for `hunspell` on `PATH`, then `aspell`. Use the first one found. |
-| `hunspell` | Run `hunspell -a -d <lang>` |
+| `hunspell` | Run `hunspell -a -i utf-8 -d <lang>` |
 | `aspell` | Run `aspell -a --lang=<lang> --encoding=utf-8` |
 | `none` | No spell checking |
 
@@ -17,6 +17,9 @@ Both speak the ispell pipe protocol (`-a`), which keeps the integration small an
 * If no backend is found, or the one chosen fails to start, or its dictionary is missing, Gramblit prints **one** warning to stderr (`gramblit: spelling disabled: …`) and keeps going without spell checking.
   That doesn't change the exit code.
 * If spelling is turned off (`--no-spell`, `-d spelling`, a profile, or config), no process is started.
+  The process starts when the first sentence with a word to check comes along.
+* `--test-rules` never starts a backend.
+  For `spelling`'s examples, a word counts as known if it's in the Gramblit lexicon, so the examples give the same result on every machine.
 
 ## Protocol
 
@@ -24,12 +27,13 @@ There's one long-running child process per Gramblit invocation.
 
 1. Read the banner line the backend prints when it starts.
 2. Send `!` to put it in terse mode, so it only reports misspellings.
-3. For each prose line, send `^` + the line, with spell-ignored tokens replaced by spaces of the same width.
+3. For each sentence, send `^` + the sentence on one line, with every character that isn't part of a word to check replaced by a space.
    The `^` prefix stops the backend from reading the line as a command, and the padding keeps offsets lined up.
 4. Read responses until a blank line comes back:
    * `& word count offset: s1, s2, …` → misspelled, with suggestions
    * `# word offset` → misspelled, no suggestions
-5. Turn the offsets (counted in characters, minus 1 for the `^`) back into byte spans in the source using the prose offset map.
+5. Turn the offsets (minus 1 for the `^`) back into byte spans in the source using the prose offset map.
+   Offsets are read as characters, then as bytes, and the reported word must be at that place; failing both, its first occurrence in the line is used.
 
 The child process is behind a `SpellChecker` trait (see [architecture.md](architecture.md)), so that tests can use a fake, and so that a future editor server can keep one process alive across checks.
 
@@ -40,8 +44,10 @@ These are skipped:
 
 * Anything the markup filter removes (code, math, tags, URLs in link targets, etc.)
 * Opaque tokens: URLs, email addresses, `@handles`, paths
-* Tokens that look like code: `camelCase`, `snake_case`, `ALLCAPS123`, tokens containing digits, tokens with `.` inside them (`file.txt`)
+* Tokens that look like code: `camelCase` (a lowercase first letter and an uppercase letter later, so `iPhone` but not `GitHub`), `snake_case`, `ALLCAPS123`, tokens containing digits, tokens with `.` inside them (`file.txt`)
 * Words in the personal dictionaries: `$CONF/dictionary.txt`, project `dictionary` files, `[spelling].dictionaries`, and `--dict`.
+  In `[spelling].dictionaries`, `~/` means the home directory and a relative path is relative to the config file.
+  A named file that's missing is a config error.
   These comparisons ignore case unless the dictionary entry itself has uppercase letters.
   In that case the match must be exact, so `GitHub` doesn't also allow `github`.
 * Words in the Gramblit lexicon that are tagged `NNP`/`NNPS` aren't skipped.

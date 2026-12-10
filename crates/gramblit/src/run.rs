@@ -4,7 +4,7 @@ use std::env;
 use std::io::{self, BufWriter, IsTerminal, Write};
 use std::path::PathBuf;
 
-use gramblit_core::{Checker, LineIndex, ResolvedConfig, Settings};
+use gramblit_core::{Checker, LineIndex, ResolvedConfig, Settings, SpellChecker};
 
 use crate::cli::Args;
 use crate::config_discovery as disc;
@@ -13,6 +13,7 @@ use crate::introspect;
 use crate::output::{FileOutcome, FileReport, Format, Options, formatter};
 use crate::print_config;
 use crate::setup::Setup;
+use crate::spell_process::LazySpeller;
 use crate::stats::Stats;
 
 /// Exit status values from `docs/cli.md` § Exit status. Higher values take priority.
@@ -134,6 +135,20 @@ fn output_options(args: &Args, cfg: &ResolvedConfig) -> (Format, Options) {
     (format, opts)
 }
 
+/// The spell checker, from the first input's config. It starts on first use, so nothing runs
+/// unless the `spelling` rule is on somewhere.
+fn spell_backend(setup: &mut Setup, args: &Args, inputs: &[String]) -> Option<LazySpeller> {
+    let project = setup.project_for(&disc::start_dir(input_name(args, &inputs[0])));
+    let cfg = &setup.get(project).ok()?.config;
+    let backend = cfg
+        .last(|s| s.spell_backend.clone())
+        .map_or("auto".to_owned(), |(b, _)| b);
+    let lang = cfg
+        .last(|s| s.spell_lang.clone())
+        .map_or("en_US".to_owned(), |(l, _)| l);
+    (backend != "none").then(|| LazySpeller::new(&backend, &lang))
+}
+
 fn test_rules(checker: &Checker, out: &mut dyn Write) -> io::Result<u8> {
     let failures = checker.test_rules();
     for f in &failures {
@@ -155,6 +170,7 @@ fn check_inputs(
 ) -> io::Result<u8> {
     let mut fmt = (!args.quiet).then(|| formatter(format, opts));
     let mut stats = Stats::default();
+    let mut speller = spell_backend(setup, args, inputs);
     let mut code = EXIT_OK;
     let mut failed_projects = Vec::new();
     for path in inputs {
@@ -191,9 +207,15 @@ fn check_inputs(
                 continue;
             }
         };
-        let (diags, warnings) = built.checker.check_with_warnings(&src, filter);
+        let spell = speller.as_mut().map(|s| s as &mut dyn SpellChecker);
+        let report = built.checker.check_full(&src, filter, spell);
+        if let Some(e) = &report.spell_error {
+            eprintln!("gramblit: spelling disabled: {e}");
+            speller = None;
+        }
+        let diags = report.diagnostics;
         let lines = LineIndex::new(&src);
-        for w in &warnings {
+        for w in &report.warnings {
             let (line, col) = lines.position(&src, w.span.start);
             eprintln!("gramblit: {name}:{line}:{col}: warning: {}", w.message);
         }

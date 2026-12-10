@@ -42,7 +42,7 @@ crates/
         run.rs             matches → diagnostics
         examples.rs        --test-rules runner
         builtin/           one file per builtin; mod.rs is the name → fn registry
-          mod.rs  sentence_length.rs  oxford_comma.rs
+          mod.rs  sentence_length.rs  oxford_comma.rs  spelling.rs
     tests/                 per-stage integration tests; fake SpellChecker in tests/common/
   gramblit/                binary: CLI, config discovery, file I/O, formatters, spell process
     src/

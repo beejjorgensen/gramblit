@@ -3,6 +3,7 @@
 
 mod oxford_comma;
 mod sentence_length;
+mod spelling;
 
 use std::ops::Range;
 
@@ -35,7 +36,11 @@ pub(crate) struct Hit {
     pub(crate) suggestions: Vec<String>,
 }
 
-const REGISTRY: &[Builtin] = &[sentence_length::BUILTIN, oxford_comma::BUILTIN];
+const REGISTRY: &[Builtin] = &[
+    sentence_length::BUILTIN,
+    oxford_comma::BUILTIN,
+    spelling::BUILTIN,
+];
 
 pub(crate) fn find(name: &str) -> Option<&'static Builtin> {
     REGISTRY.iter().find(|b| b.name == name)
