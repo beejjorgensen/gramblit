@@ -61,10 +61,12 @@ pub(crate) struct TokenView {
 
 impl Tokens {
     pub(crate) fn new(prose: &str, sentence: &Sentence, analyses: Vec<Analysis>) -> Self {
-        let first = sentence
-            .tokens
-            .iter()
-            .position(|t| matches!(t.kind, TokenKind::Word | TokenKind::Number { .. }));
+        let first = sentence.tokens.iter().position(|t| {
+            matches!(
+                t.kind,
+                TokenKind::Word | TokenKind::Number { .. } | TokenKind::Opaque
+            )
+        });
         let items = sentence
             .tokens
             .iter()

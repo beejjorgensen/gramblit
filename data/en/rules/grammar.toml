@@ -16,9 +16,15 @@ description = "\"An\" goes before a vowel sound and \"a\" before a consonant sou
 [[rule.variant]]
 pattern = [ { word = "a", mark = true }, { regex = "[aeiou].*" } ]
 suggest = ["an"]
-antipatterns = [ [ { word = "a" }, { regex = "(uni|use|usu|uti|eu|one|once|ure).*" } ] ]
+antipatterns = [
+  [ { word = "a" }, { regex = "(uni|usa|use|usu|uti|eu|one|once|ure).*" } ],
+  # Initialisms are read letter by letter: "a URL" ("you-are-el").
+  [ { word = "a" }, { regex = "U[A-Z0-9]+", case_sensitive = true } ],
+]
 examples = [
   { bad = "It was a apple.", fix = "It was an apple." },
+  { good = "Paste a URL here." },
+  { good = "It is a usage error." },
   { bad = "A owl hooted.", fix = "An owl hooted." },
   { good = "It was a university." },
   { good = "It was a one-off." },
@@ -28,12 +34,26 @@ examples = [
 [[rule.variant]]
 pattern = [ { word = "an", mark = true }, { regex = "[b-df-hj-np-tv-z].*" } ]
 suggest = ["a"]
-antipatterns = [ [ { word = "an" }, { regex = "(hour|honest|honou?r|heir).*" } ] ]
+antipatterns = [
+  [ { word = "an" }, { regex = "(hour|honest|honou?r|heir).*" } ],
+  # Initialisms whose first letter's name starts with a vowel sound: "an LSP" ("el-ess-pee").
+  [ { word = "an" }, { regex = "[FHLMNRSX][A-Z0-9]+", case_sensitive = true } ],
+]
 examples = [
   { bad = "We ate an banana.", fix = "We ate a banana." },
+  { good = "It runs an LSP server." },
   { good = "We waited an hour." },
   { good = "It was an honest mistake." },
   { good = "It was an apple." },
+]
+
+[[rule.variant]]
+# A consonant second letter means it's spelled out (FBI, HTML), not said as a word (NASA).
+pattern = [ { word = "a", mark = true }, { regex = "[FHLMNRSX][B-DF-HJ-NP-TV-Z][A-Z0-9]*", case_sensitive = true } ]
+suggest = ["an"]
+examples = [
+  { bad = "She joined a FBI task force.", fix = "She joined an FBI task force." },
+  { good = "She joined a NASA team." },
 ]
 
 [[rule]]

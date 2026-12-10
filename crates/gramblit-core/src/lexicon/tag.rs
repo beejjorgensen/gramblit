@@ -96,7 +96,7 @@ mod tests {
 
     fn tagged(src: &str) -> Vec<(String, String)> {
         let lex = LexiconBuilder::bundled().build();
-        let prose = filter(src, InputFormat::Text);
+        let prose = filter(src, InputFormat::Text, &Default::default());
         let paras = split(&prose, &Abbreviations::bundled());
         let s = &paras[0].sentences[0];
         s.tokens

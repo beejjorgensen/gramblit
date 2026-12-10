@@ -74,6 +74,14 @@ default_format = "text"
 txt = "text"
 rst = "text"
 mdx = "markdown"
+[input.latex]                # names added to the lists in data/latex.toml
+text = ["mybold"]            # argument is prose in the sentence
+block = ["myheading"]        # argument is prose in a block of its own
+break = []                   # starts a block; no argument
+reference = ["mycite"]       # becomes one placeholder word
+skip = ["mysetup"]           # removed with its arguments
+verbatim = ["myverbatim"]    # environment whose contents are removed
+math = ["mymath"]            # environment that becomes one placeholder word
 
 [rules]
 enable = ["passive-voice"]   # rule ids or categories

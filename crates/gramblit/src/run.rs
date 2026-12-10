@@ -4,7 +4,7 @@ use std::env;
 use std::io::{self, BufWriter, IsTerminal, Write};
 use std::path::PathBuf;
 
-use gramblit_core::{Checker, InputFormat, LineIndex, ResolvedConfig, Settings};
+use gramblit_core::{Checker, LineIndex, ResolvedConfig, Settings};
 
 use crate::cli::Args;
 use crate::config_discovery as disc;
@@ -157,7 +157,6 @@ fn check_inputs(
     let mut stats = Stats::default();
     let mut code = EXIT_OK;
     let mut failed_projects = Vec::new();
-    let mut warned_formats: Vec<String> = Vec::new();
     for path in inputs {
         let name = input_name(args, path);
         let project = setup.project_for(&disc::start_dir(name));
@@ -173,15 +172,7 @@ fn check_inputs(
             }
         };
         let format_name = input::format_name(args.input_format, name, &built.config);
-        let filter = input::filter(&format_name).unwrap_or_else(|| {
-            if !warned_formats.contains(&format_name) {
-                eprintln!(
-                    "gramblit: warning: {format_name} input isn't supported yet; checking it as plain text"
-                );
-                warned_formats.push(format_name.clone());
-            }
-            InputFormat::Text
-        });
+        let filter = input::filter(&format_name);
         let src = match input::read_input(path) {
             Ok(src) => src,
             Err(error) => {

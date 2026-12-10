@@ -144,7 +144,17 @@ Every filter skips a leading BOM.
 Entities and escapes (`&amp;`, `\%`, `~`) are decoded in the prose.
 The offset map still points at the original bytes, so a diagnostic covering a decoded entity marks the whole entity.
 
-The set of LaTeX "text commands" is data (`data/latex.toml`), and users can extend it through `[input.latex]` in config.
+Inline pieces that are removed from the middle of a sentence (inline code, inline math, citations and references, `<code>`) leave a placeholder character, U+FFFC, which the tokenizer reads as one opaque token.
+So "Run `ls` now." stays one sentence of three tokens, without a double space, and a placeholder at the start of a sentence counts as its first word.
+
+List items and table cells (`<li>`, `<td>`, `<th>`, `<dt>`, `<dd>`, `\item`) are *fragment* blocks.
+The first sentence of a fragment has no sentence start, so `sentence-capital` doesn't flag a lowercase list item.
+
+The HTML filter is a small hand-written tag stripper, because it needs exact source offsets.
+It decodes numeric references and a common set of named ones.
+
+The LaTeX command lists are data (`data/latex.toml`), and users can extend them through `[input.latex]` in config (see [config.md](config.md#configtoml-schema)).
+The filter checks only the text between `\begin{document}` and `\end{document}`, or the whole file if there's no `\begin{document}`.
 
 ## Public core API (sketch)
 

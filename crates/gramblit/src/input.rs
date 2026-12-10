@@ -49,10 +49,14 @@ pub(crate) fn format_name(arg: InputArg, name: &str, cfg: &ResolvedConfig) -> St
         .unwrap_or_else(|| "text".to_owned())
 }
 
-/// The filter for a format name. Only plain text is built so far; the markup filters
-/// arrive in stage 10 (see `docs/status.md`), so other formats return `None`.
-pub(crate) fn filter(name: &str) -> Option<InputFormat> {
-    (name == "text").then_some(InputFormat::Text)
+/// The filter for a format name (one that config parsing has already checked).
+pub(crate) fn filter(name: &str) -> InputFormat {
+    match name {
+        "markdown" => InputFormat::Markdown,
+        "latex" => InputFormat::Latex,
+        "html" => InputFormat::Html,
+        _ => InputFormat::Text,
+    }
 }
 
 /// The text of a file, or of stdin for `-`. Errors are messages for people.

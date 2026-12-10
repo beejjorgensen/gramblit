@@ -9,7 +9,7 @@ use crate::error::DataError;
 use crate::lexicon::Lexicon;
 use crate::lexicon::disambig::{self, Disambiguation};
 use crate::lexicon::tag::tag_sentence;
-use crate::markup::{self, InputFormat};
+use crate::markup::{self, InputFormat, LatexCommands};
 use crate::rules::pattern::{TokenView, Tokens};
 use crate::rules::run::{Env, pattern_diagnostics, regex_diagnostics};
 use crate::rules::{Example, Rule, RuleInfo, RuleSet, TestFailure, examples};
@@ -24,6 +24,7 @@ pub struct Checker {
     min_severity: Severity,
     lexicon: Lexicon,
     abbrevs: Abbreviations,
+    latex: LatexCommands,
 }
 
 impl Checker {
@@ -39,6 +40,10 @@ impl Checker {
             abbrevs.add(list);
         }
         let selection = select::apply(cfg, &mut rules.rules)?;
+        let mut latex = LatexCommands::bundled();
+        for more in cfg.layers.iter().filter_map(|l| l.settings.latex.as_ref()) {
+            latex.extend(more);
+        }
         Ok(Self {
             rules: rules.rules,
             disambig: rules.disambig,
@@ -46,6 +51,7 @@ impl Checker {
             min_severity: selection.min_severity,
             lexicon,
             abbrevs,
+            latex,
         })
     }
 
@@ -96,7 +102,7 @@ impl Checker {
 
     /// Every token of plain `text`, tagged and disambiguated.
     fn tokens(&self, text: &str) -> Vec<TokenView> {
-        let prose = markup::filter(text, InputFormat::Text);
+        let prose = markup::filter(text, InputFormat::Text, &self.latex);
         text::analyze(&prose, &self.abbrevs)
             .iter()
             .flat_map(|p| &p.sentences)
@@ -117,7 +123,7 @@ impl Checker {
         format: InputFormat,
         on: &dyn Fn(usize) -> bool,
     ) -> (Vec<Diagnostic>, Vec<Warning>) {
-        let prose = markup::filter(src, format);
+        let prose = markup::filter(src, format, &self.latex);
         let directives = directives::resolve(&prose.directives, &self.rules);
         let env = Env {
             prose: &prose,
@@ -135,8 +141,13 @@ impl Checker {
             for rule in &active {
                 regex_diagnostics(rule, para.range.clone(), &env, &mut out);
             }
-            for sentence in &para.sentences {
-                let toks = self.tag(&prose.text, sentence);
+            let fragment = prose.fragments.binary_search(&para.range.start).is_ok();
+            for (n, sentence) in para.sentences.iter().enumerate() {
+                let mut toks = self.tag(&prose.text, sentence);
+                if fragment && n == 0 {
+                    // A list item or table cell needn't start like a sentence.
+                    toks.items.iter_mut().for_each(|t| t.first_word = false);
+                }
                 for rule in &active {
                     pattern_diagnostics(rule, &toks, &env, &mut out);
                 }
@@ -317,5 +328,21 @@ mod tests {
             "unknown rule or category \"nope\" in directive"
         );
         assert_eq!(warnings[0].span.start, 17);
+    }
+
+    #[test]
+    fn list_items_and_cells_need_no_capital_but_later_sentences_do() {
+        let c = bundled();
+        let md =
+            "- an item, lowercase\n- another. then this\n\n| a | b |\n|---|---|\n| cell | x |\n";
+        let rules: Vec<(String, usize)> = c
+            .check(md, InputFormat::Markdown)
+            .iter()
+            .map(|d| (d.rule.clone(), d.span.start))
+            .collect();
+        assert_eq!(
+            rules,
+            [("sentence-capital".to_owned(), md.find("then").unwrap())]
+        );
     }
 }

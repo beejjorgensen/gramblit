@@ -59,6 +59,7 @@ pub fn parse_config(name: &str, text: &str, project: bool) -> Result<Settings, D
         spell_lang: file.spelling.lang,
         dictionaries: file.spelling.dictionaries,
         default_format: choice(&file.input.default_format, INPUTS, "default_format")?,
+        latex: file.input.latex,
         ..Settings::default()
     };
     for (ext, fmt) in &file.input.extensions {

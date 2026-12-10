@@ -47,6 +47,7 @@ pub(super) struct Input {
     pub(super) default_format: Option<Spanned<String>>,
     #[serde(default)]
     pub(super) extensions: BTreeMap<String, Spanned<String>>,
+    pub(super) latex: Option<crate::markup::LatexCommands>,
 }
 
 #[derive(Debug, Default, Deserialize)]

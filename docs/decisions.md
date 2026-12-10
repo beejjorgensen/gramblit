@@ -104,3 +104,14 @@ A plain-text directive line ends the paragraph before it.
 Why: turning on every off-by-default style rule would surprise anyone who only meant to undo an earlier `gramblit-disable`.
 Without the break, the lines on either side of a removed directive would join into one sentence.
 Docs: config.md (inline directives).
+
+## 2026-12-10: Markup filter details settled in stage 10
+
+Decision: inline code, inline math, and LaTeX references leave a U+FFFC placeholder in the prose instead of nothing.
+List items and table cells are fragment blocks whose first sentence has no sentence start.
+The HTML filter is hand-written rather than built on `html5ever`.
+`[input.latex]` takes the same seven lists as `data/latex.toml`.
+Why: removing inline code entirely left double spaces and broken sentences ("Run  now."), and a word after a removed piece at a sentence start looked like a lowercase sentence start.
+Lowercase list items and table cells are normal style, not errors.
+`html5ever` builds a tree that doesn't keep byte offsets for text, and a tag stripper does.
+Docs: architecture.md (markup filters), config.md (schema).

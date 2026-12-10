@@ -20,7 +20,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 7. Config resolution, profiles, discovery, `--check-config`, `--print-config` ([config.md](config.md))
 - [x] 8. The rest of the CLI switches and exit codes ([cli.md](cli.md)), except the spelling switches (stage 11) and `--diff`/`--write` (stage 12)
 - [x] 9. Inline directives ([config.md](config.md#inline-directives))
-- [ ] 10. Markup filters: markdown, html, latex ([architecture.md](architecture.md#markup-filters))
+- [x] 10. Markup filters: markdown, html, latex ([architecture.md](architecture.md#markup-filters))
 - [ ] 11. Spelling backend ([spelling.md](spelling.md))
 - [ ] 12. `--diff` / `--write` ([cli.md](cli.md#fixing))
 - [ ] 13. Lexicon generator from Moby POS and WordNet (`tools/`)
@@ -28,7 +28,6 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 
 ## Open to-dos
 
-- Until stage 10, `markdown`, `latex`, and `html` inputs are checked as plain text, with one warning per format on stderr.
 - Add `hunspell hunspell-en-us` (Debian packages) to `.devcontainer/Dockerfile` before the spelling work starts.
 - Settle these spec gaps when their stage arrives, and log each in `decisions.md`:
   - `spelling` needs `bad`/`good` examples, but `--test-rules` has no backend. Use a fake checker or exempt it.

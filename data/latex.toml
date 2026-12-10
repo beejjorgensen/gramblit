@@ -1,0 +1,51 @@
+# Commands and environments for the LaTeX input filter (docs/architecture.md § Markup filters).
+# Names are without the backslash. Users add to any list with [input.latex] in config.
+# A command that's in no list loses its name; a {group} after it is read as prose, and with
+# no group it becomes a placeholder word.
+
+# The braced argument is prose, part of the surrounding sentence.
+text = [
+  "emph", "textbf", "textit", "textsl", "textsc", "textrm", "textsf", "textmd", "textup",
+  "textnormal", "underline", "mbox", "hbox", "text", "enquote", "textquote", "uline",
+]
+
+# The braced argument is prose in a block of its own.
+block = [
+  "part", "chapter", "section", "subsection", "subsubsection", "paragraph", "subparagraph",
+  "caption", "footnote", "title", "subtitle", "author", "date", "thanks",
+]
+
+# A block break with no argument.
+break = ["item", "par", "bigskip", "medskip", "smallskip", "bibitem"]
+
+# The command and its arguments become one placeholder word.
+reference = [
+  "cite", "citep", "citet", "citealp", "citeauthor", "citeyear", "parencite", "textcite",
+  "autocite", "footcite", "ref", "eqref", "pageref", "autoref", "cref", "Cref", "nameref",
+  "url", "texttt", "path", "LaTeX", "TeX", "today",
+]
+
+# The command and its arguments are removed.
+skip = [
+  "label", "includegraphics", "input", "include", "usepackage", "documentclass",
+  "bibliography", "bibliographystyle", "addbibresource", "vspace", "hspace", "newcommand",
+  "renewcommand", "providecommand", "newenvironment", "setlength", "addtolength",
+  "setcounter", "addtocounter", "index", "hypersetup", "graphicspath", "newpage",
+  "clearpage", "cleardoublepage", "maketitle", "tableofcontents", "listoffigures",
+  "listoftables", "printbibliography", "centering", "raggedright", "raggedleft", "noindent",
+  "tiny", "scriptsize", "footnotesize", "small", "normalsize", "large", "Large", "LARGE",
+  "huge", "Huge", "bfseries", "itshape", "ttfamily", "rmfamily", "sffamily", "upshape",
+  "hline", "toprule", "midrule", "bottomrule", "cline", "newline", "linebreak", "pagebreak",
+  "appendix", "frontmatter", "mainmatter", "backmatter", "protect", "phantomsection",
+  "addcontentsline", "pagestyle", "thispagestyle", "selectlanguage",
+]
+
+# Environments whose contents are removed.
+verbatim = ["verbatim", "Verbatim", "lstlisting", "minted", "comment", "filecontents", "tikzpicture"]
+
+# Environments whose contents become one placeholder word.
+math = [
+  "equation", "equation*", "align", "align*", "gather", "gather*", "multline", "multline*",
+  "eqnarray", "eqnarray*", "displaymath", "math", "flalign", "flalign*", "alignat",
+  "alignat*",
+]

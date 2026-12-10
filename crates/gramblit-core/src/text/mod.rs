@@ -102,7 +102,7 @@ mod tests {
     #[test]
     fn analyze_gives_tokens_with_prose_offsets() {
         let src = "\u{feff}It was a apple. Then\nit rained.\n\nNew one.";
-        let prose = filter(src, InputFormat::Text);
+        let prose = filter(src, InputFormat::Text, &Default::default());
         let paras = analyze(&prose, &Abbreviations::bundled());
         assert_eq!(paras.len(), 2);
         let words: Vec<Vec<&str>> = paras[0]

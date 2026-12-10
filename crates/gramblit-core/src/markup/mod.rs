@@ -1,7 +1,12 @@
 //! Markup filters: source text → prose plus a map back to source offsets.
 //! See `docs/architecture.md` § Markup filters. One file per filter; `filter` dispatches.
 
+mod html;
+mod latex;
+mod markdown;
 mod text;
+
+pub use latex::LatexCommands;
 
 use std::ops::Range;
 
@@ -12,6 +17,9 @@ use crate::directives::Directive;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InputFormat {
     Text,
+    Markdown,
+    Latex,
+    Html,
 }
 
 /// The checkable text of a document, with block boundaries and a map back to the source.
@@ -21,15 +29,24 @@ pub(crate) struct Prose {
     pub(crate) map: OffsetMap,
     /// Prose offsets where a new block (heading, list item, …) starts. Sorted.
     pub(crate) breaks: Vec<usize>,
+    /// Prose offsets where a fragment block starts: a list item or table cell, where a
+    /// lowercase start is normal. Its first sentence has no sentence start. Sorted.
+    pub(crate) fragments: Vec<usize>,
     /// Inline directives, in source order.
     pub(crate) directives: Vec<Directive>,
 }
 
-pub(crate) fn filter(src: &str, format: InputFormat) -> Prose {
+pub(crate) fn filter(src: &str, format: InputFormat, latex: &LatexCommands) -> Prose {
     match format {
         InputFormat::Text => text::filter(src),
+        InputFormat::Markdown => markdown::filter(src),
+        InputFormat::Latex => latex::filter(src, latex),
+        InputFormat::Html => html::filter(src),
     }
 }
+
+/// Stands in the prose for removed inline content. The tokenizer reads it as one opaque token.
+pub(crate) const PLACEHOLDER: char = '\u{fffc}';
 
 /// Length of a leading byte-order mark, which every filter skips.
 fn bom_len(src: &str) -> usize {
@@ -44,12 +61,51 @@ impl Prose {
         self.text.push_str(text);
     }
 
+    /// Appends `src[range]` if it's non-empty, mapped byte for byte. At the start of a block
+    /// (the start of the prose, or after a separator), leading whitespace is dropped.
+    pub(crate) fn push_source(&mut self, src: &str, mut range: Range<usize>) {
+        if self.text.is_empty() || self.text.ends_with("\n\n") {
+            let s = &src[range.clone()];
+            range.start += s.len() - s.trim_start().len();
+        }
+        if !range.is_empty() {
+            self.push_copy(src, range);
+        }
+    }
+
+    /// Appends [`PLACEHOLDER`] standing for `src_range` (inline code, math, a citation): one
+    /// opaque token, so the words around it still read as a sentence.
+    pub(crate) fn push_opaque(&mut self, src_range: Range<usize>) {
+        let mut buf = [0; 4];
+        self.push_replaced(PLACEHOLDER.encode_utf8(&mut buf), src_range);
+    }
+
+    /// Ends the current block: a blank line in the prose (mapped to the point `at`) and a
+    /// block break. Does nothing at the start or right after another separator.
+    pub(crate) fn separate(&mut self, at: usize) {
+        if self.text.trim_end_matches([' ', '\t']).is_empty() || self.text.ends_with("\n\n") {
+            self.block_break();
+            return;
+        }
+        let sep = if self.text.ends_with('\n') {
+            "\n"
+        } else {
+            "\n\n"
+        };
+        self.push_replaced(sep, at..at);
+        self.block_break();
+    }
+
+    /// Ends the current block and marks the next one as a fragment (see `fragments`).
+    pub(crate) fn fragment(&mut self, at: usize) {
+        self.separate(at);
+        if self.fragments.last() != Some(&self.text.len()) {
+            self.fragments.push(self.text.len());
+        }
+    }
+
     /// Appends `text` standing for all of `src_range`: a decoded entity, or a separator
     /// (an empty `src_range`) that the filter inserts between pieces of prose.
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "used by markup filters from stage 10")
-    )]
     pub(crate) fn push_replaced(&mut self, text: &str, src_range: Range<usize>) {
         self.map.push(self.text.len(), src_range, text.len(), false);
         self.text.push_str(text);

@@ -43,7 +43,8 @@ pub(crate) fn tokenize(text: &str, base: usize) -> Vec<Token> {
             let prev = chars[i - 1].1;
             prev.is_whitespace() || matches!(prev, '(' | '[' | '<' | '"' | '\'' | '“' | '‘')
         };
-        let (kind, end) = match opaque_len(&text[at(i)..]).filter(|_| at_boundary) {
+        let placeholder = c == crate::markup::PLACEHOLDER;
+        let (kind, end) = match opaque_len(&text[at(i)..]).filter(|_| at_boundary || placeholder) {
             Some(len) => (TokenKind::Opaque, index_of(&chars, at(i) + len)),
             None if c.is_alphanumeric() => scan_word_or_number(&chars, i),
             None => (TokenKind::Punct, scan_punct(&chars, i)),
@@ -123,6 +124,9 @@ fn scan_punct(chars: &[(usize, char)], i: usize) -> usize {
 /// Byte length of an opaque token at the start of `s`, if there is one.
 /// The candidate runs to the next whitespace, minus trailing punctuation.
 fn opaque_len(s: &str) -> Option<usize> {
+    if s.starts_with(crate::markup::PLACEHOLDER) {
+        return Some(crate::markup::PLACEHOLDER.len_utf8());
+    }
     let run = s.split(char::is_whitespace).next().unwrap_or("");
     let cand = run.trim_end_matches(|c: char| {
         matches!(

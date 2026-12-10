@@ -8,6 +8,7 @@ pub(crate) mod select;
 use std::collections::BTreeMap;
 
 use crate::diagnostic::Severity;
+use crate::markup::LatexCommands;
 
 pub use parse::parse_config;
 
@@ -67,6 +68,8 @@ pub struct Settings {
     pub default_format: Option<String>,
     /// File extension (without the dot) → input format name.
     pub extensions: BTreeMap<String, String>,
+    /// `[input.latex]`: names added to the bundled LaTeX command lists.
+    pub latex: Option<LatexCommands>,
     pub select: Vec<Select>,
     pub overrides: Vec<Override>,
     pub profiles: Vec<Profile>,

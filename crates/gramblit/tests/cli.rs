@@ -207,10 +207,28 @@ fn stdin_filename_names_the_input_and_picks_its_format() {
     let (code, out, err) = run(&["--stdin-filename", "notes.txt"], "It was a apple.\n");
     assert_eq!((code, err.as_str()), (1, ""));
     assert!(out.starts_with("notes.txt:1:8: "), "{out}");
-    let (_, _, err) = run(&["--stdin-filename", "notes.md"], "x\n");
-    assert!(err.contains("markdown input isn't supported yet"), "{err}");
-    let (_, _, err) = run(&["-f", "text", "--stdin-filename", "notes.md"], "x\n");
-    assert_eq!(err, "");
+    let md = "Run `a apple` now.\n";
+    let (code, _, _) = run(&["--stdin-filename", "notes.md"], md);
+    assert_eq!(code, 0, "inline code isn't prose in markdown");
+    let (code, _, _) = run(&["-f", "text", "--stdin-filename", "notes.md"], md);
+    assert_eq!(code, 1);
+}
+
+#[test]
+fn markup_formats_check_only_prose_and_honor_comment_directives() {
+    let md = "# Notes\n\n<!-- gramblit-disable a-an -->\n\nIt was a apple.\n\n```\nit was a apple\n```\n";
+    assert_eq!(run(&["-f", "markdown"], md).0, 0);
+    let tex = "\\begin{document}\nIt was \\emph{a apple}. % gramblit-disable-line\nIt was a apple.\n\\end{document}\n";
+    let (code, out, _) = run(&["-f", "latex"], tex);
+    assert_eq!(code, 1);
+    assert!(
+        out.starts_with("-:3:8: error: Use \"an\" before \"apple\". [a-an]"),
+        "{out}"
+    );
+    let html = "<p>It was a <b>apple</b> &amp; more.</p><pre>a apple</pre>\n";
+    let (code, out, _) = run(&["-f", "html"], html);
+    assert_eq!(code, 1);
+    assert_eq!(out.lines().count(), 1, "{out}");
 }
 
 #[test]

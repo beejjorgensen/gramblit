@@ -26,5 +26,5 @@ pub use error::DataError;
 pub use fix::apply_fixes;
 pub use lexicon::{Lexicon, LexiconBuilder};
 pub use lines::LineIndex;
-pub use markup::InputFormat;
+pub use markup::{InputFormat, LatexCommands};
 pub use rules::{Example, RuleSet, RuleSetBuilder, TestFailure};
