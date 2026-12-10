@@ -1,0 +1,10 @@
+[package]
+name = "gramblit"
+description = "Gramblit: an offline English grammar, style, and spelling checker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true

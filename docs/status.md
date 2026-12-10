@@ -10,7 +10,7 @@ Update it in the same commit as the work.
 Stages are ordered by dependency.
 Each one ends with a binary that builds and passes the AGENTS.md checks.
 
-- [ ] 0. Workspace skeleton: crates, module stubs, `deny.toml`, `tools/check.sh`, `cargo-deny` in the Dockerfile
+- [x] 0. Workspace skeleton: crates, module stubs, `deny.toml`, `tools/check.sh`, `cargo-deny` in the Dockerfile
 - [ ] 1. Diagnostic model, line/column, sort/dedup, formatters, `apply_fixes`, diff formatter ([output.md](output.md))
 - [ ] 2. Text pipeline for plain text: offset map, paragraphs, sentences, tokens ([text-model.md](text-model.md#sentences-and-tokens))
 - [ ] 3. Hand-curated seed lexicon and tag guessing ([text-model.md](text-model.md#lexicon))

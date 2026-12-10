@@ -1,0 +1,9 @@
+[package]
+name = "gramblit-core"
+description = "Gramblit checker core: everything except process I/O and argument parsing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

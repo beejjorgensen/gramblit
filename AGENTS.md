@@ -13,7 +13,8 @@ Instructions for coding agents (and humans) working on Gramblit, a Rust CLI gram
 
 * Follow [architecture.md § Code organization](docs/architecture.md#code-organization) and the module layout above it.
 * Follow the dependency policy in [architecture.md](docs/architecture.md#dependency-policy): no network, no grammar-checker crates, permissive licenses only.
-* Before finishing, run: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `cargo run -- --test-rules`, `cargo deny check`.
+* Before finishing, run `tools/check.sh`.
+  It runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `cargo run -- --test-rules`, and `cargo deny check`.
 
 ## Skills
 
