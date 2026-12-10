@@ -54,6 +54,7 @@ crates/
       print_config.rs      --print-config
       introspect.rs        --list-rules and --explain
       input.rs             reading inputs; choosing each one's format
+      fixing.rs            --diff and --write
       stats.rs             --stats
       spell_process.rs     hunspell/aspell child-process SpellChecker
       output/              one file per formatter
@@ -61,6 +62,8 @@ crates/
     tests/
       cli.rs               end to end: exit codes, stdin, switches
       config.rs            end to end: config files, discovery, --check-config, --print-config
+      spelling.rs          end to end against a fake hunspell script
+      fixing.rs            end to end: --diff through patch -p1, --write
       golden.rs            runs every case in golden/
       golden/              <name>.{txt,md,tex,html} + expected <name>.jsonl
   (gramblit-lsp/)          future: LSP server reusing gramblit-core

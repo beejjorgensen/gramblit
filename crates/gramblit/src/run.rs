@@ -8,6 +8,7 @@ use gramblit_core::{Checker, LineIndex, ResolvedConfig, Settings, SpellChecker};
 
 use crate::cli::Args;
 use crate::config_discovery as disc;
+use crate::fixing;
 use crate::input;
 use crate::introspect;
 use crate::output::{FileOutcome, FileReport, Format, Options, formatter};
@@ -168,7 +169,8 @@ fn check_inputs(
     (format, opts): (Format, Options),
     out: &mut dyn Write,
 ) -> io::Result<u8> {
-    let mut fmt = (!args.quiet).then(|| formatter(format, opts));
+    let fixing = args.diff || args.write;
+    let mut fmt = (!args.quiet && !fixing).then(|| formatter(format, opts));
     let mut stats = Stats::default();
     let mut speller = spell_backend(setup, args, inputs);
     let mut code = EXIT_OK;
@@ -219,11 +221,28 @@ fn check_inputs(
             let (line, col) = lines.position(&src, w.span.start);
             eprintln!("gramblit: {name}:{line}:{col}: warning: {}", w.message);
         }
+        let located: Vec<_> = diags.iter().map(|d| d.locate(name, &src, &lines)).collect();
+        stats.add(name, &located);
+        if fixing {
+            let input = fixing::Input {
+                path,
+                name,
+                src: &src,
+                diags: &diags,
+            };
+            let c = if args.diff {
+                fixing::diff(&input, out)?
+            } else {
+                let spell = speller.as_mut().map(|s| s as &mut dyn SpellChecker);
+                fixing::write(&input, &built.checker, filter, spell, out)?
+            };
+            code = code.max(c);
+            out.flush()?;
+            continue;
+        }
         if !diags.is_empty() {
             code = code.max(EXIT_FOUND);
         }
-        let located: Vec<_> = diags.iter().map(|d| d.locate(name, &src, &lines)).collect();
-        stats.add(name, &located);
         if let Some(fmt) = &mut fmt {
             let report = FileReport {
                 path: name,

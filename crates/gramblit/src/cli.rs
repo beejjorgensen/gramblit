@@ -98,6 +98,13 @@ pub(crate) struct Args {
     #[arg(long, value_name = "ID")]
     pub(crate) explain: Option<String>,
 
+    /// Print a unified diff that applies every fixable diagnostic's first suggestion.
+    #[arg(long, conflicts_with = "write")]
+    pub(crate) diff: bool,
+    /// Apply those fixes in place (stdin: print the fixed text); report what's left on stderr.
+    #[arg(short = 'w', long)]
+    pub(crate) write: bool,
+
     /// Run every loaded rule's examples and report failures.
     #[arg(long)]
     pub(crate) test_rules: bool,

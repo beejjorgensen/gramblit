@@ -2,6 +2,7 @@
 
 mod cli;
 mod config_discovery;
+mod fixing;
 mod input;
 mod introspect;
 mod output;

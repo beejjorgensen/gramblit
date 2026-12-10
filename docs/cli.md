@@ -88,6 +88,8 @@ See [spelling.md](spelling.md).
 * Only rules marked `fixable = true` take part, and only diagnostics that pass the severity filter.
 * If two fixes overlap, the one that starts earlier wins and the other is skipped.
   A later run will report it again.
+* With `--diff`, the exit status is 1 if the diff isn't empty and 0 otherwise.
+* `--write` checks each fixed text again, so the diagnostics on stderr, and the exit status, are what a fresh run would report.
 * Gramblit never prompts.
   Interactive fixing is outside v1's scope.
 
