@@ -14,7 +14,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 1. Diagnostic model, line/column, sort/dedup, formatters, `apply_fixes`, diff formatter ([output.md](output.md))
 - [x] 2. Text pipeline for plain text: offset map, paragraphs, sentences, tokens ([text-model.md](text-model.md#sentences-and-tokens))
 - [x] 3. Hand-curated seed lexicon and tag guessing ([text-model.md](text-model.md#lexicon))
-- [ ] 4. Rule engine: loading, patterns, phrases, regex, variants, templates, `Checker`, `--test-rules`, first rules, basic CLI ([rules.md](rules.md))
+- [x] 4. Rule engine: loading, patterns, phrases, regex, variants, templates, `Checker`, `--test-rules`, first rules, basic CLI ([rules.md](rules.md))
 - [ ] 5. Disambiguation rules ([text-model.md](text-model.md#disambiguation-rules))
 - [ ] 6. Starter rule set, builtins, catalog test ([rule-catalog.md](rule-catalog.md))
 - [ ] 7. Config resolution, profiles, discovery, `--check-config`, `--print-config` ([config.md](config.md))
@@ -32,4 +32,3 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - Settle these spec gaps when their stage arrives, and log each in `decisions.md`:
   - `spelling` needs `bad`/`good` examples, but `--test-rules` has no backend. Use a fake checker or exempt it.
   - Define the `minimal` profile exactly (probably severity `error` in `grammar` or `typo`).
-  - Define what `{suggestion}` means in a message when the rule has no suggestions.

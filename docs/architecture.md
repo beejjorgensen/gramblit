@@ -29,10 +29,15 @@ crates/
       lexicon/             load, lookup, suffix guessing, tagging, disambiguation
         mod.rs  load.rs  guess.rs  tag.rs  disambig.rs
       rules/               rule data model and engine
-        mod.rs             RuleSet, RuleInfo, TOML schema types
-        load.rs            parse + validate TOML, compile regexes
-        pattern.rs         token-pattern language: parser + matcher
+        mod.rs             RuleSet, RuleInfo, compiled rule types
+        schema.rs          TOML schema types
+        load.rs            RuleSetBuilder: parse files, replace by id
+        compile.rs         validate and compile one rule and its variants
+        pattern/           token-pattern language: mod.rs (types), compile.rs, matcher.rs
         phrases.rs  regex.rs
+        template.rs        message/suggestion placeholders and transforms
+        run.rs             matches → diagnostics
+        examples.rs        --test-rules runner
         builtin/           one file per builtin; mod.rs is the name → fn registry
           mod.rs  sentence_length.rs  oxford_comma.rs
     tests/                 per-stage integration tests; fake SpellChecker in tests/common/

@@ -1,0 +1,60 @@
+# Grammar rules. See docs/rules.md for the format and docs/rule-catalog.md for the list.
+
+[meta]
+name = "grammar"
+format = 1
+language = "en"
+
+[[rule]]
+id = "a-an"
+category = "grammar"
+severity = "error"
+fixable = true
+message = "Use \"{suggestion}\" before \"{2}\"."
+description = "\"An\" goes before a vowel sound and \"a\" before a consonant sound. The rule goes by spelling, with exceptions for common words that sound otherwise."
+
+[[rule.variant]]
+pattern = [ { word = "a", mark = true }, { regex = "[aeiou].*" } ]
+suggest = ["an"]
+antipatterns = [ [ { word = "a" }, { regex = "(uni|use|usu|uti|eu|one|once|ure).*" } ] ]
+examples = [
+  { bad = "It was a apple.", fix = "It was an apple." },
+  { bad = "A owl hooted.", fix = "An owl hooted." },
+  { good = "It was a university." },
+  { good = "It was a one-off." },
+  { good = "We ate a banana." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "an", mark = true }, { regex = "[b-df-hj-np-tv-z].*" } ]
+suggest = ["a"]
+antipatterns = [ [ { word = "an" }, { regex = "(hour|honest|honou?r|heir).*" } ] ]
+examples = [
+  { bad = "We ate an banana.", fix = "We ate a banana." },
+  { good = "We waited an hour." },
+  { good = "It was an honest mistake." },
+  { good = "It was an apple." },
+]
+
+[[rule]]
+id = "could-of"
+category = "grammar"
+severity = "error"
+fixable = true
+message = "\"{0}\" should be \"{suggestion}\"."
+description = "\"Could of\" is a mishearing of \"could've\", the contraction of \"could have\"."
+phrases = [
+  ["could of",  "could have"],
+  ["would of",  "would have"],
+  ["should of", "should have"],
+  ["must of",   "must have"],
+  ["might of",  "might have"],
+]
+antipatterns = [
+  [ { word = "of" }, { word = "course" } ],
+]
+examples = [
+  { bad = "I could of gone.", good = "I could have gone.", fix = "I could have gone." },
+  { bad = "Should of known.", fix = "Should have known." },
+  { good = "We could of course leave early." },
+]

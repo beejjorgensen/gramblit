@@ -1,0 +1,25 @@
+# Typo rules. See docs/rules.md for the format and docs/rule-catalog.md for the list.
+
+[meta]
+name = "typo"
+format = 1
+language = "en"
+
+[[rule]]
+id = "repeated-word"
+category = "typo"
+severity = "error"
+fixable = true
+message = "Repeated word \"{1}\"."
+pattern = [ { regex = "[\\w'-]+" }, { same_as = 1, mark = true } ]
+suggest = [""]
+antipatterns = [
+  [ { word = "that" }, { word = "that" } ],
+  [ { word = "had" }, { word = "had" } ],
+]
+examples = [
+  { bad = "It was the the best.", fix = "It was the best." },
+  { bad = "The the end.", fix = "The end." },
+  { good = "He said that that was fine." },
+  { good = "It was the best." },
+]

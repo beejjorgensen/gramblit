@@ -1,5 +1,6 @@
 //! Output formatters (see `docs/output.md`). One file per format; `formatter` is the registry.
 
+#[cfg_attr(not(test), expect(dead_code, reason = "used by --diff from stage 12"))]
 pub(crate) mod diff;
 mod gnu;
 mod human;

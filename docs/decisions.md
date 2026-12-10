@@ -54,3 +54,14 @@ The lexicon is parsed when the `Checker` is built rather than lazily; the 50 ms 
 Why: tagging `!` as `.` lets one `pos` condition match every sentence end.
 The other points were unspecified, and building eagerly lets data errors surface when files load.
 Docs: text-model.md (part-of-speech tags, lexicon), architecture.md (crate layout, performance targets).
+
+## 2026-12-10: Rule-engine details settled during implementation
+
+Decision: `{suggestion}` renders empty when there are no suggestions, and `{N}` renders empty when element or group N matched nothing.
+`same_as` compares with the last token of an earlier element.
+Overlapping matches are dropped across all of a rule's variants and alternatives.
+A `phrases` rule can't set `suggest`, and a rule with variants can't have its own matcher.
+An empty regex match is skipped, while an empty `mark` group reports an insertion.
+`[meta]` must say `format = 1` and `language = "en"`.
+Why: the spec left these open, and each choice is the one that keeps rule files unambiguous.
+Docs: rules.md (rule files, variants, matchers, token patterns, suggestions and messages), architecture.md (crate layout), status.md.

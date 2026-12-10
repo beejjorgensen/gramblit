@@ -1,0 +1,19 @@
+# Punctuation rules. See docs/rules.md for the format and docs/rule-catalog.md for the list.
+
+[meta]
+name = "punctuation"
+format = 1
+language = "en"
+
+[[rule]]
+id = "space-before-punct"
+category = "punctuation"
+severity = "warning"
+fixable = true
+message = "Remove the space before \"{p}\"."
+regex = '(?P<mark>[ \t]+)(?P<p>[,.;:!?])'
+suggest = [""]
+examples = [
+  { bad = "Hello , world.", good = "Hello, world.", fix = "Hello, world." },
+  { bad = "Really ?", fix = "Really?" },
+]

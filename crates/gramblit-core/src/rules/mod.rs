@@ -1,0 +1,88 @@
+//! Rules: the compiled form of rule files, and the matchers. See `docs/rules.md`.
+
+mod compile;
+pub(crate) mod examples;
+mod load;
+pub(crate) mod pattern;
+mod phrases;
+pub(crate) mod regex;
+pub(crate) mod run;
+mod schema;
+pub(crate) mod template;
+
+use crate::diagnostic::{Category, Severity};
+
+pub use examples::TestFailure;
+pub use load::RuleSetBuilder;
+
+use pattern::Pattern;
+use template::Template;
+
+/// Every loaded rule, in load order. Built by [`RuleSetBuilder`].
+#[derive(Debug)]
+pub struct RuleSet {
+    pub(crate) rules: Vec<Rule>,
+}
+
+/// What a rule is, for listing and explaining it.
+#[derive(Debug, Clone)]
+pub struct RuleInfo {
+    pub id: String,
+    pub category: Category,
+    pub severity: Severity,
+    /// On in the `default` profile.
+    pub enabled: bool,
+    pub fixable: bool,
+    pub message: String,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub tags: Vec<String>,
+    pub params: toml::Table,
+    /// The rule file it came from.
+    pub source: String,
+}
+
+#[derive(Debug)]
+pub(crate) struct Rule {
+    pub(crate) info: RuleInfo,
+    pub(crate) variants: Vec<Variant>,
+    pub(crate) examples: Vec<Example>,
+}
+
+#[derive(Debug)]
+pub(crate) struct Variant {
+    pub(crate) matcher: Matcher,
+    pub(crate) message: Template,
+    pub(crate) suggest: Vec<Template>,
+    pub(crate) antipatterns: Vec<Pattern>,
+    pub(crate) fixable: bool,
+    /// `case = "exact"`.
+    pub(crate) case_exact: bool,
+}
+
+#[derive(Debug)]
+pub(crate) enum Matcher {
+    /// `pattern`, `patterns`, or `phrases`.
+    Patterns(Vec<Alternative>),
+    Regex(::regex::Regex),
+}
+
+#[derive(Debug)]
+pub(crate) struct Alternative {
+    pub(crate) pattern: Pattern,
+    /// A phrase entry's literal suggestions, used in place of `suggest`.
+    pub(crate) literal: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone)]
+pub(crate) struct Example {
+    pub(crate) bad: Option<String>,
+    pub(crate) good: Option<String>,
+    pub(crate) fix: Option<String>,
+}
+
+impl RuleSet {
+    pub fn infos(&self) -> impl Iterator<Item = &RuleInfo> {
+        self.rules.iter().map(|r| &r.info)
+    }
+}

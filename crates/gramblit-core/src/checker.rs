@@ -1,0 +1,170 @@
+//! `Checker`: compile once, then check many buffers. Wires the pipeline stages together
+//! (see `docs/architecture.md` § Pipeline).
+
+use crate::config::ResolvedConfig;
+use crate::diagnostic::{Diagnostic, sort_and_dedup};
+use crate::lexicon::Lexicon;
+use crate::lexicon::tag::tag_sentence;
+use crate::markup::{self, InputFormat};
+use crate::rules::pattern::Tokens;
+use crate::rules::run::{Env, pattern_diagnostics, regex_diagnostics};
+use crate::rules::{Rule, RuleInfo, RuleSet, TestFailure, examples};
+use crate::text::{self, Abbreviations};
+
+/// Holds compiled rules, the lexicon, and settings. `check` is cheap and takes `&self`.
+#[derive(Debug)]
+pub struct Checker {
+    rules: Vec<Rule>,
+    enabled: Vec<bool>,
+    lexicon: Lexicon,
+    abbrevs: Abbreviations,
+}
+
+impl Checker {
+    pub fn new(cfg: &ResolvedConfig, rules: RuleSet, lexicon: Lexicon) -> Self {
+        let mut abbrevs = Abbreviations::bundled();
+        for list in &cfg.abbreviations {
+            abbrevs.add(list);
+        }
+        let enabled = rules.rules.iter().map(|r| r.info.enabled).collect();
+        Self {
+            rules: rules.rules,
+            enabled,
+            lexicon,
+            abbrevs,
+        }
+    }
+
+    /// Diagnostics for `src`, sorted and deduplicated, with spans into `src`.
+    pub fn check(&self, src: &str, format: InputFormat) -> Vec<Diagnostic> {
+        self.check_with(src, format, &|i| self.enabled[i])
+    }
+
+    pub fn rules(&self) -> impl Iterator<Item = &RuleInfo> {
+        self.rules.iter().map(|r| &r.info)
+    }
+
+    /// Runs every rule's examples with only that rule enabled.
+    pub fn test_rules(&self) -> Vec<TestFailure> {
+        examples::run(&self.rules, |i, text| {
+            self.check_with(text, InputFormat::Text, &|j| j == i)
+        })
+    }
+
+    fn check_with(
+        &self,
+        src: &str,
+        format: InputFormat,
+        on: &dyn Fn(usize) -> bool,
+    ) -> Vec<Diagnostic> {
+        let prose = markup::filter(src, format);
+        let env = Env {
+            prose: &prose,
+            lexicon: &self.lexicon,
+        };
+        let active: Vec<&Rule> = self
+            .rules
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| on(*i))
+            .map(|(_, r)| r)
+            .collect();
+        let mut out = Vec::new();
+        for para in text::analyze(&prose, &self.abbrevs) {
+            for rule in &active {
+                regex_diagnostics(rule, para.range.clone(), &env, &mut out);
+            }
+            for sentence in &para.sentences {
+                let analyses = tag_sentence(&self.lexicon, &prose.text, sentence);
+                let toks = Tokens::new(&prose.text, sentence, analyses);
+                for rule in &active {
+                    pattern_diagnostics(rule, &toks, &env, &mut out);
+                }
+            }
+        }
+        sort_and_dedup(&mut out);
+        out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::lexicon::LexiconBuilder;
+    use crate::rules::RuleSetBuilder;
+
+    fn bundled() -> Checker {
+        let rules = RuleSetBuilder::bundled().build();
+        Checker::new(
+            &ResolvedConfig::default(),
+            rules,
+            LexiconBuilder::bundled().build(),
+        )
+    }
+
+    #[test]
+    fn bundled_rule_examples_pass() {
+        let failures: Vec<String> = bundled()
+            .test_rules()
+            .iter()
+            .map(|f| f.to_string())
+            .collect();
+        assert!(failures.is_empty(), "{failures:#?}");
+    }
+
+    #[test]
+    fn every_bundled_rule_has_bad_and_good_examples() {
+        for rule in &bundled().rules {
+            let bad = rule.examples.iter().any(|e| e.bad.is_some());
+            let good = rule.examples.iter().any(|e| e.good.is_some());
+            assert!(
+                bad && good,
+                "{} needs a bad and a good example",
+                rule.info.id
+            );
+        }
+    }
+
+    #[test]
+    fn check_maps_spans_to_the_source_and_sorts() {
+        let src = "\u{feff}Café: It was a apple , I could of gone.\n";
+        let diags = bundled().check(src, InputFormat::Text);
+        let got: Vec<(&str, &str, Vec<&str>)> = diags
+            .iter()
+            .map(|d| {
+                let sugg = d
+                    .suggestions
+                    .iter()
+                    .map(|s| s.replacement.as_str())
+                    .collect();
+                (d.rule.as_str(), &src[d.span.start..d.span.end], sugg)
+            })
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("a-an", "a", vec!["an"]),
+                ("space-before-punct", " ", vec![""]),
+                ("could-of", "could of", vec!["could have"]),
+            ]
+        );
+        assert_eq!(diags[0].message, "Use \"an\" before \"apple\".");
+        assert_eq!(diags[0].span.start, 3 + "Café: It was ".len());
+    }
+
+    #[test]
+    fn deletion_suggestion_widens_but_diagnostic_does_not() {
+        let src = "It was the the best.";
+        let d = &bundled().check(src, InputFormat::Text)[0];
+        assert_eq!((d.span.start, d.span.end), (11, 14));
+        let s = &d.suggestions[0];
+        assert_eq!((s.span.start, s.span.end), (10, 14));
+    }
+
+    #[test]
+    fn disabled_rules_do_not_run() {
+        let mut c = bundled();
+        c.enabled.iter_mut().for_each(|e| *e = false);
+        assert!(c.check("It was a apple.", InputFormat::Text).is_empty());
+    }
+}

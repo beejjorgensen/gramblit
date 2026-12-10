@@ -19,6 +19,10 @@ pub(crate) struct Paragraph {
 
 #[derive(Debug)]
 pub(crate) struct Sentence {
+    #[cfg_attr(
+        not(test),
+        expect(dead_code, reason = "used by the sentence-length builtin from stage 6")
+    )]
     pub(crate) range: Range<usize>,
     pub(crate) tokens: Vec<Token>,
 }

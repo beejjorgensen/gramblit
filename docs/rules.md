@@ -20,8 +20,8 @@ A rule file has a `[meta]` table and any number of `[[rule]]` and `[[disambiguat
 ```toml
 [meta]
 name = "my-rules"        # used in error messages
-format = 1               # rule-file format version
-language = "en"
+format = 1               # rule-file format version (must be 1)
+language = "en"         # must be "en"
 ```
 
 Rules are loaded in this order: bundled rules, user `rules.d/`, project rules, then `--rules` files.
@@ -58,6 +58,7 @@ For example, `a-an` covers both *a → an* and *an → a*.
 In that case, leave the matcher off the rule and give it `[[rule.variant]]` tables instead.
 Each variant has its own matcher, and it may also set `suggest`, `message`, `antipatterns`, `fixable`, or `examples`.
 Anything a variant doesn't set comes from the rule.
+A rule with variants can't have a matcher of its own.
 The variants all share the rule's id, so users enable, disable, and override them as one rule.
 
 ```toml
@@ -121,6 +122,7 @@ It's meant for spacing, punctuation, and typography, where tokens get in the way
   Inline flags such as `(?i)` work.
 * The reported span is the whole match.
   If the regex has a capture group named `mark`, the span is that group instead.
+  An empty `mark` group reports an insertion point; an empty match is skipped.
 * Capture groups can be used in messages and suggestions as `{N}` or `{name}`.
 * Use TOML literal strings (`'…'`) so backslashes don't need escaping.
 
@@ -143,6 +145,7 @@ examples = [
 `phrases` is a short way to write many fixed-phrase rules that share one message.
 Each entry is `[phrase, suggestion, suggestion…]`.
 The phrase is split on whitespace, and each word becomes a case-insensitive `word` element.
+A word with punctuation inside it (such as `e.g.`) becomes one element per token.
 A phrase can also include `{pos=…}` or `{lemma=…}` elements in braces.
 
 ```toml
@@ -170,6 +173,7 @@ examples = [
 
 In a phrase entry, the suggestions are literal text.
 They don't go through `suggest`, and `case = "preserve"` still applies.
+A `phrases` rule can't also set `suggest`.
 
 ### 4. `builtin`: checks implemented in code
 
@@ -207,7 +211,7 @@ Every condition in an element must hold for the element to match (they're ANDed)
 | `regex` | string | The token's text fully matches this regex (anchored, case-insensitive unless `case_sensitive`) |
 | `lemma` | string or array | Any of the token's lemmas matches |
 | `pos` | string | Any of the token's [POS tags](text-model.md#part-of-speech-tags) fully matches this regex, e.g. `"VB[DN]"` or `"NNS?"` |
-| `same_as` | int | The token's text equals the text matched by element N (1-based, ignoring case) |
+| `same_as` | int | The token's text equals the text of the last token matched by element N (1-based, ignoring case). N must be an earlier element. |
 | `sentence_start` | bool | The token is (or isn't) the first word of its sentence |
 | `case_sensitive` | bool | Turns off case folding for `word`, `words`, and `regex` (default `false`) |
 | `not` | bool | Negates the whole element. It then matches any single token that *fails* the conditions. |
@@ -223,7 +227,7 @@ Quantity and reporting:
 * An empty element `{}` matches any one token.
 * Matching is greedy and backtracks.
   For a given start position, the longest match wins.
-  Matches that overlap for the same rule are dropped, keeping the earliest.
+  Matches that overlap for the same rule (across its variants and alternatives) are dropped, keeping the earliest.
 * **Reported span:** it runs from the first `mark`ed token to the last `mark`ed token.
   If nothing is marked, it's the whole match.
 * **Antipatterns:** after a rule matches, Gramblit tries each antipattern over the same sentence.
@@ -238,9 +242,9 @@ Templates in `message` and `suggest` can use these placeholders:
 | Placeholder | Value |
 |---|---|
 | `{0}` | All of the matched text |
-| `{N}` | Text matched by element N (patterns) or capture group N (regex) |
+| `{N}` | Text matched by element N (patterns) or capture group N (regex). Empty if that element or group matched nothing. |
 | `{name}` | A named regex capture group, or a rule param (e.g. `{max_words}`) |
-| `{suggestion}` | `message` only: the first suggestion, after filling it in |
+| `{suggestion}` | `message` only: the first suggestion, after filling it in. Empty if there are no suggestions. |
 | `{N:op}` | Element or group N with a transform applied |
 
 Transforms:

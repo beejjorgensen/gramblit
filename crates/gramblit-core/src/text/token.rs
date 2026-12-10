@@ -28,7 +28,7 @@ impl Token {
 }
 
 /// Tokenizes `text`, which starts at prose offset `base`.
-pub(super) fn tokenize(text: &str, base: usize) -> Vec<Token> {
+pub(crate) fn tokenize(text: &str, base: usize) -> Vec<Token> {
     let chars: Vec<(usize, char)> = text.char_indices().collect();
     let at = |i: usize| chars.get(i).map_or(text.len(), |&(pos, _)| pos);
     let mut out = Vec::new();

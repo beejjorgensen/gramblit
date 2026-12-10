@@ -42,6 +42,14 @@ impl Severity {
     }
 }
 
+impl Severity {
+    pub fn parse(s: &str) -> Option<Self> {
+        [Severity::Error, Severity::Warning, Severity::Info]
+            .into_iter()
+            .find(|v| v.as_str() == s)
+    }
+}
+
 impl fmt::Display for Severity {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.as_str())
@@ -58,6 +66,38 @@ pub enum Category {
     Style,
     Usage,
     Typography,
+}
+
+impl Category {
+    pub const ALL: [Category; 6] = [
+        Category::Grammar,
+        Category::Typo,
+        Category::Punctuation,
+        Category::Style,
+        Category::Usage,
+        Category::Typography,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Category::Grammar => "grammar",
+            Category::Typo => "typo",
+            Category::Punctuation => "punctuation",
+            Category::Style => "style",
+            Category::Usage => "usage",
+            Category::Typography => "typography",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|c| c.as_str() == s)
+    }
+}
+
+impl fmt::Display for Category {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 /// A replacement for a span. Empty `replacement` deletes; an empty span inserts.
@@ -129,10 +169,6 @@ pub struct LocatedDiagnostic {
 /// Sorts by start, end, severity (most severe first), then rule id,
 /// and drops a diagnostic when an earlier one has the same span and first suggestion.
 /// See `docs/output.md` § Ordering and deduplication.
-#[cfg_attr(
-    not(test),
-    expect(dead_code, reason = "called by Checker::check from stage 4")
-)]
 pub(crate) fn sort_and_dedup(diags: &mut Vec<Diagnostic>) {
     diags.sort_by(|a, b| (a.span, a.severity, &a.rule).cmp(&(b.span, b.severity, &b.rule)));
     let mut kept: Vec<Diagnostic> = Vec::with_capacity(diags.len());
