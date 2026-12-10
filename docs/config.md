@@ -29,7 +29,13 @@ A project config can also bring its own rules and words:
 [project]
 rules = ["tools/gramblit-rules/*.toml"]   # globs, relative to this file
 dictionary = ["tools/words.txt"]
+lexicon = ["tools/lexicon.txt"]           # extra lexicon entries
 ```
+
+In a glob, any `/`-separated part may use `*` and `?`; matches load in lexical order.
+A path without wildcards must exist.
+`[project]` is an error in the user's `config.toml`.
+Output settings (`format`, `color`, `max_suggestions`) come from the project config of the current directory, because one output stream serves every file.
 
 ## Precedence
 
@@ -102,6 +108,8 @@ If a key isn't in the rule's own `params` table, that's a config error, which ca
 To override a rule **completely**, put a rule with the same `id` in a rule file that loads later (for example in `$CONF/rules.d/`).
 The whole definition is replaced.
 If both an override and a replacement apply, the override is applied to the replacement.
+A changed `message` is checked against the rule's groups and names when the config loads.
+`--test-rules` ignores overrides, since examples are written against the rule's own settings.
 
 ## Profiles
 
@@ -110,11 +118,13 @@ Built-in profiles:
 
 | Profile | Behavior |
 |---|---|
-| `minimal` | Only `error` severity: grammar, typo, and spelling. No style. |
+| `minimal` | The rules `default` turns on in the `grammar` and `typo` categories (`spelling` is a `typo` rule), with `min_severity = "error"`. |
 | `default` | Every rule whose definition sets `enabled = true`. |
 | `strict` | `default` plus every rule in the `style` and `typography` categories. |
 
 The profile is applied first, and then the `[rules]` enable/disable lists.
+A profile's `min_severity` applies unless a level at or above the one that chose the profile sets `min_severity` itself.
+A user profile may not use a built-in profile's name.
 User profiles may `extends` a built-in profile or another user profile.
 A cycle is an error.
 

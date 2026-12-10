@@ -16,7 +16,9 @@ mod rules;
 mod text;
 
 pub use checker::Checker;
-pub use config::ResolvedConfig;
+pub use config::{
+    Layer, Override, Pos, Profile, ProjectFiles, ResolvedConfig, Select, Settings, parse_config,
+};
 pub use diagnostic::{Category, Diagnostic, LocatedDiagnostic, Severity, Span, Suggestion};
 pub use error::DataError;
 pub use fix::apply_fixes;

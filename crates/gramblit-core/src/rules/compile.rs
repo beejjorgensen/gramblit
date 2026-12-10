@@ -259,6 +259,8 @@ fn compile_variant(v: VariantDef, d: &Defaults) -> Result<Variant, Fail> {
         antipatterns,
         fixable: v.fixable.unwrap_or(d.fixable),
         case_exact: d.case_exact,
+        groups,
+        names,
     })
 }
 

@@ -60,6 +60,9 @@ pub(crate) struct Variant {
     pub(crate) fixable: bool,
     /// `case = "exact"`.
     pub(crate) case_exact: bool,
+    /// What the message may refer to, for re-checking an overridden message.
+    pub(crate) groups: usize,
+    pub(crate) names: Vec<String>,
 }
 
 #[derive(Debug)]

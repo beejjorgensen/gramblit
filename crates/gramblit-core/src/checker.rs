@@ -2,7 +2,9 @@
 //! (see `docs/architecture.md` § Pipeline).
 
 use crate::config::ResolvedConfig;
-use crate::diagnostic::{Diagnostic, sort_and_dedup};
+use crate::config::select;
+use crate::diagnostic::{Diagnostic, Severity, sort_and_dedup};
+use crate::error::DataError;
 use crate::lexicon::Lexicon;
 use crate::lexicon::disambig::{self, Disambiguation};
 use crate::lexicon::tag::tag_sentence;
@@ -18,33 +20,52 @@ pub struct Checker {
     rules: Vec<Rule>,
     disambig: Vec<Disambiguation>,
     enabled: Vec<bool>,
+    min_severity: Severity,
     lexicon: Lexicon,
     abbrevs: Abbreviations,
 }
 
 impl Checker {
-    pub fn new(cfg: &ResolvedConfig, rules: RuleSet, lexicon: Lexicon) -> Self {
+    /// Applies `cfg` (profile, enable/disable, overrides) to `rules`.
+    /// Errors name the config source and, when known, the position.
+    pub fn new(
+        cfg: &ResolvedConfig,
+        mut rules: RuleSet,
+        lexicon: Lexicon,
+    ) -> Result<Self, DataError> {
         let mut abbrevs = Abbreviations::bundled();
         for list in &cfg.abbreviations {
             abbrevs.add(list);
         }
-        let enabled = rules.rules.iter().map(|r| r.info.enabled).collect();
-        Self {
+        let selection = select::apply(cfg, &mut rules.rules)?;
+        Ok(Self {
             rules: rules.rules,
             disambig: rules.disambig,
-            enabled,
+            enabled: selection.enabled,
+            min_severity: selection.min_severity,
             lexicon,
             abbrevs,
-        }
+        })
     }
 
     /// Diagnostics for `src`, sorted and deduplicated, with spans into `src`.
+    /// Diagnostics below the configured minimum severity are left out.
     pub fn check(&self, src: &str, format: InputFormat) -> Vec<Diagnostic> {
-        self.check_with(src, format, &|i| self.enabled[i])
+        let mut out = self.check_with(src, format, &|i| self.enabled[i]);
+        out.retain(|d| d.severity <= self.min_severity);
+        out
     }
 
-    pub fn rules(&self) -> impl Iterator<Item = &RuleInfo> {
-        self.rules.iter().map(|r| &r.info)
+    /// Every loaded rule, with overrides applied, and whether it's enabled.
+    pub fn rules(&self) -> impl Iterator<Item = (&RuleInfo, bool)> {
+        self.rules
+            .iter()
+            .map(|r| &r.info)
+            .zip(self.enabled.iter().copied())
+    }
+
+    pub fn min_severity(&self) -> Severity {
+        self.min_severity
     }
 
     /// Runs every rule's examples with only that rule enabled.
@@ -121,6 +142,7 @@ mod tests {
             rules,
             LexiconBuilder::bundled().build(),
         )
+        .unwrap()
     }
 
     #[test]
@@ -199,7 +221,8 @@ mod tests {
             &ResolvedConfig::default(),
             rules.build(),
             LexiconBuilder::bundled().build(),
-        );
+        )
+        .unwrap();
         let hits = |s: &str| {
             c.check(s, InputFormat::Text)
                 .iter()
@@ -225,7 +248,8 @@ mod tests {
             &ResolvedConfig::default(),
             rules.build(),
             LexiconBuilder::bundled().build(),
-        );
+        )
+        .unwrap();
         let failures: Vec<String> = c.test_rules().iter().map(|f| f.to_string()).collect();
         assert!(failures.is_empty(), "{failures:#?}");
         let d = c.check("Red, white, or blue.", InputFormat::Text);

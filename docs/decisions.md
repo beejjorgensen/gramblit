@@ -84,3 +84,15 @@ Builtin params are validated at load, and builtin rules can't set `suggest`.
 Why: with splits only before capitals, "The end. then we left." was one sentence, so `sentence-capital` (a `sentence_start` pattern) could never see "then".
 A `style` param can't change what a regex matches, so it would have done nothing.
 Docs: text-model.md (sentences and tokens), rule-catalog.md (off by default), rules.md (builtin).
+
+## 2026-12-10: Config details settled in stage 7
+
+Decision: `minimal` is the default-on rules in `grammar` and `typo` (which includes `spelling`), with `min_severity = "error"`.
+`[project]` also takes `lexicon` globs, and globs support `*` and `?` in any path part.
+`--test-rules` loads every rule source and validates the config, but runs examples without overrides.
+Output settings come from the current directory's project config.
+Why: "only error severity" was ambiguous about rules versus diagnostics; a severity floor matches the profile's `min_severity` key.
+A project that adds rules usually needs words the bundled lexicon lacks.
+An example such as `long-sentence`'s good sentence would fail under a lowered `max_words`.
+One output stream can't switch format per file.
+Docs: config.md (files and locations, overrides, profiles).

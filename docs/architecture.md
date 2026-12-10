@@ -17,7 +17,10 @@ crates/
       diagnostic.rs        Diagnostic, LocatedDiagnostic, Span, Suggestion, Severity, Category; sort + dedup
       error.rs             DataError: file:line:col errors in data files
       lines.rs             LineIndex: byte offset → line and column
-      config.rs            ResolvedConfig, profile/override merging (no file I/O)
+      config/              no file I/O
+        mod.rs             Settings (one layer), ResolvedConfig (the layers, in order)
+        schema.rs  parse.rs  config.toml format and parsing into Settings
+        select.rs          profiles, enable/disable steps, overrides → which rules run
       directives.rs        inline disable/enable parsing + region pass
       fix.rs               apply_fixes
       spell.rs             SpellChecker trait, Misspelling, word filtering
@@ -44,14 +47,17 @@ crates/
   gramblit/                binary: CLI, config discovery, file I/O, formatters, spell process
     src/
       main.rs              thin: parse args, call run(), map result to exit code
-      cli.rs               clap definitions only
+      cli.rs               clap definitions, and the command line as a config layer
       run.rs               orchestration: discover config, read inputs, check, print
-      config_discovery.rs  $CONF and .gramblit.toml search, file loading
+      config_discovery.rs  $CONF and .gramblit.toml search, globs, GRAMBLIT_* variables
+      setup.rs             builds one Checker per project config from every source
+      print_config.rs      --print-config
       spell_process.rs     hunspell/aspell child-process SpellChecker
       output/              one file per formatter
         mod.rs  human.rs  gnu.rs  json.rs  jsonl.rs  diff.rs
     tests/
       cli.rs               end to end: exit codes, stdin, switches
+      config.rs            end to end: config files, discovery, --check-config, --print-config
       golden.rs            runs every case in golden/
       golden/              <name>.{txt,md,tex,html} + expected <name>.jsonl
   (gramblit-lsp/)          future: LSP server reusing gramblit-core

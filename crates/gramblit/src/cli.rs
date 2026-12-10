@@ -1,6 +1,9 @@
-//! Command-line definitions (clap only). See `docs/cli.md`.
+//! Command-line definitions (clap), and turning them into a config layer. See `docs/cli.md`.
 
-use clap::{Parser, ValueEnum};
+use std::path::PathBuf;
+
+use clap::{ArgMatches, CommandFactory, FromArgMatches, Parser, ValueEnum};
+use gramblit_core::{Override, Pos, Select, Settings, Severity};
 
 use crate::output::Format;
 
@@ -11,6 +14,45 @@ pub(crate) struct Args {
     /// Files to check. With none, or `-`, reads stdin.
     pub(crate) files: Vec<String>,
 
+    /// Treat stdin as this file: its name picks the input format and project config.
+    #[arg(long, value_name = "NAME")]
+    pub(crate) stdin_filename: Option<String>,
+
+    /// Turn on rules or categories (repeatable, comma-separated).
+    #[arg(short = 'e', long, value_name = "LIST")]
+    pub(crate) enable: Vec<String>,
+    /// Turn off rules or categories (repeatable, comma-separated).
+    #[arg(short = 'd', long, value_name = "LIST")]
+    pub(crate) disable: Vec<String>,
+    /// Turn off everything, then turn on only these rules or categories.
+    #[arg(long, value_name = "LIST")]
+    pub(crate) only: Vec<String>,
+    /// Profile: minimal, default, strict, or one from your config.
+    #[arg(short = 'p', long, value_name = "NAME")]
+    pub(crate) profile: Option<String>,
+    /// Report only diagnostics at this severity or above.
+    #[arg(short = 's', long, value_enum, value_name = "SEV")]
+    pub(crate) min_severity: Option<SeverityArg>,
+    /// Override one rule parameter, e.g. long-sentence.max_words=25 (repeatable).
+    #[arg(long, value_name = "ID.PARAM=VALUE")]
+    pub(crate) set: Vec<String>,
+
+    /// Load an extra rule file after all others (repeatable).
+    #[arg(short = 'r', long, value_name = "FILE")]
+    pub(crate) rules: Vec<PathBuf>,
+    /// Don't load the bundled rules.
+    #[arg(long)]
+    pub(crate) no_builtin_rules: bool,
+    /// Use this file in place of the user config file.
+    #[arg(short = 'c', long, value_name = "FILE", env = "GRAMBLIT_CONFIG")]
+    pub(crate) config: Option<PathBuf>,
+    /// Ignore ~/.config/gramblit entirely.
+    #[arg(long)]
+    pub(crate) no_user_config: bool,
+    /// Don't search for .gramblit.toml.
+    #[arg(long)]
+    pub(crate) no_project_config: bool,
+
     /// Output format [default: human on a terminal, gnu otherwise]
     #[arg(short = 'o', long = "format", value_enum)]
     pub(crate) format: Option<FormatArg>,
@@ -18,6 +60,12 @@ pub(crate) struct Args {
     /// Run every loaded rule's examples and report failures.
     #[arg(long)]
     pub(crate) test_rules: bool,
+    /// Validate all config, rule, and lexicon files.
+    #[arg(long)]
+    pub(crate) check_config: bool,
+    /// Print the merged effective config as TOML.
+    #[arg(long)]
+    pub(crate) print_config: bool,
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
@@ -36,5 +84,128 @@ impl From<FormatArg> for Format {
             FormatArg::Json => Format::Json,
             FormatArg::Jsonl => Format::Jsonl,
         }
+    }
+}
+
+#[derive(Debug, Clone, Copy, ValueEnum)]
+pub(crate) enum SeverityArg {
+    Error,
+    Warning,
+    Info,
+}
+
+/// Parsed arguments plus the `-e`/`-d`/`--only` steps in command-line order.
+pub(crate) fn parse() -> (Args, Vec<Select>) {
+    let matches = Args::command().get_matches();
+    let args = Args::from_arg_matches(&matches).unwrap_or_else(|e| e.exit());
+    let steps = selection_steps(&matches);
+    (args, steps)
+}
+
+fn selection_steps(m: &ArgMatches) -> Vec<Select> {
+    let mut indexed: Vec<(usize, &str, &String)> = Vec::new();
+    for id in ["enable", "disable", "only"] {
+        if let (Some(vals), Some(idx)) = (m.get_many::<String>(id), m.indices_of(id)) {
+            indexed.extend(idx.zip(vals).map(|(i, v)| (i, id, v)));
+        }
+    }
+    indexed.sort_by_key(|(i, _, _)| *i);
+    let mut steps = Vec::new();
+    for (_, id, list) in indexed {
+        if id == "only" {
+            steps.push(Select::DisableAll);
+        }
+        for name in list.split(',').map(str::trim).filter(|n| !n.is_empty()) {
+            steps.push(match id {
+                "disable" => Select::Disable(name.to_owned(), Pos::default()),
+                _ => Select::Enable(name.to_owned(), Pos::default()),
+            });
+        }
+    }
+    steps
+}
+
+/// The command line as a config layer. Errors are usage messages.
+pub(crate) fn settings(args: &Args, steps: Vec<Select>) -> Result<Settings, String> {
+    let mut overrides: Vec<Override> = Vec::new();
+    for s in &args.set {
+        let (id, param, value) = parse_set(s)?;
+        let mut o = Override {
+            id: id.to_owned(),
+            ..Override::default()
+        };
+        o.params.insert(param.to_owned(), value);
+        overrides.push(o);
+    }
+    Ok(Settings {
+        profile: args.profile.clone(),
+        min_severity: args.min_severity.map(|s| match s {
+            SeverityArg::Error => Severity::Error,
+            SeverityArg::Warning => Severity::Warning,
+            SeverityArg::Info => Severity::Info,
+        }),
+        select: steps,
+        overrides,
+        ..Settings::default()
+    })
+}
+
+/// `ID.PARAM=VALUE`. The value is read as TOML, or as a plain string if it isn't valid TOML.
+fn parse_set(s: &str) -> Result<(&str, &str, toml::Value), String> {
+    let bad = || format!("--set {s}: expected ID.PARAM=VALUE");
+    let (key, value) = s.split_once('=').ok_or_else(bad)?;
+    let (id, param) = key.split_once('.').ok_or_else(bad)?;
+    if id.is_empty() || param.is_empty() {
+        return Err(bad());
+    }
+    let value = toml::from_str::<toml::Table>(&format!("v = {value}"))
+        .ok()
+        .and_then(|mut t| t.remove("v"))
+        .unwrap_or_else(|| toml::Value::String(value.to_owned()));
+    Ok((id, param, value))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn set_values_are_toml_or_strings() {
+        let (id, param, v) = parse_set("long-sentence.max_words=25").unwrap();
+        assert_eq!(
+            (id, param, v.as_integer()),
+            ("long-sentence", "max_words", Some(25))
+        );
+        assert_eq!(
+            parse_set("oxford-comma.prefer=never").unwrap().2.as_str(),
+            Some("never")
+        );
+        assert_eq!(parse_set("x.y=\"a b\"").unwrap().2.as_str(), Some("a b"));
+        assert!(parse_set("nodot=1").is_err());
+        assert!(parse_set("x.y").is_err());
+    }
+
+    #[test]
+    fn selection_steps_keep_command_line_order() {
+        let m = Args::command().get_matches_from([
+            "gramblit",
+            "-d",
+            "style",
+            "--only",
+            "a,b",
+            "-e",
+            "passive-voice",
+        ]);
+        let p = Pos::default();
+        assert_eq!(
+            selection_steps(&m),
+            [
+                Select::Disable("style".into(), p),
+                Select::DisableAll,
+                Select::Enable("a".into(), p),
+                Select::Enable("b".into(), p),
+                Select::Enable("passive-voice".into(), p),
+            ]
+        );
     }
 }
