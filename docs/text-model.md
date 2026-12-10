@@ -33,7 +33,16 @@ What rules see: **document → prose → paragraphs → sentences → tokens**.
 
 Gramblit uses the **Penn Treebank** tagset:
 
-`CC CD DT EX FW IN JJ JJR JJS LS MD NN NNS NNP NNPS PDT POS PRP PRP$ RB RBR RBS RP SYM TO UH VB VBD VBG VBN VBP VBZ WDT WP WP$ WRB`, plus punctuation tags equal to the mark itself (`,`, `.`, `:`, `(`, `)`, `"`).
+`CC CD DT EX FW IN JJ JJR JJS LS MD NN NNS NNP NNPS PDT POS PRP PRP$ RB RBR RBS RP SYM TO UH VB VBD VBG VBN VBP VBZ WDT WP WP$ WRB`, plus Penn's punctuation tags:
+
+| Tag | Marks |
+|---|---|
+| `.` | `.` `!` `?` `…` |
+| `,` | `,` |
+| `:` | `:` `;` `-` `--` `---` `...` `–` `—` |
+| `(` / `)` | `(` `[` `{` / `)` `]` `}` |
+| `"` | every straight or curly quote, `«`, `»`, and `` ` `` |
+| `SYM` | any other mark |
 
 A token can carry **several** tags, because Gramblit doesn't guess which one is right.
 "Can" is `MD`, `NN`, and `VB`.
@@ -41,6 +50,8 @@ A `pos` condition matches if *any* tag left after [disambiguation](#disambiguati
 This keeps the tagger simple and predictable, and authors can tighten matches with disambiguation rules and antipatterns.
 
 Words that aren't in the lexicon get tags guessed from suffix and shape rules in `data/en/guess.toml`: `-ly` → `RB`, `-ed` → `VBD,VBN,JJ`, `-ing` → `VBG,NN,JJ`, `-s` → `NNS,VBZ`, a capitalized word in the middle of a sentence → `NNP`, and `NN` when nothing else applies.
+The capitalized rule comes first, then the suffix rules in file order; the first that applies wins.
+A guessed word's lemma is the word itself, lowercased unless it's tagged `NNP`.
 
 ## Lexicon
 
@@ -55,13 +66,18 @@ runs	run	NNS,VBZ
 don't	do	VBP+RB
 ```
 
+* Blank lines and lines starting with `#` are ignored.
 * A word can appear on more than one line (for different lemmas).
   The lines' tags are combined.
 * Lookup tries the word as written, then lowercase.
-  For a hyphenated word that isn't found, it tries the last part (e.g. `well-known` → `known`).
+  A curly apostrophe (`’`) counts as a straight one.
+  For a hyphenated word that isn't found, it tries the last part, and puts the earlier parts back on the lemma (e.g. `well-known` → `known`, lemma `well-know`).
 * Entries in the user's `$CONF/lexicon.txt` and the project's lexicon add to the bundled lexicon.
   To override a word's tags completely, put `!` at the start of its first line, e.g. `!lead	lead	VB,VBP`.
+  That drops what earlier files said about the word; the file's own later lines for it still add.
+* An unknown tag is an error, reported with its file, line, and column.
 * Inflection transforms (`{N:past}` and so on) work by searching for a word with the same lemma and the target tag.
+  If there are several, the first in load order wins.
 
 **Data provenance:** the bundled lexicon (`data/en/lexicon.txt`) is generated ahead of time by a script in the repo (`tools/`) and committed, so builds never need the network.
 Its sources:

@@ -44,3 +44,13 @@ Tokens and sentences carry prose offsets, and the offset map turns them into sou
 Why: regex rules run over paragraph text and token rules over tokens, so both need one coordinate system.
 Mapping once, at the end, matches the pipeline diagram and keeps decoded entities covering their whole source text.
 Docs: architecture.md (crate layout, pipeline, markup filters), text-model.md (sentences and tokens).
+
+## 2026-12-10: Penn punctuation tags, and lexicon details
+
+Decision: punctuation tokens get Penn's punctuation tags (`!` and `?` are `.`, `;` and dashes are `:`, every quote is `"`, and so on), not the mark itself.
+Lexicon files allow `#` comments, treat `’` as `'`, and reject unknown tags.
+A hyphenated word found by its last part gets the earlier parts back on its lemma.
+The lexicon is parsed when the `Checker` is built rather than lazily; the 50 ms startup target is rechecked with the full lexicon in stage 13.
+Why: tagging `!` as `.` lets one `pos` condition match every sentence end.
+The other points were unspecified, and building eagerly lets data errors surface when files load.
+Docs: text-model.md (part-of-speech tags, lexicon), architecture.md (crate layout, performance targets).

@@ -12,9 +12,10 @@ Cargo.toml                 workspace; shared deps in [workspace.dependencies]
 crates/
   gramblit-core/           library: everything except process I/O and argument parsing
     src/
-      lib.rs               re-exports only (Checker, Diagnostic, LocatedDiagnostic, SpellChecker, apply_fixes)
+      lib.rs               re-exports only (Checker, Diagnostic, LocatedDiagnostic, Lexicon, DataError, SpellChecker, apply_fixes)
       checker.rs           Checker::new / check: wires the stages together
       diagnostic.rs        Diagnostic, LocatedDiagnostic, Span, Suggestion, Severity, Category; sort + dedup
+      error.rs             DataError: file:line:col errors in data files
       lines.rs             LineIndex: byte offset → line and column
       config.rs            ResolvedConfig, profile/override merging (no file I/O)
       directives.rs        inline disable/enable parsing + region pass
@@ -25,8 +26,8 @@ crates/
         text.rs  markdown.rs  latex.rs  html.rs
       text/                paragraph/sentence split, tokenizer
         mod.rs  sentence.rs  token.rs
-      lexicon/             load, lookup, suffix guessing, disambiguation
-        mod.rs  guess.rs  disambig.rs
+      lexicon/             load, lookup, suffix guessing, tagging, disambiguation
+        mod.rs  load.rs  guess.rs  tag.rs  disambig.rs
       rules/               rule data model and engine
         mod.rs             RuleSet, RuleInfo, TOML schema types
         load.rs            parse + validate TOML, compile regexes
@@ -178,7 +179,7 @@ These are requirements for v1, even though v1 has no editor support:
 ## Performance targets
 
 * Startup with the bundled rules and lexicon: under 50 ms.
-  The lexicon is embedded with `include_str!` and parsed lazily into a hash map.
+  The lexicon is embedded with `include_str!` and parsed into a hash map when the `Checker` is built.
   If that turns out to be too slow, it can be pre-built into an `fst`.
 * Throughput: at least 1 MB of prose per second, not counting spelling.
 

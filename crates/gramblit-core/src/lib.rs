@@ -5,7 +5,13 @@
 //! See `docs/architecture.md`.
 
 mod diagnostic;
+mod error;
 mod fix;
+#[cfg_attr(
+    not(test),
+    expect(dead_code, reason = "used by Checker::check from stage 4")
+)]
+mod lexicon;
 mod lines;
 #[cfg_attr(
     not(test),
@@ -19,5 +25,7 @@ mod markup;
 mod text;
 
 pub use diagnostic::{Category, Diagnostic, LocatedDiagnostic, Severity, Span, Suggestion};
+pub use error::DataError;
 pub use fix::apply_fixes;
+pub use lexicon::{Lexicon, LexiconBuilder};
 pub use lines::LineIndex;

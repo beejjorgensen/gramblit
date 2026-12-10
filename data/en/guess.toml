@@ -1,0 +1,46 @@
+# Tags for words that aren't in the lexicon (see docs/text-model.md § Part-of-speech tags).
+# The first rule that applies wins: `capitalized`, then each `[[suffix]]` in order, then `default`.
+
+# Tags for a word that isn't in the lexicon.
+default = ["NN"]
+
+# Tags for a capitalized word that isn't the first word of its sentence.
+capitalized = ["NNP"]
+
+# `ends` is compared ignoring case.
+# `min_length` is the shortest word (in characters) the rule applies to.
+[[suffix]]
+ends = "'s"
+tags = ["NN+POS"]
+min_length = 3
+
+[[suffix]]
+ends = "ly"
+tags = ["RB"]
+min_length = 4
+
+[[suffix]]
+ends = "ed"
+tags = ["VBD", "VBN", "JJ"]
+min_length = 4
+
+[[suffix]]
+ends = "ing"
+tags = ["VBG", "NN", "JJ"]
+min_length = 5
+
+# Before "s", so that "glass" and "focus" aren't taken as plurals.
+[[suffix]]
+ends = "ss"
+tags = ["NN"]
+min_length = 3
+
+[[suffix]]
+ends = "us"
+tags = ["NN"]
+min_length = 4
+
+[[suffix]]
+ends = "s"
+tags = ["NNS", "VBZ"]
+min_length = 3
