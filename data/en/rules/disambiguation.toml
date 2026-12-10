@@ -1,0 +1,27 @@
+# Disambiguation rules: they narrow tokens' tags before any rule runs.
+# See docs/text-model.md § Disambiguation rules. They run in this order, once per sentence.
+
+[meta]
+name = "disambiguation"
+format = 1
+language = "en"
+
+# "to" before a word that can be a base-form verb makes it one: "want to run".
+[[disambiguate]]
+id = "to-verb"
+pattern = [ { word = "to" }, { pos = "VB", mark = true } ]
+keep = "VB"
+examples = [
+  { text = "I want to run.", token = "run", tags = "VB" },
+  { text = "I want to can peaches.", token = "can", tags = "VB" },
+]
+
+# After a determiner or possessive, a word that can be a noun isn't a verb or modal.
+[[disambiguate]]
+id = "det-noun"
+pattern = [ { pos = "DT|PRP\\$" }, { pos = "NN.*", mark = true } ]
+remove = "VB.*|MD"
+examples = [
+  { text = "The can is empty.", token = "can", tags = "NN" },
+  { text = "Their run ended.", token = "run", tags = "NN" },
+]

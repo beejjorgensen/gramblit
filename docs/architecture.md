@@ -59,6 +59,7 @@ data/
   latex.toml               LaTeX text commands (language-neutral)
   en/
     rules/<category>.toml  one file per category: grammar.toml, typo.toml, …
+    rules/disambiguation.toml  bundled [[disambiguate]] tables, loaded first
     lexicon.txt  abbreviations.txt  guess.toml
 tools/                     lexicon generation scripts (not run during a build)
 ```

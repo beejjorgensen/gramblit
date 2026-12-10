@@ -1,7 +1,7 @@
 //! Token patterns (see `docs/rules.md` § Token patterns): compiled elements, the token view
 //! they match against, and the matcher.
 
-mod compile;
+pub(crate) mod compile;
 mod matcher;
 
 use std::ops::Range;

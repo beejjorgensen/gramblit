@@ -9,6 +9,29 @@ pub(super) struct RuleFile {
     pub(super) meta: Meta,
     #[serde(default)]
     pub(super) rule: Vec<Spanned<RuleDef>>,
+    #[serde(default)]
+    pub(super) disambiguate: Vec<Spanned<DisambigDef>>,
+}
+
+/// A `[[disambiguate]]` table (see `docs/text-model.md` § Disambiguation rules).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct DisambigDef {
+    pub(crate) id: Spanned<String>,
+    pub(crate) pattern: Vec<ElementDef>,
+    pub(crate) keep: Option<Spanned<String>>,
+    pub(crate) remove: Option<Spanned<String>>,
+    pub(crate) set: Option<Spanned<String>>,
+    #[serde(default)]
+    pub(crate) examples: Vec<DisambigExampleDef>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct DisambigExampleDef {
+    pub(crate) text: String,
+    pub(crate) token: String,
+    pub(crate) tags: String,
 }
 
 #[derive(Debug, Deserialize)]

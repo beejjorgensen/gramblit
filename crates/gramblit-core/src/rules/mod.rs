@@ -7,7 +7,7 @@ pub(crate) mod pattern;
 mod phrases;
 pub(crate) mod regex;
 pub(crate) mod run;
-mod schema;
+pub(crate) mod schema;
 pub(crate) mod template;
 
 use crate::diagnostic::{Category, Severity};
@@ -22,6 +22,7 @@ use template::Template;
 #[derive(Debug)]
 pub struct RuleSet {
     pub(crate) rules: Vec<Rule>,
+    pub(crate) disambig: Vec<crate::lexicon::disambig::Disambiguation>,
 }
 
 /// What a rule is, for listing and explaining it.

@@ -4,9 +4,10 @@
 use crate::config::ResolvedConfig;
 use crate::diagnostic::{Diagnostic, sort_and_dedup};
 use crate::lexicon::Lexicon;
+use crate::lexicon::disambig::{self, Disambiguation};
 use crate::lexicon::tag::tag_sentence;
 use crate::markup::{self, InputFormat};
-use crate::rules::pattern::Tokens;
+use crate::rules::pattern::{TokenView, Tokens};
 use crate::rules::run::{Env, pattern_diagnostics, regex_diagnostics};
 use crate::rules::{Rule, RuleInfo, RuleSet, TestFailure, examples};
 use crate::text::{self, Abbreviations};
@@ -15,6 +16,7 @@ use crate::text::{self, Abbreviations};
 #[derive(Debug)]
 pub struct Checker {
     rules: Vec<Rule>,
+    disambig: Vec<Disambiguation>,
     enabled: Vec<bool>,
     lexicon: Lexicon,
     abbrevs: Abbreviations,
@@ -29,6 +31,7 @@ impl Checker {
         let enabled = rules.rules.iter().map(|r| r.info.enabled).collect();
         Self {
             rules: rules.rules,
+            disambig: rules.disambig,
             enabled,
             lexicon,
             abbrevs,
@@ -46,9 +49,28 @@ impl Checker {
 
     /// Runs every rule's examples with only that rule enabled.
     pub fn test_rules(&self) -> Vec<TestFailure> {
-        examples::run(&self.rules, |i, text| {
+        let mut failures = disambig::run_examples(&self.disambig, |text| self.tokens(text));
+        failures.extend(examples::run(&self.rules, |i, text| {
             self.check_with(text, InputFormat::Text, &|j| j == i)
-        })
+        }));
+        failures
+    }
+
+    /// Every token of plain `text`, tagged and disambiguated.
+    fn tokens(&self, text: &str) -> Vec<TokenView> {
+        let prose = markup::filter(text, InputFormat::Text);
+        text::analyze(&prose, &self.abbrevs)
+            .iter()
+            .flat_map(|p| &p.sentences)
+            .flat_map(|s| self.tag(&prose.text, s).items)
+            .collect()
+    }
+
+    fn tag(&self, prose: &str, sentence: &text::Sentence) -> Tokens {
+        let analyses = tag_sentence(&self.lexicon, prose, sentence);
+        let mut toks = Tokens::new(prose, sentence, analyses);
+        disambig::apply(&self.disambig, &mut toks);
+        toks
     }
 
     fn check_with(
@@ -75,8 +97,7 @@ impl Checker {
                 regex_diagnostics(rule, para.range.clone(), &env, &mut out);
             }
             for sentence in &para.sentences {
-                let analyses = tag_sentence(&self.lexicon, &prose.text, sentence);
-                let toks = Tokens::new(&prose.text, sentence, analyses);
+                let toks = self.tag(&prose.text, sentence);
                 for rule in &active {
                     pattern_diagnostics(rule, &toks, &env, &mut out);
                 }
@@ -166,5 +187,26 @@ mod tests {
         let mut c = bundled();
         c.enabled.iter_mut().for_each(|e| *e = false);
         assert!(c.check("It was a apple.", InputFormat::Text).is_empty());
+    }
+
+    #[test]
+    fn disambiguation_runs_before_rules() {
+        let mut rules = RuleSetBuilder::bundled();
+        let modal = "[meta]\nname = \"t\"\nformat = 1\nlanguage = \"en\"\n\
+                     [[rule]]\nid = \"modal\"\ncategory = \"grammar\"\nmessage = \"m\"\npattern = [ { pos = \"MD\" } ]\n";
+        rules.add("t.toml", modal).unwrap();
+        let c = Checker::new(
+            &ResolvedConfig::default(),
+            rules.build(),
+            LexiconBuilder::bundled().build(),
+        );
+        let hits = |s: &str| {
+            c.check(s, InputFormat::Text)
+                .iter()
+                .filter(|d| d.rule == "modal")
+                .count()
+        };
+        assert_eq!(hits("I can go."), 1);
+        assert_eq!(hits("The can is empty."), 0, "det-noun removed MD");
     }
 }

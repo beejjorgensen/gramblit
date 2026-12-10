@@ -14,7 +14,7 @@ fn fail<T>(at: Option<usize>, msg: impl Into<String>) -> Result<T, Fail> {
     Err((at, msg.into()))
 }
 
-fn valid_id(id: &str) -> bool {
+pub(super) fn valid_id(id: &str) -> bool {
     !id.is_empty()
         && id.split('-').all(|part| {
             !part.is_empty()

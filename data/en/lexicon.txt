@@ -945,6 +945,8 @@ welcome	welcome	VB,VBP,JJ,NN,UH
 welcomed	welcome	VBD,VBN
 
 # Nouns
+run	run	NN
+runs	run	NNS
 apple	apple	NN
 apples	apple	NNS
 banana	banana	NN

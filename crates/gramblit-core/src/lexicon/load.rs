@@ -106,7 +106,7 @@ impl LexiconBuilder {
 }
 
 /// Comma-separated tags, each a Penn tag or Penn tags joined with `+`.
-fn parse_tags(field: &str) -> Result<Vec<String>, String> {
+pub(crate) fn parse_tags(field: &str) -> Result<Vec<String>, String> {
     let mut tags = Vec::new();
     for tag in field.split(',').map(str::trim) {
         if tag.is_empty() || !tag.split('+').all(|t| PENN.contains(&t)) {

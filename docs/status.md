@@ -15,7 +15,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 2. Text pipeline for plain text: offset map, paragraphs, sentences, tokens ([text-model.md](text-model.md#sentences-and-tokens))
 - [x] 3. Hand-curated seed lexicon and tag guessing ([text-model.md](text-model.md#lexicon))
 - [x] 4. Rule engine: loading, patterns, phrases, regex, variants, templates, `Checker`, `--test-rules`, first rules, basic CLI ([rules.md](rules.md))
-- [ ] 5. Disambiguation rules ([text-model.md](text-model.md#disambiguation-rules))
+- [x] 5. Disambiguation rules ([text-model.md](text-model.md#disambiguation-rules))
 - [ ] 6. Starter rule set, builtins, catalog test ([rule-catalog.md](rule-catalog.md))
 - [ ] 7. Config resolution, profiles, discovery, `--check-config`, `--print-config` ([config.md](config.md))
 - [ ] 8. The rest of the CLI switches and exit codes ([cli.md](cli.md))

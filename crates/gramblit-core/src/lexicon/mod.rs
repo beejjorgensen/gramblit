@@ -1,6 +1,7 @@
 //! The lexicon: word → lemmas and POS tags, with suffix guessing for unknown words.
 //! See `docs/text-model.md` § Lexicon and § Part-of-speech tags.
 
+pub(crate) mod disambig;
 mod guess;
 mod load;
 pub(crate) mod tag;
@@ -8,6 +9,7 @@ pub(crate) mod tag;
 use std::collections::HashMap;
 
 pub use load::LexiconBuilder;
+pub(crate) use load::parse_tags;
 
 use guess::Guesser;
 

@@ -65,3 +65,13 @@ An empty regex match is skipped, while an empty `mark` group reports an insertio
 `[meta]` must say `format = 1` and `language = "en"`.
 Why: the spec left these open, and each choice is the one that keeps rule files unambiguous.
 Docs: rules.md (rule files, variants, matchers, token patterns, suggestions and messages), architecture.md (crate layout), status.md.
+
+## 2026-12-10: Disambiguation details
+
+Decision: bundled `[[disambiguate]]` tables live in their own file, `data/en/rules/disambiguation.toml`, loaded before the category files.
+Their ids are kebab-case.
+A marked element that takes several tokens has the action applied to each.
+Examples are checked with every disambiguation rule applied, comparing the exact tag list.
+Why: disambiguation tables belong to no category, so a category file would be the wrong home.
+Examples run the way real checking does, so they catch interactions between tables.
+Docs: text-model.md (disambiguation rules), architecture.md (crate layout).

@@ -2,14 +2,19 @@
 
 use std::collections::HashSet;
 
-use super::compile::compile_rule;
+use super::compile::{compile_rule, valid_id};
 use super::schema::RuleFile;
 use super::{Rule, RuleSet};
 use crate::error::DataError;
+use crate::lexicon::disambig::{self, Disambiguation};
 use crate::lines::LineIndex;
 
-/// The bundled rule files, one per category.
+/// The bundled rule files: disambiguation first, then one file per category.
 const BUNDLED: &[(&str, &str)] = &[
+    (
+        "disambiguation.toml",
+        include_str!("../../../../data/en/rules/disambiguation.toml"),
+    ),
     (
         "grammar.toml",
         include_str!("../../../../data/en/rules/grammar.toml"),
@@ -24,10 +29,12 @@ const BUNDLED: &[(&str, &str)] = &[
     ),
 ];
 
-/// Collects rule files in load order. A rule whose id is already loaded replaces it.
+/// Collects rule files in load order. A rule (or disambiguation rule) whose id is already
+/// loaded replaces it.
 #[derive(Debug, Default)]
 pub struct RuleSetBuilder {
     rules: Vec<Rule>,
+    disambig: Vec<Disambiguation>,
 }
 
 impl RuleSetBuilder {
@@ -80,17 +87,45 @@ impl RuleSetBuilder {
                 compile_rule(name, def).map_err(|(at, msg)| error(at.unwrap_or(start), msg))?;
             compiled.push(rule);
         }
+        let mut seen = HashSet::new();
+        let mut disambigs = Vec::new();
+        for def in file.disambiguate {
+            let start = def.span().start;
+            let def = def.into_inner();
+            let id = def.id.get_ref().clone();
+            if !valid_id(&id) {
+                return Err(error(
+                    def.id.span().start,
+                    format!("bad id \"{id}\": use kebab-case"),
+                ));
+            }
+            if !seen.insert(id.clone()) {
+                let msg = format!("duplicate disambiguation id \"{id}\" in this file");
+                return Err(error(def.id.span().start, msg));
+            }
+            let d = disambig::compile(def).map_err(|(at, msg)| error(at.unwrap_or(start), msg))?;
+            disambigs.push(d);
+        }
         for rule in compiled {
             match self.rules.iter_mut().find(|r| r.info.id == rule.info.id) {
                 Some(old) => *old = rule,
                 None => self.rules.push(rule),
             }
         }
+        for d in disambigs {
+            match self.disambig.iter_mut().find(|o| o.id == d.id) {
+                Some(old) => *old = d,
+                None => self.disambig.push(d),
+            }
+        }
         Ok(())
     }
 
     pub fn build(self) -> RuleSet {
-        RuleSet { rules: self.rules }
+        RuleSet {
+            rules: self.rules,
+            disambig: self.disambig,
+        }
     }
 }
 
@@ -217,5 +252,19 @@ mod tests {
     fn phrases_take_no_suggest() {
         let body = "[[rule]]\nid = \"p\"\ncategory = \"style\"\nmessage = \"m\"\nsuggest = [\"x\"]\nphrases = [[\"a b\", \"c\"]]\n";
         assert!(err(body).contains("not suggest"));
+    }
+
+    #[test]
+    fn disambiguation_tables_load_and_replace_by_id() {
+        let d = "[[disambiguate]]\nid = \"d\"\npattern = [ { mark = true } ]\nset = \"NN\"\n";
+        let mut b = RuleSetBuilder::default();
+        b.add("a.toml", &format!("{HEAD}{d}")).unwrap();
+        b.add("b.toml", &format!("{HEAD}{}", d.replace("NN", "VB")))
+            .unwrap();
+        assert_eq!(b.build().disambig.len(), 1);
+        assert!(err(&format!("{d}{d}")).contains("duplicate disambiguation id"));
+        assert!(err(&d.replace("\"d\"", "\"D d\"")).contains("bad id"));
+        let e = err(&d.replace("set = \"NN\"", "keep = \"(\""));
+        assert!(e.starts_with("t.toml:8:8: error: bad regex"), "{e}");
     }
 }

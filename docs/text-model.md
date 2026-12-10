@@ -94,14 +94,16 @@ They live in the same files as rules, are loaded and replaced by `id` the same w
 
 | Field | Meaning |
 |---|---|
-| `id` | Unique id (its namespace is separate from rule ids) |
+| `id` | Unique kebab-case id (its namespace is separate from rule ids) |
 | `pattern` | A [token pattern](rules.md#token-patterns). Exactly one element must have `mark = true`. |
 | `keep` | Tag regex: drop any tags of the marked token that **don't** match |
 | `remove` | Tag regex: drop any tags of the marked token that **do** match |
 | `set` | Replace the marked token's tags with this comma-separated list |
-| `examples` | Optional `{ text = "…", token = "can", tags = "MD" }` cases, checked by `--test-rules` |
+| `examples` | Optional `{ text = "…", token = "can", tags = "MD" }` cases, checked by `--test-rules`. The text is tagged with every disambiguation rule applied, and the first token with that text must have exactly those tags, in that order. |
 
 Exactly one of `keep`, `remove`, or `set` is required.
+If the marked element takes several tokens, the action applies to each.
+The bundled tables are in `data/en/rules/disambiguation.toml`, which loads before the other bundled rule files.
 If an action would leave a token with no tags, it's skipped.
 
 ```toml
