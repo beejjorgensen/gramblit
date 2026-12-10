@@ -1,0 +1,99 @@
+# Built-in Rule Catalog (v1 starter set)
+
+These rules ship in `data/en/rules/*.toml`.
+Every one can be tuned (see [config.md](config.md)).
+"Default" means its state in the `default` profile.
+The `strict` profile turns on everything in `style` and `typography` as well.
+
+The examples here are only illustrations.
+The rule files hold the authoritative examples, which `--test-rules` runs.
+
+## On by default
+
+| id | Category | Severity | Fixable | Matcher | Example → suggestion |
+|---|---|---|---|---|---|
+| `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university* |
+| `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
+| `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
+| `its-its` | usage | error | no | pattern | *its raining* → *it's*; *it's tail* → *its* |
+| `your-youre` | usage | error | no | pattern | *your welcome* → *you're* |
+| `their-there-theyre` | usage | error | no | variants | *their is* → *there is*; *there car* → *their car* |
+| `then-than` | usage | error | no | pattern | *bigger then* → *bigger than* |
+| `lose-loose` | usage | warning | no | pattern | *loose the game* → *lose* |
+| `subject-verb-basic` | grammar | error | no | variants | *he don't* → *he doesn't*; *they was* → *they were* |
+| `sentence-capital` | punctuation | warning | yes | pattern (`sentence_start`) | *the end. then…* → *Then* |
+| `double-space` | typography | info | yes | regex | two spaces between words → one |
+| `space-before-punct` | punctuation | warning | yes | regex | *Hello , world* → *Hello, world* |
+| `missing-space-after-punct` | punctuation | warning | yes | regex | *one,two* → *one, two* (not inside numbers or URLs) |
+| `spelling` | typo | error | no | builtin | see [spelling.md](spelling.md) |
+
+## Off by default (turned on by `strict`)
+
+| id | Category | Severity | Params | Matcher | Flags |
+|---|---|---|---|---|---|
+| `passive-voice` | style | info | — | pattern | *was thrown*, *is being considered* |
+| `long-sentence` | style | info | `max_words = 35` | builtin `sentence-length` | Sentences longer than `max_words` |
+| `wordiness` | style | info | — | phrases | *in order to* → *to*, *at this point in time* → *now* |
+| `weasel-words` | style | info | — | phrases | *very*, *quite*, *fairly*, *somewhat* (no suggestion) |
+| `cliches` | style | info | — | phrases | *at the end of the day*, *low-hanging fruit* |
+| `adverb-overuse` | style | info | — | pattern (`pos = "RB"`, `-ly`) | *really quickly ran* |
+| `smart-quotes` | typography | info | `style = "curly"` | regex | `"quoted"` → `“quoted”` |
+| `oxford-comma` | punctuation | info | `prefer = "always"` | builtin `oxford-comma` | *red, white and blue* → *red, white, and blue* |
+
+## Worked examples
+
+`a-an` is the worked example for `[[rule.variant]]` in [rules.md](rules.md#variants).
+Two more:
+
+```toml
+[[rule]]
+id = "repeated-word"
+category = "typo"
+severity = "error"
+fixable = true
+message = "Repeated word \"{1}\"."
+pattern = [ { regex = "[\\w'-]+" }, { same_as = 1, mark = true } ]
+suggest = [""]
+antipatterns = [
+  [ { word = "that" }, { word = "that" } ],
+  [ { word = "had" }, { word = "had" } ],
+]
+examples = [
+  { bad = "It was the the best.", fix = "It was the best." },
+  { good = "He said that that was fine." },
+]
+```
+
+The marked span is the second word.
+The suggestion `""` deletes it along with the space before it (see [deletions in pattern rules](rules.md#suggestions-and-messages)).
+
+```toml
+[[rule]]
+id = "subject-verb-basic"
+category = "grammar"
+severity = "error"
+message = "\"{2}\" doesn't agree with \"{1}\"."
+
+[[rule.variant]]
+pattern = [ { words = ["he", "she", "it"] }, { word = "don't", mark = true } ]
+suggest = ["doesn't"]
+examples = [ { bad = "He don't care.", fix = "He doesn't care." }, { good = "They don't care." } ]
+
+[[rule.variant]]
+pattern = [ { words = ["they", "we", "you"] }, { word = "was", mark = true } ]
+suggest = ["were"]
+examples = [ { bad = "They was late.", fix = "They were late." }, { good = "It was late." } ]
+```
+
+## Adding to this catalog
+
+A new bundled rule needs:
+
+* a unique id
+* `bad` and `good` examples
+* a row in this file
+* a decision on whether it's on by default
+
+Lean toward default-off for anything with noticeable false positives.
+Fixable rules have to be safe enough to apply without a human looking.
+When in doubt, mark them non-fixable.
