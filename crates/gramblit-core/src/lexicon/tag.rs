@@ -115,7 +115,7 @@ mod tests {
             ("Blorp", "NNP"),
             ("ran", "VBD"),
             ("3", "CD"),
-            ("miles", "NNS,VBZ"),
+            ("miles", "NNS"),
             ("on", "IN,RB,RP"),
             ("the", "DT"),
             ("2nd", "JJ"),

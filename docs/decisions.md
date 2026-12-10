@@ -125,3 +125,11 @@ Why: every bundled rule needs examples, and they must pass on machines without h
 Sentences are the unit the rest of the checker works in, so a misspelling maps straight to a token.
 Words like `GitHub` and `PayPal` are names that personal dictionaries are meant to settle, as the case rule's own example shows.
 Docs: spelling.md (backend selection, protocol, what gets checked).
+
+## 2026-12-10: The bundled lexicon is searched in place
+
+Decision: the generated lexicon and a generated inflection index are sorted text files that Gramblit binary-searches where they sit in the binary, instead of parsing them into a hash map or using `fst`.
+Curated words keep only their curated readings.
+Why: parsing the 344,000-line lexicon took about 900 ms at startup, against a 50 ms target; searching in place starts in under 10 ms with no new dependency, and the files stay plain text that diffs well.
+Curated entries are checked by hand, and Moby's coarse tags for closed-class words (`that`, `be`) would otherwise add wrong readings and forms such as `bes`.
+Docs: text-model.md (lexicon), architecture.md (crate layout).

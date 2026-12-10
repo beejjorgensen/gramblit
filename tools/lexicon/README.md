@@ -1,0 +1,29 @@
+# Lexicon generator
+
+`generate.py` builds `data/en/lexicon.txt` and `data/en/inflections.txt` from three inputs.
+The outputs are committed; the build never runs this script or touches the network.
+See [docs/text-model.md § Lexicon](../../docs/text-model.md#lexicon) for the file format and how Gramblit searches it.
+
+## Inputs
+
+| Input | Where | SHA-256 of the file used |
+|---|---|---|
+| Moby Part-of-Speech (`mobypos.txt`, public domain) | Project Gutenberg ebook 3203, `files/mobypos.txt` (for example `https://gutenberg.pglaf.org/3/2/0/3203/files/mobypos.txt`) | `cc81458b820a36253fbeb8106045166a345209d0fbf4cbfc20be2b189f24af82` |
+| WordNet 3.1 database (`wn3.1.dict.tar.gz`) | `https://wordnetcode.princeton.edu/wn3.1.dict.tar.gz` | `3f7d8be8ef6ecc7167d39b10d66954ec734280b5bdcd57f7d9eafe429d11c22a` |
+| `curated.txt` | this directory | — |
+
+Only WordNet's `verb.exc`, `noun.exc`, and `adj.exc` are read.
+
+## Regenerating
+
+```sh
+mkdir -p /tmp/lexsrc/wn && cd /tmp/lexsrc
+# download the two files above, check their SHA-256, then:
+tar -xzf wn3.1.dict.tar.gz -C wn
+cd -   # back to the repo root
+python3 tools/lexicon/generate.py /tmp/lexsrc/mobypos.txt /tmp/lexsrc/wn/dict data/en
+tools/check.sh
+```
+
+To fix a word's tags, edit `curated.txt` (same format as the lexicon) and regenerate.
+A curated word keeps exactly the readings listed there, and the generator doesn't add forms for a curated lemma.

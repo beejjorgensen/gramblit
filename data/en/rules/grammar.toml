@@ -19,12 +19,13 @@ suggest = ["an"]
 antipatterns = [
   [ { word = "a" }, { regex = "(uni|usa|use|usu|uti|eu|one|once|ure).*" } ],
   # Initialisms are read letter by letter: "a URL" ("you-are-el").
-  [ { word = "a" }, { regex = "U[A-Z0-9]+", case_sensitive = true } ],
+  [ { word = "a" }, { regex = "U[A-Z0-9]*", case_sensitive = true } ],
 ]
 examples = [
   { bad = "It was a apple.", fix = "It was an apple." },
   { good = "Paste a URL here." },
   { good = "It is a usage error." },
+  { good = "It has a U shape." },
   { bad = "A owl hooted.", fix = "An owl hooted." },
   { good = "It was a university." },
   { good = "It was a one-off." },

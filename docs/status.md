@@ -23,7 +23,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 10. Markup filters: markdown, html, latex ([architecture.md](architecture.md#markup-filters))
 - [x] 11. Spelling backend ([spelling.md](spelling.md))
 - [x] 12. `--diff` / `--write` ([cli.md](cli.md#fixing))
-- [ ] 13. Lexicon generator from Moby POS and WordNet (`tools/`)
+- [x] 13. Lexicon generator from Moby POS and WordNet (`tools/`)
 - [ ] 14. Golden tests for every format, and the performance targets ([architecture.md](architecture.md#performance-targets))
 
 ## Open to-dos

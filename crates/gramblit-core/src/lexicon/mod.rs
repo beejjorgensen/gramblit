@@ -4,14 +4,16 @@
 pub(crate) mod disambig;
 mod guess;
 mod load;
+mod sorted;
 pub(crate) mod tag;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 pub use load::LexiconBuilder;
 pub(crate) use load::parse_tags;
 
 use guess::Guesser;
+use sorted::Sorted;
 
 /// One lexicon line's meaning: a lemma and its tags.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -24,9 +26,13 @@ pub(crate) struct Reading {
 /// Built by [`LexiconBuilder`]. Immutable once built.
 #[derive(Debug)]
 pub struct Lexicon {
-    /// Keyed by the word as written in the lexicon, with `’` normalized to `'`.
+    /// The bundled lexicon and its inflection index, searched in place.
+    bundled: Option<(Sorted, Sorted)>,
+    /// Readings from added files, keyed by the word as written, with `’` normalized to `'`.
     words: HashMap<String, Vec<Reading>>,
-    /// `(lemma, tag)` → the first word in load order with that reading.
+    /// Words whose bundled readings a `!` line dropped.
+    replaced: HashSet<String>,
+    /// `(lemma, tag)` → the first word in added files with that reading.
     inflections: HashMap<(String, String), String>,
     guesser: Guesser,
 }
@@ -37,7 +43,7 @@ impl Lexicon {
     pub(crate) fn lookup(&self, word: &str) -> Option<Vec<Reading>> {
         let word = normalize(word);
         if let Some(r) = self.find(&word) {
-            return Some(r.clone());
+            return Some(r);
         }
         let (head, last) = word.rsplit_once('-')?;
         let readings = self.find(last)?;
@@ -52,17 +58,36 @@ impl Lexicon {
         )
     }
 
-    fn find(&self, word: &str) -> Option<&Vec<Reading>> {
-        self.words
-            .get(word)
-            .or_else(|| self.words.get(&word.to_lowercase()))
+    fn find(&self, word: &str) -> Option<Vec<Reading>> {
+        self.find_exact(word)
+            .or_else(|| self.find_exact(&word.to_lowercase()))
+    }
+
+    /// Bundled readings (unless replaced), then readings from added files.
+    fn find_exact(&self, word: &str) -> Option<Vec<Reading>> {
+        let mut out: Vec<Reading> = Vec::new();
+        if let Some((lex, _)) = &self.bundled
+            && !self.replaced.contains(word)
+        {
+            out.extend(lex.lines(word).filter_map(load::parse_line));
+        }
+        out.extend(self.words.get(word).into_iter().flatten().cloned());
+        (!out.is_empty()).then_some(out)
     }
 
     /// The word with lemma `lemma` and tag `tag`, for inflection transforms (`{N:past}`).
     pub(crate) fn inflect(&self, lemma: &str, tag: &str) -> Option<&str> {
-        self.inflections
-            .get(&(lemma.to_lowercase(), tag.to_owned()))
-            .map(String::as_str)
+        let lemma = lemma.to_lowercase();
+        let bundled = self.bundled.as_ref().and_then(|(_, infl)| {
+            let line = infl.lines(&format!("{lemma}\t{tag}")).next()?;
+            let word = line.rsplit('\t').next()?;
+            (!self.replaced.contains(word)).then_some(word)
+        });
+        bundled.or_else(|| {
+            self.inflections
+                .get(&(lemma, tag.to_owned()))
+                .map(String::as_str)
+        })
     }
 }
 
