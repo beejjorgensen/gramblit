@@ -21,7 +21,7 @@ crates/
       fix.rs               apply_fixes
       spell.rs             SpellChecker trait, Misspelling, word filtering
       markup/              one file per markup filter
-        mod.rs             ProseSegment, OffsetMap, filter dispatch
+        mod.rs             Prose, OffsetMap, filter dispatch
         text.rs  markdown.rs  latex.rs  html.rs
       text/                paragraph/sentence split, tokenizer
         mod.rs  sentence.rs  token.rs
@@ -89,7 +89,7 @@ These rules keep each change small and local, so a reader (human or agent) can u
 source text
   │  markup filter (text | markdown | latex | html)
   ▼
-prose segments + offset map  ──► inline directives extracted here
+prose + offset map  ──► inline directives extracted here
   │  paragraph & sentence split
   ▼
 sentences
@@ -109,7 +109,14 @@ stdout
 
 ### Markup filters
 
-Each filter produces a list of **prose segments**: pieces of text, each with a mapping from its offsets back to the source, plus a mark for paragraph and block boundaries and a list of directive comments.
+Each filter produces one **prose** string for the document, plus:
+
+* an offset map from prose offsets back to source offsets,
+* the prose offsets where blocks (paragraphs, headings, list items, …) start, and
+* the directive comments it found.
+
+The prose is built from pieces copied from the source, which map byte for byte, and replaced pieces (decoded entities and separators the filter inserts), which map as a unit.
+Every filter skips a leading BOM.
 
 | Format | Kept as prose | Removed |
 |---|---|---|

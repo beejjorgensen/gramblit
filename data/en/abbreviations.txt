@@ -1,0 +1,26 @@
+# Abbreviations that don't end a sentence (see docs/text-model.md § Sentences and tokens).
+# One per line, with its final period. Matching ignores case.
+# Leave out abbreviations that often end sentences, or that are also words (such as "a.m.", "in.", or "no.").
+approx.
+cf.
+co.
+corp.
+dept.
+dr.
+e.g.
+est.
+etc.
+fig.
+i.e.
+inc.
+jr.
+ltd.
+mr.
+mrs.
+ms.
+mt.
+prof.
+sr.
+st.
+vol.
+vs.

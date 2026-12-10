@@ -9,11 +9,11 @@ How Gramblit turns prose into the sentences and tagged tokens that [rules](rules
 
 ## Sentences and tokens
 
-What rules see: **document → prose segments → paragraphs → sentences → tokens**.
+What rules see: **document → prose → paragraphs → sentences → tokens**.
 
 * **Paragraphs:** blank lines, and block-level boundaries reported by the markup filter (headings, list items, table cells, `\par`, `<p>`, and so on).
 * **Sentences:** a paragraph is split after `.`, `!`, `?`, or `…` (optionally followed by closing quotes or brackets) when the next thing is whitespace followed by an uppercase letter, a digit, an opening quote, or the end of the paragraph.
-  There's no split after an abbreviation from `data/en/abbreviations.txt` (e.g. `e.g.`, `Dr.`, `etc.`).
+  There's no split after an abbreviation from `data/en/abbreviations.txt` (e.g. `e.g.`, `Dr.`, `etc.`), compared ignoring case.
   Users can add more in `$CONF/abbreviations.txt`.
   Headings and list items are each their own sentence.
 * **Tokens:**
@@ -26,7 +26,8 @@ What rules see: **document → prose segments → paragraphs → sentences → t
   * *Opaque*: URLs, email addresses, `@handles`, and file paths.
     They get the tag `SYM` and are never checked for spelling.
   * Whitespace isn't a token.
-    Every token records the byte span of its text in the original source.
+    Every token records the byte span of its text in the prose.
+    The [offset map](architecture.md#markup-filters) turns it into a source span when a diagnostic is made.
 
 ## Part-of-speech tags
 

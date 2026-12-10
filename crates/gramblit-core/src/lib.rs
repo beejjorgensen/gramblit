@@ -7,6 +7,16 @@
 mod diagnostic;
 mod fix;
 mod lines;
+#[cfg_attr(
+    not(test),
+    expect(dead_code, reason = "used by Checker::check from stage 4")
+)]
+mod markup;
+#[cfg_attr(
+    not(test),
+    expect(dead_code, reason = "used by Checker::check from stage 4")
+)]
+mod text;
 
 pub use diagnostic::{Category, Diagnostic, LocatedDiagnostic, Severity, Span, Suggestion};
 pub use fix::apply_fixes;
