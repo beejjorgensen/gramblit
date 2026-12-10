@@ -4,7 +4,7 @@ use toml::Spanned;
 
 use super::schema::{ElementDef, ExampleDef, RuleDef, VariantDef};
 use super::template::{Scope, Template};
-use super::{Alternative, Example, Matcher, Rule, RuleInfo, Variant, pattern, phrases};
+use super::{Alternative, Example, Matcher, Rule, RuleInfo, Variant, builtin, pattern, phrases};
 use crate::diagnostic::{Category, Severity};
 
 /// A compile error: byte offset into the file (if known) and message.
@@ -31,7 +31,7 @@ struct Defaults {
     suggest: Option<Vec<Spanned<String>>>,
     antipatterns: Option<Vec<Vec<ElementDef>>>,
     case_exact: bool,
-    params: Vec<String>,
+    params: toml::Table,
 }
 
 pub(super) fn compile_rule(source: &str, def: RuleDef) -> Result<Rule, Fail> {
@@ -102,7 +102,7 @@ pub(super) fn compile_rule(source: &str, def: RuleDef) -> Result<Rule, Fail> {
         suggest: def.suggest,
         antipatterns: def.antipatterns,
         case_exact,
-        params: def.params.keys().cloned().collect(),
+        params: def.params.clone(),
     };
     let mut examples = Vec::new();
     let mut variants = Vec::new();
@@ -151,7 +151,7 @@ fn compile_variant(v: VariantDef, d: &Defaults) -> Result<Variant, Fail> {
             "needs exactly one matcher: pattern, patterns, regex, phrases, builtin, or [[rule.variant]] tables",
         );
     }
-    let mut names = d.params.clone();
+    let mut names: Vec<String> = d.params.keys().cloned().collect();
     let suggest_defs = v.suggest.or_else(|| d.suggest.clone()).unwrap_or_default();
     let (matcher, groups) = if let Some(p) = v.pattern {
         let p = pattern::compile(&p).map_err(|e| (None, e))?;
@@ -211,10 +211,19 @@ fn compile_variant(v: VariantDef, d: &Defaults) -> Result<Variant, Fail> {
         let n = compiled.captures_len() - 1;
         (Matcher::Regex(compiled), n)
     } else if let Some(b) = v.builtin {
-        return fail(
-            Some(b.span().start),
-            format!("unknown builtin \"{}\"", b.get_ref()),
-        );
+        let at = Some(b.span().start);
+        let found = builtin::find(b.get_ref())
+            .ok_or_else(|| (at, format!("unknown builtin \"{}\"", b.get_ref())))?;
+        (found.check_params)(&d.params)
+            .map_err(|e| (at, format!("builtin \"{}\": {e}", found.name)))?;
+        if !suggest_defs.is_empty() {
+            return fail(
+                at,
+                "a builtin rule takes its suggestions from the builtin, not suggest",
+            );
+        }
+        names.extend(found.names.iter().map(|n| (*n).to_owned()));
+        (Matcher::Builtin(found), 0)
     } else {
         unreachable!("matcher_count checked that there is one");
     };

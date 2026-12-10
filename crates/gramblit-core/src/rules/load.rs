@@ -24,8 +24,20 @@ const BUNDLED: &[(&str, &str)] = &[
         include_str!("../../../../data/en/rules/punctuation.toml"),
     ),
     (
+        "style.toml",
+        include_str!("../../../../data/en/rules/style.toml"),
+    ),
+    (
         "typo.toml",
         include_str!("../../../../data/en/rules/typo.toml"),
+    ),
+    (
+        "typography.toml",
+        include_str!("../../../../data/en/rules/typography.toml"),
+    ),
+    (
+        "usage.toml",
+        include_str!("../../../../data/en/rules/usage.toml"),
     ),
 ];
 

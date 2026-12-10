@@ -209,4 +209,34 @@ mod tests {
         assert_eq!(hits("I can go."), 1);
         assert_eq!(hits("The can is empty."), 0, "det-noun removed MD");
     }
+
+    #[test]
+    fn builtin_params_change_behavior_and_are_validated() {
+        let head = "[meta]\nname = \"t\"\nformat = 1\nlanguage = \"en\"\n";
+        let never = format!(
+            "{head}[[rule]]\nid = \"no-serial\"\ncategory = \"punctuation\"\nmessage = \"Drop the comma before {{conj}}.\"\n\
+             builtin = \"oxford-comma\"\nparams = {{ prefer = \"never\" }}\nexamples = [\n\
+             {{ bad = \"Red, white, or blue.\", fix = \"Red, white or blue.\" }},\n\
+             {{ good = \"Red, white or blue.\" }},\n]\n"
+        );
+        let mut rules = RuleSetBuilder::default();
+        rules.add("t.toml", &never).unwrap();
+        let c = Checker::new(
+            &ResolvedConfig::default(),
+            rules.build(),
+            LexiconBuilder::bundled().build(),
+        );
+        let failures: Vec<String> = c.test_rules().iter().map(|f| f.to_string()).collect();
+        assert!(failures.is_empty(), "{failures:#?}");
+        let d = c.check("Red, white, or blue.", InputFormat::Text);
+        assert_eq!(d[0].message, "Drop the comma before or.");
+
+        let bad = never.replace("\"never\"", "\"sometimes\"");
+        let e = RuleSetBuilder::default().add("t.toml", &bad).unwrap_err();
+        assert!(
+            e.message
+                .contains("params.prefer must be one of: always, never"),
+            "{e}"
+        );
+    }
 }

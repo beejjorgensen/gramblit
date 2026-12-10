@@ -1,0 +1,34 @@
+# Typography rules. See docs/rules.md for the format and docs/rule-catalog.md for the list.
+
+[meta]
+name = "typography"
+format = 1
+language = "en"
+
+[[rule]]
+id = "double-space"
+category = "typography"
+severity = "info"
+fixable = true
+message = "Use one space here."
+regex = '[^\s](?P<mark> {2,})'
+suggest = [" "]
+examples = [
+  { bad = "One  two.", fix = "One two." },
+  { bad = "The end.  Then more  text.", fix = "The end. Then more text." },
+  { good = "One two." },
+]
+
+[[rule]]
+id = "smart-quotes"
+category = "typography"
+severity = "info"
+enabled = false
+fixable = true
+message = "Use curly quotes: “{q}”."
+regex = '"(?P<q>[^"\n]+)"'
+suggest = ["“{q}”"]
+examples = [
+  { bad = "She said \"hello\" twice.", fix = "She said “hello” twice." },
+  { good = "She said “hello” twice." },
+]

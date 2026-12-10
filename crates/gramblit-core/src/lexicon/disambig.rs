@@ -153,6 +153,7 @@ mod tests {
             .iter()
             .enumerate()
             .map(|(i, (w, tags))| TokenView {
+                kind: crate::text::token::TokenKind::Word,
                 text: (*w).to_owned(),
                 lower: w.to_lowercase(),
                 tags: tags.split(',').map(String::from).collect(),

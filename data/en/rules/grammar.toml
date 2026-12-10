@@ -58,3 +58,20 @@ examples = [
   { bad = "Should of known.", fix = "Should have known." },
   { good = "We could of course leave early." },
 ]
+
+[[rule]]
+id = "subject-verb-basic"
+category = "grammar"
+severity = "error"
+message = "\"{2}\" doesn't agree with \"{1}\"."
+description = "A few unambiguous subject-verb mismatches with personal pronouns."
+
+[[rule.variant]]
+pattern = [ { words = ["he", "she", "it"] }, { word = "don't", mark = true } ]
+suggest = ["doesn't"]
+examples = [ { bad = "He don't care.", fix = "He doesn't care." }, { good = "They don't care." } ]
+
+[[rule.variant]]
+pattern = [ { words = ["they", "we", "you"] }, { word = "was", mark = true } ]
+suggest = ["were"]
+examples = [ { bad = "They was late.", fix = "They were late." }, { good = "It was late." } ]

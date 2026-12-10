@@ -1,5 +1,6 @@
 //! Rules: the compiled form of rule files, and the matchers. See `docs/rules.md`.
 
+pub(crate) mod builtin;
 mod compile;
 pub(crate) mod examples;
 mod load;
@@ -66,6 +67,7 @@ pub(crate) enum Matcher {
     /// `pattern`, `patterns`, or `phrases`.
     Patterns(Vec<Alternative>),
     Regex(::regex::Regex),
+    Builtin(&'static builtin::Builtin),
 }
 
 #[derive(Debug)]

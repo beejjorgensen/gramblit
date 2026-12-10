@@ -45,6 +45,8 @@ impl Abbreviations {
 /// A sentence ends after `.`, `!`, `?`, or `…` (and any closing quotes or brackets) when
 /// whitespace follows and then an uppercase letter, a digit, an opening quote, or the end.
 /// A single `.` that ends an abbreviation doesn't end a sentence.
+/// A lowercase word also starts a new sentence, unless the terminator is an ellipsis or the
+/// word before a single `.` looks like an abbreviation (one letter, or periods inside it).
 pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
     let chars: Vec<(usize, char)> = text.char_indices().collect();
     let at = |i: usize| chars.get(i).map_or(text.len(), |&(pos, _)| pos);
@@ -62,6 +64,7 @@ pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
             j += 1;
         }
         let single_period = c == '.' && j == i + 1;
+        let ellipsis = chars[i..j].iter().any(|x| x.1 == '…') || (j - i >= 2 && c == '.');
         while j < chars.len() && is_closer(chars[j].1) {
             j += 1;
         }
@@ -72,6 +75,9 @@ pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
         let ends = match chars.get(k) {
             None => true,
             Some(_) if k == j => false,
+            Some(&(_, next)) if next.is_lowercase() => {
+                !ellipsis && !(single_period && looks_abbreviated(&text[start..pos]))
+            }
             Some(&(_, next)) => next.is_uppercase() || next.is_ascii_digit() || is_opener(next),
         };
         if ends && !(single_period && abbrevs.ends_with_one(&text[start..=pos])) {
@@ -82,6 +88,14 @@ pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
     }
     push_trimmed(text, start..text.len(), &mut out);
     out
+}
+
+/// Whether the last word of `before` (which stops just short of a period) is a single letter
+/// or has periods inside it, like an initial or `a.m`.
+fn looks_abbreviated(before: &str) -> bool {
+    let word = before.rsplit(char::is_whitespace).next().unwrap_or("");
+    let word = word.trim_start_matches(|c: char| !c.is_alphanumeric());
+    word.chars().count() == 1 || word.contains('.')
 }
 
 fn is_terminator(c: char) -> bool {
@@ -124,11 +138,28 @@ mod tests {
     }
 
     #[test]
-    fn no_split_before_lowercase_or_without_space() {
+    fn no_split_without_space() {
         assert_eq!(
-            sentences("Pi is 3.14 and x.com is a site. and so on."),
-            ["Pi is 3.14 and x.com is a site. and so on."]
+            sentences("Pi is 3.14 and x.com is a site"),
+            ["Pi is 3.14 and x.com is a site"]
         );
+    }
+
+    #[test]
+    fn lowercase_starts_a_sentence_except_after_abbreviations_and_ellipses() {
+        assert_eq!(
+            sentences(
+                "The end. then more! and? fine. At 5 p.m. we ate with J. smith, e.g. bob… and so on."
+            ),
+            [
+                "The end.",
+                "then more!",
+                "and?",
+                "fine.",
+                "At 5 p.m. we ate with J. smith, e.g. bob… and so on.",
+            ]
+        );
+        assert_eq!(sentences("Wait... no."), ["Wait... no."]);
     }
 
     #[test]

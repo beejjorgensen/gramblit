@@ -75,3 +75,12 @@ Examples are checked with every disambiguation rule applied, comparing the exact
 Why: disambiguation tables belong to no category, so a category file would be the wrong home.
 Examples run the way real checking does, so they catch interactions between tables.
 Docs: text-model.md (disambiguation rules), architecture.md (crate layout).
+
+## 2026-12-10: Split sentences before lowercase words; drop the smart-quotes param
+
+Decision: a paragraph is also split before a lowercase word after `.`, `!`, or `?`, except after an ellipsis or when a single `.` follows a one-letter word or a word with periods inside it.
+`smart-quotes` has no `style` param.
+Builtin params are validated at load, and builtin rules can't set `suggest`.
+Why: with splits only before capitals, "The end. then we left." was one sentence, so `sentence-capital` (a `sentence_start` pattern) could never see "then".
+A `style` param can't change what a regex matches, so it would have done nothing.
+Docs: text-model.md (sentences and tokens), rule-catalog.md (off by default), rules.md (builtin).

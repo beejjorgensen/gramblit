@@ -183,9 +183,12 @@ The rule's id, category, severity, message, and examples still come from the dat
 
 | Builtin | Params | What it does |
 |---|---|---|
-| `sentence-length` | `max_words` (int) | Flags sentences with more than `max_words` word tokens. The message can use `{count}` and `{max_words}`. |
-| `oxford-comma` | `prefer` (`always`/`never`) | Finds lists of three or more items and flags whether the final comma is there or not, depending on `prefer`. |
+| `sentence-length` | `max_words` (int, at least 1) | Flags sentences with more than `max_words` word and number tokens. The message can use `{count}` and `{max_words}`. |
+| `oxford-comma` | `prefer` (`always`/`never`) | Finds lists of three or more items (each up to three words) and flags whether the final comma is there or not, depending on `prefer`. It reports the last item's final word through the conjunction, suggests the text with the comma added or removed, and fills `{conj}`. |
 | `spelling` | — | The spell checker. See [spelling.md](spelling.md). |
+
+A builtin's params are checked when the rule loads.
+A builtin rule takes its suggestions from the builtin, so it can't set `suggest`.
 
 ```toml
 [[rule]]

@@ -47,6 +47,7 @@ pub(crate) struct Tokens {
 
 #[derive(Debug, Clone)]
 pub(crate) struct TokenView {
+    pub(crate) kind: TokenKind,
     /// The text with curly quotes made straight.
     pub(crate) text: String,
     pub(crate) lower: String,
@@ -72,6 +73,7 @@ impl Tokens {
             .map(|(i, (t, a))| {
                 let text = normalize_quotes(t.text(prose));
                 TokenView {
+                    kind: t.kind,
                     lower: text.to_lowercase(),
                     text,
                     tags: a.tags,

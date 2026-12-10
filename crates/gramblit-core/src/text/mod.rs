@@ -19,11 +19,6 @@ pub(crate) struct Paragraph {
 
 #[derive(Debug)]
 pub(crate) struct Sentence {
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "used by the sentence-length builtin from stage 6")
-    )]
-    pub(crate) range: Range<usize>,
     pub(crate) tokens: Vec<Token>,
 }
 
@@ -38,7 +33,7 @@ pub(crate) fn analyze(prose: &Prose, abbrevs: &Abbreviations) -> Vec<Paragraph> 
                 .map(|s| {
                     let range = range.start + s.start..range.start + s.end;
                     let tokens = token::tokenize(&prose.text[range.clone()], range.start);
-                    Sentence { range, tokens }
+                    Sentence { tokens }
                 })
                 .collect();
             Paragraph { range, sentences }
@@ -123,8 +118,6 @@ mod tests {
             ]
         );
         assert_eq!(&prose.text[paras[1].range.clone()], "New one.");
-        let then = &paras[0].sentences[1];
-        assert_eq!(&prose.text[then.range.clone()], "Then\nit rained.");
         let apple = &paras[0].sentences[0].tokens[3];
         let span = prose.map.to_source(apple.range.clone());
         assert_eq!(&src[span.start..span.end], "apple");

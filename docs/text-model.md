@@ -13,6 +13,7 @@ What rules see: **document → prose → paragraphs → sentences → tokens**.
 
 * **Paragraphs:** blank lines, and block-level boundaries reported by the markup filter (headings, list items, table cells, `\par`, `<p>`, and so on).
 * **Sentences:** a paragraph is split after `.`, `!`, `?`, or `…` (optionally followed by closing quotes or brackets) when the next thing is whitespace followed by an uppercase letter, a digit, an opening quote, or the end of the paragraph.
+  It's also split before a lowercase word, so that `sentence-capital` can flag it, except after an ellipsis (`…` or `...`) or when a single `.` follows a one-letter word or a word with periods inside it (`J.`, `p.m.`).
   There's no split after an abbreviation from `data/en/abbreviations.txt` (e.g. `e.g.`, `Dr.`, `etc.`), compared ignoring case.
   Users can add more in `$CONF/abbreviations.txt`.
   Headings and list items are each their own sentence.

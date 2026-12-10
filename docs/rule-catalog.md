@@ -37,7 +37,7 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `weasel-words` | style | info | — | phrases | *very*, *quite*, *fairly*, *somewhat* (no suggestion) |
 | `cliches` | style | info | — | phrases | *at the end of the day*, *low-hanging fruit* |
 | `adverb-overuse` | style | info | — | pattern (`pos = "RB"`, `-ly`) | *really quickly ran* |
-| `smart-quotes` | typography | info | `style = "curly"` | regex | `"quoted"` → `“quoted”` |
+| `smart-quotes` | typography | info | — | regex | `"quoted"` → `“quoted”` |
 | `oxford-comma` | punctuation | info | `prefer = "always"` | builtin `oxford-comma` | *red, white and blue* → *red, white, and blue* |
 
 ## Worked examples

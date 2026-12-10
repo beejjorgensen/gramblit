@@ -162,6 +162,7 @@ mod tests {
                 let range = pos..pos + text.len();
                 pos += text.len() + 1;
                 TokenView {
+                    kind: crate::text::token::TokenKind::Word,
                     lower: text.to_lowercase(),
                     text,
                     tags,

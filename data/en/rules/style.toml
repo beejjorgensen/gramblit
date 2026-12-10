@@ -1,0 +1,114 @@
+# Style rules, all off by default (the strict profile turns them on).
+# See docs/rules.md for the format and docs/rule-catalog.md for the list.
+
+[meta]
+name = "style"
+format = 1
+language = "en"
+
+[[rule]]
+id = "passive-voice"
+category = "style"
+severity = "info"
+enabled = false
+message = "Passive voice: \"{0}\". Consider an active construction."
+pattern = [
+  { lemma = "be", mark = true },
+  { pos = "RB", min = 0, max = 2, mark = true },
+  { pos = "VBN", mark = true },
+]
+antipatterns = [
+  [ { lemma = "be" }, { words = ["born", "supposed", "used"] } ],
+]
+examples = [
+  { bad = "The ball was thrown by Sam.", good = "Sam threw the ball." },
+  { bad = "The plan is being considered." },
+  { good = "I was born in May." },
+]
+
+[[rule]]
+id = "long-sentence"
+category = "style"
+severity = "info"
+enabled = false
+message = "Sentence is {count} words long (max {max_words})."
+builtin = "sentence-length"
+params = { max_words = 35 }
+examples = [
+  { bad = "This sentence goes on and on and on with one word after another and another and another until it has far more words than anyone would want to read in a single sentence without a pause." },
+  { good = "This sentence is short." },
+]
+
+[[rule]]
+id = "wordiness"
+category = "style"
+severity = "info"
+enabled = false
+message = "\"{0}\" can be shorter: \"{suggestion}\"."
+phrases = [
+  ["in order to", "to"],
+  ["at this point in time", "now"],
+  ["at the present time", "now"],
+  ["due to the fact that", "because"],
+  ["in spite of the fact that", "although"],
+  ["a large number of", "many"],
+  ["in the event that", "if"],
+  ["has the ability to", "can"],
+  ["for the purpose of", "for"],
+]
+examples = [
+  { bad = "We left in order to rest.", fix = "We left to rest." },
+  { bad = "At this point in time we wait.", fix = "Now we wait." },
+  { good = "We left to rest." },
+]
+
+[[rule]]
+id = "weasel-words"
+category = "style"
+severity = "info"
+enabled = false
+message = "\"{0}\" adds little; consider removing it."
+phrases = [ ["very"], ["quite"], ["fairly"], ["somewhat"], ["extremely"] ]
+examples = [
+  { bad = "It was very good." },
+  { good = "It was good." },
+]
+
+[[rule]]
+id = "cliches"
+category = "style"
+severity = "info"
+enabled = false
+message = "\"{0}\" is a cliché."
+phrases = [
+  ["at the end of the day"],
+  ["low-hanging fruit"],
+  ["think outside the box"],
+  ["move the needle"],
+  ["needless to say"],
+  ["avoid it like the plague"],
+]
+examples = [
+  { bad = "At the end of the day, we won." },
+  { bad = "Grab the low-hanging fruit first." },
+  { good = "In the end, we won." },
+]
+
+[[rule]]
+id = "adverb-overuse"
+category = "style"
+severity = "info"
+enabled = false
+message = "Adverb \"{1}\": consider a stronger verb."
+pattern = [
+  { pos = "RB", regex = "\\w+ly", mark = true },
+  { pos = "RB", min = 0, max = 2 },
+  { pos = "VB.*" },
+]
+antipatterns = [ [ { words = ["only", "early", "nearly"] } ] ]
+examples = [
+  { bad = "She really quickly ran home." },
+  { bad = "He slowly walked away." },
+  { good = "She sprinted home." },
+  { good = "He only walked away." },
+]

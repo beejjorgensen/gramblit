@@ -1,0 +1,132 @@
+# Usage rules: commonly confused words. See docs/rules.md for the format and
+# docs/rule-catalog.md for the list.
+
+[meta]
+name = "usage"
+format = 1
+language = "en"
+
+[[rule]]
+id = "its-its"
+category = "usage"
+severity = "error"
+message = "Did you mean \"{suggestion}\"?"
+description = "\"It's\" means \"it is\" or \"it has\"; \"its\" is the possessive."
+
+# "its" where "it is" fits: before an article, "been", "not", "going", or a few adverbs.
+[[rule.variant]]
+pattern = [
+  { word = "its", mark = true },
+  { words = ["a", "an", "the", "not", "been", "going", "raining", "so", "too", "just", "all", "never", "always"] },
+]
+suggest = ["it's"]
+examples = [
+  { bad = "Its raining again.", fix = "It's raining again." },
+  { bad = "I think its a mistake.", fix = "I think it's a mistake." },
+  { good = "The dog wagged its tail." },
+  { good = "It's raining again." },
+]
+
+# "it's" before a noun that's followed by a verb: "it's tail is".
+[[rule.variant]]
+pattern = [ { word = "it's", mark = true }, { pos = "NNS?" }, { pos = "VB[DZ]|MD" } ]
+suggest = ["its"]
+examples = [
+  { bad = "It's tail is long.", fix = "Its tail is long." },
+  { good = "Its tail is long." },
+  { good = "It's time to go." },
+]
+
+[[rule]]
+id = "your-youre"
+category = "usage"
+severity = "error"
+message = "Did you mean \"{suggestion}\"?"
+description = "\"You're\" means \"you are\"; \"your\" is the possessive."
+pattern = [
+  { word = "your", mark = true },
+  { words = ["welcome", "not", "going", "doing", "so", "too", "a", "an", "the", "sure", "late", "kidding", "joking"] },
+]
+suggest = ["you're"]
+examples = [
+  { bad = "Your welcome.", fix = "You're welcome." },
+  { bad = "I think your going to win.", fix = "I think you're going to win." },
+  { good = "Your car is red." },
+  { good = "You're welcome." },
+]
+
+[[rule]]
+id = "their-there-theyre"
+category = "usage"
+severity = "error"
+message = "Did you mean \"{suggestion}\"?"
+description = "\"Their\" is possessive, \"there\" is a place or introduces a clause, and \"they're\" means \"they are\"."
+
+[[rule.variant]]
+pattern = [ { word = "their", mark = true }, { words = ["is", "are", "was", "were", "isn't", "aren't", "wasn't", "weren't"] } ]
+suggest = ["there"]
+examples = [
+  { bad = "Their is a problem.", fix = "There is a problem." },
+  { good = "There is a problem." },
+  { good = "Their dog is loud." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "their", mark = true }, { words = ["going", "not"] } ]
+suggest = ["they're"]
+examples = [
+  { bad = "I think their going home.", fix = "I think they're going home." },
+  { good = "I think they're going home." },
+]
+
+# "there" or "they're" before a noun that's followed by a verb: "there car is".
+[[rule.variant]]
+pattern = [ { words = ["there", "they're"], mark = true }, { pos = "NNS?" }, { pos = "VB[DPZ]|MD" } ]
+suggest = ["their"]
+antipatterns = [
+  [ { words = ["over", "out", "in", "up", "down", "from", "here", "and", "or"] }, { word = "there" } ],
+]
+examples = [
+  { bad = "There car is red.", fix = "Their car is red." },
+  { bad = "They're car was stolen.", fix = "Their car was stolen." },
+  { good = "Their car is red." },
+  { good = "Over there people were waiting." },
+]
+
+[[rule]]
+id = "then-than"
+category = "usage"
+severity = "error"
+message = "Use \"than\" for comparisons."
+patterns = [
+  [ { pos = "JJR|RBR" }, { word = "then", mark = true } ],
+  [ { words = ["rather", "other"] }, { word = "then", mark = true, skip = 3 } ],
+]
+suggest = ["than"]
+examples = [
+  { bad = "It is bigger then a car.", fix = "It is bigger than a car." },
+  { bad = "I would rather walk then drive.", fix = "I would rather walk than drive." },
+  { good = "We ate, then left." },
+  { good = "It is bigger than a car." },
+]
+
+[[rule]]
+id = "lose-loose"
+category = "usage"
+severity = "warning"
+message = "Did you mean \"{suggestion}\"?"
+description = "\"Lose\" is to misplace or fail to win; \"loose\" means not tight."
+
+[[rule.variant]]
+pattern = [ { word = "loose", mark = true }, { pos = "DT|PRP\\$" } ]
+suggest = ["lose"]
+examples = [
+  { bad = "Don't loose the game.", fix = "Don't lose the game." },
+  { good = "Don't lose the game." },
+  { good = "The knot is loose." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "loosing", mark = true } ]
+suggest = ["losing"]
+examples = [ { bad = "We are loosing time.", fix = "We are losing time." }, { good = "We are losing time." } ]

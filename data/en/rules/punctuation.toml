@@ -17,3 +17,51 @@ examples = [
   { bad = "Hello , world.", good = "Hello, world.", fix = "Hello, world." },
   { bad = "Really ?", fix = "Really?" },
 ]
+
+[[rule]]
+id = "missing-space-after-punct"
+category = "punctuation"
+severity = "warning"
+fixable = true
+message = "Add a space after \"{p}\"."
+description = "A comma, semicolon, colon, question mark, or exclamation mark between two words needs a space after it. Numbers (1,000) and times (10:30) are left alone."
+regex = '[a-z](?P<p>[,;:!?])(?P<mark>)[A-Za-z]'
+suggest = [" "]
+examples = [
+  { bad = "One,two,three.", fix = "One, two, three." },
+  { bad = "Wait;what?", fix = "Wait; what?" },
+  { good = "It cost 1,000 dollars at 10:30." },
+  { good = "See https://example.com now." },
+]
+
+[[rule]]
+id = "sentence-capital"
+category = "punctuation"
+severity = "warning"
+fixable = true
+message = "Start the sentence with a capital letter."
+pattern = [ { sentence_start = true, regex = "[a-z][\\w']*", case_sensitive = true, mark = true } ]
+suggest = ["{1:capitalize}"]
+antipatterns = [ [ { regex = "[a-z]+[A-Z][\\w']*", case_sensitive = true } ] ]
+examples = [
+  { bad = "The end. then we left.", fix = "The end. Then we left." },
+  { bad = "the end.", fix = "The end." },
+  { good = "The end. Then we left." },
+  { good = "We met at 5 p.m. and left." },
+  { good = "iPhones are common." },
+]
+
+[[rule]]
+id = "oxford-comma"
+category = "punctuation"
+severity = "info"
+enabled = false
+message = "Use a serial comma before \"{conj}\"."
+description = "With prefer = \"always\", flags a list of three or more items with no comma before the final \"and\" or \"or\". With prefer = \"never\", flags one that has it."
+builtin = "oxford-comma"
+params = { prefer = "always" }
+examples = [
+  { bad = "We need red, white and blue paint.", fix = "We need red, white, and blue paint." },
+  { good = "We need red, white, and blue paint." },
+  { good = "We need red and blue paint." },
+]

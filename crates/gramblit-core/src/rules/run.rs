@@ -65,6 +65,7 @@ pub(crate) fn pattern_diagnostics(
     }
     found.sort_by_key(|(m, _, _)| (m.tokens.start, std::cmp::Reverse(m.tokens.end)));
     let names = params(rule);
+    builtin_diagnostics(rule, toks, env, &names, out);
     let mut end = 0;
     for (m, v, alt) in found {
         if m.tokens.start < end {
@@ -86,6 +87,35 @@ pub(crate) fn pattern_diagnostics(
             widen: true,
         };
         out.push(emit(rule, v, &hit, env));
+    }
+}
+
+/// Diagnostics from `rule`'s builtin variants over one sentence.
+fn builtin_diagnostics(
+    rule: &Rule,
+    toks: &Tokens,
+    env: &Env,
+    params: &[(String, String)],
+    out: &mut Vec<Diagnostic>,
+) {
+    for v in &rule.variants {
+        let Matcher::Builtin(b) = &v.matcher else {
+            continue;
+        };
+        for hit in (b.run)(toks, &env.prose.text, &rule.info.params) {
+            let span = toks.prose_range(hit.tokens.clone());
+            let groups = [&env.prose.text[span.clone()]];
+            let mut names = hit.names.clone();
+            names.extend_from_slice(params);
+            let h = Hit {
+                span,
+                groups: &groups,
+                names: &names,
+                literal: Some(&hit.suggestions),
+                widen: false,
+            };
+            out.push(emit(rule, v, &h, env));
+        }
     }
 }
 
