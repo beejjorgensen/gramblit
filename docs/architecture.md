@@ -12,9 +12,10 @@ Cargo.toml                 workspace; shared deps in [workspace.dependencies]
 crates/
   gramblit-core/           library: everything except process I/O and argument parsing
     src/
-      lib.rs               re-exports only (Checker, Diagnostic, SpellChecker, apply_fixes)
+      lib.rs               re-exports only (Checker, Diagnostic, LocatedDiagnostic, SpellChecker, apply_fixes)
       checker.rs           Checker::new / check: wires the stages together
-      diagnostic.rs        Diagnostic, Span, Suggestion, Severity (serde)
+      diagnostic.rs        Diagnostic, LocatedDiagnostic, Span, Suggestion, Severity, Category; sort + dedup
+      lines.rs             LineIndex: byte offset → line and column
       config.rs            ResolvedConfig, profile/override merging (no file I/O)
       directives.rs        inline disable/enable parsing + region pass
       fix.rs               apply_fixes
@@ -142,7 +143,9 @@ pub trait SpellChecker {
 pub fn apply_fixes(src: &str, diags: &[Diagnostic]) -> String;
 ```
 
-`Diagnostic` derives `Serialize` and *is* the JSON schema described in [output.md](output.md).
+`Diagnostic` holds byte offsets only.
+`Diagnostic::locate(file, src, &LineIndex)` adds the file, line and column, and matched text, giving a `LocatedDiagnostic`.
+`LocatedDiagnostic` derives `Serialize` and *is* the JSON schema described in [output.md](output.md).
 Formatters are written against it alone.
 
 ## Editor-integration constraints

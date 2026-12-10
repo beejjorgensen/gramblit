@@ -29,10 +29,10 @@ A zero-width span (`start == end`) means "insert here."
 ### `human` (default on a TTY)
 
 ```
-essay.txt:3:14: error: Use "an" before a vowel sound. [a-an]
+essay.txt:3:8: error: Use "an" before a vowel sound. [a-an]
    3 | It was a honest mistake, and could of been avoided.
      |        ^ → an
-essay.txt:3:38: error: "could of" should be "could have". [could-of]
+essay.txt:3:30: error: "could of" should be "could have". [could-of]
    3 | It was a honest mistake, and could of been avoided.
      |                              ^^^^^^^^ → could have
 ```
@@ -40,14 +40,16 @@ essay.txt:3:38: error: "could of" should be "could have". [could-of]
 * The header line uses the same layout as `gnu`, so you can still match it with grep.
 * `-C N` adds N lines of context above and below the offending line.
 * Up to `--max-suggestions` suggestions are joined with ` | `.
+  A deletion (empty replacement) is shown as `""`.
+* Tabs before the underline are kept, so the underline lines up with the source.
 * Color: severity is shown in red, yellow, or blue, the rule id is dimmed, and the underline matches the severity color.
 * When an issue spans more than one line, only its first line is underlined, and the underline ends with `…`.
 
 ### `gnu` (default when stdout isn't a TTY)
 
 ```
-essay.txt:3:14: error: Use "an" before a vowel sound. [a-an]
-essay.txt:3:38: error: "could of" should be "could have". [could-of]
+essay.txt:3:8: error: Use "an" before a vowel sound. [a-an]
+essay.txt:3:30: error: "could of" should be "could have". [could-of]
 ```
 
 One line per diagnostic in the form `file:line:col: severity: message [rule]`.
