@@ -5,25 +5,10 @@ use std::io::{self, Write};
 use gramblit_core::{ResolvedConfig, Settings};
 use toml::Value;
 
+use crate::input::EXTENSIONS;
 use crate::setup::Built;
 
 const DEFAULT: &str = "built-in default";
-
-/// The built-in `[input.extensions]` map (`docs/cli.md` § Input).
-pub(crate) const EXTENSIONS: &[(&str, &str)] = &[
-    ("md", "markdown"),
-    ("markdown", "markdown"),
-    ("mdown", "markdown"),
-    ("mkd", "markdown"),
-    ("tex", "latex"),
-    ("latex", "latex"),
-    ("ltx", "latex"),
-    ("sty", "latex"),
-    ("cls", "latex"),
-    ("html", "html"),
-    ("htm", "html"),
-    ("xhtml", "html"),
-];
 
 pub(crate) fn print(built: &Built, out: &mut dyn Write) -> io::Result<()> {
     let cfg = &built.config;

@@ -2,10 +2,13 @@
 
 mod cli;
 mod config_discovery;
+mod input;
+mod introspect;
 mod output;
 mod print_config;
 mod run;
 mod setup;
+mod stats;
 
 use std::process::ExitCode;
 

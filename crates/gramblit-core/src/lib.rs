@@ -25,4 +25,4 @@ pub use fix::apply_fixes;
 pub use lexicon::{Lexicon, LexiconBuilder};
 pub use lines::LineIndex;
 pub use markup::InputFormat;
-pub use rules::{RuleInfo, RuleSet, RuleSetBuilder, TestFailure};
+pub use rules::{Example, RuleSet, RuleSetBuilder, TestFailure};

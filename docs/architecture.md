@@ -52,6 +52,9 @@ crates/
       config_discovery.rs  $CONF and .gramblit.toml search, globs, GRAMBLIT_* variables
       setup.rs             builds one Checker per project config from every source
       print_config.rs      --print-config
+      introspect.rs        --list-rules and --explain
+      input.rs             reading inputs; choosing each one's format
+      stats.rs             --stats
       spell_process.rs     hunspell/aspell child-process SpellChecker
       output/              one file per formatter
         mod.rs  human.rs  gnu.rs  json.rs  jsonl.rs  diff.rs

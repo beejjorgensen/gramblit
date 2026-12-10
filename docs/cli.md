@@ -103,6 +103,12 @@ See [spelling.md](spelling.md).
 | `-V`, `--version` | Print the version and exit. |
 | `-h`, `--help` | Print help and exit. |
 
+* The `--list-rules` table has the columns `ID`, `CATEGORY`, `SEVERITY`, `ON` (`yes`/`no`), and `FIXABLE` (`yes`/`no`).
+  Its records have the keys `id`, `category`, `severity`, `enabled`, and `fixable`.
+* `--list-rules` and `--explain` show the rules as the current config leaves them, overrides included.
+  An unknown id for `--explain` is a usage error (exit 2).
+* `--stats` prints `gramblit: N diagnostics in N files: N error, N warning, N info`, then one line per file in input order, then one line per rule, most frequent first.
+
 ## Exit status
 
 | Code | Meaning |

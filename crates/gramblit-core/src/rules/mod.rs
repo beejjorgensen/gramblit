@@ -80,11 +80,12 @@ pub(crate) struct Alternative {
     pub(crate) literal: Option<Vec<String>>,
 }
 
+/// One `examples` entry, for `--test-rules` and `--explain`.
 #[derive(Debug, Clone)]
-pub(crate) struct Example {
-    pub(crate) bad: Option<String>,
-    pub(crate) good: Option<String>,
-    pub(crate) fix: Option<String>,
+pub struct Example {
+    pub bad: Option<String>,
+    pub good: Option<String>,
+    pub fix: Option<String>,
 }
 
 impl RuleSet {

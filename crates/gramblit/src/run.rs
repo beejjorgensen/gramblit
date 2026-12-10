@@ -1,18 +1,19 @@
 //! Orchestration: build the checker, read inputs, check, print.
 
 use std::env;
-use std::fs;
-use std::io::{self, BufWriter, IsTerminal, Read, Write};
-
+use std::io::{self, BufWriter, IsTerminal, Write};
 use std::path::PathBuf;
 
 use gramblit_core::{Checker, InputFormat, LineIndex, ResolvedConfig, Settings};
 
 use crate::cli::Args;
 use crate::config_discovery as disc;
+use crate::input;
+use crate::introspect;
 use crate::output::{FileOutcome, FileReport, Format, Options, formatter};
 use crate::print_config;
 use crate::setup::Setup;
+use crate::stats::Stats;
 
 /// Exit status values from `docs/cli.md` § Exit status. Higher values take priority.
 pub(crate) const EXIT_OK: u8 = 0;
@@ -38,14 +39,25 @@ pub(crate) fn run(args: &Args, cli: Settings) -> u8 {
         Ok(b) => b,
         Err(errors) => return report_errors(errors),
     };
+    let (format, opts) = output_options(args, &built.config);
     let mut out = BufWriter::new(io::stdout().lock());
     let result = if args.print_config {
         print_config::print(built, &mut out).map(|()| EXIT_OK)
+    } else if args.list_rules {
+        introspect::list_rules(&built.checker, format, &mut out).map(|()| EXIT_OK)
+    } else if let Some(id) = &args.explain {
+        introspect::explain(&built.checker, id, &mut out).map(|found| {
+            if found {
+                EXIT_OK
+            } else {
+                eprintln!("gramblit: unknown rule \"{id}\"");
+                EXIT_ERROR
+            }
+        })
     } else if args.test_rules {
         test_rules(&built.checker, &mut out)
     } else {
-        let opts = output_options(args, &built.config);
-        check_inputs(args, &mut setup, &inputs, opts, &mut out)
+        check_inputs(args, &mut setup, &inputs, (format, opts), &mut out)
     };
     match result.and_then(|code| out.flush().map(|()| code)) {
         Ok(code) => code,
@@ -91,7 +103,8 @@ fn input_name<'a>(args: &'a Args, path: &'a str) -> &'a str {
     }
 }
 
-/// Format, color, and suggestion limit. A pipe gets `gnu` unless `-o` or `GRAMBLIT_FORMAT` says otherwise.
+/// Format, color, context, and suggestion limit. A pipe gets `gnu` unless the command line
+/// or `GRAMBLIT_FORMAT` says otherwise; a config file's `format` applies only on a TTY.
 fn output_options(args: &Args, cfg: &ResolvedConfig) -> (Format, Options) {
     let tty = io::stdout().is_terminal();
     let named = |f: &str| match f {
@@ -100,12 +113,11 @@ fn output_options(args: &Args, cfg: &ResolvedConfig) -> (Format, Options) {
         "jsonl" => Format::Jsonl,
         _ => Format::Gnu,
     };
-    let format = match (args.format, cfg.last(|s| s.format.clone())) {
-        (Some(f), _) => f.into(),
-        (None, Some((f, "environment"))) => named(&f),
-        (None, Some((f, _))) if tty => named(&f),
-        (None, _) if tty => Format::Human,
-        (None, _) => Format::Gnu,
+    let format = match cfg.last(|s| s.format.clone()) {
+        Some((f, "environment" | "command line")) => named(&f),
+        Some((f, _)) if tty => named(&f),
+        _ if tty => Format::Human,
+        _ => Format::Gnu,
     };
     let no_color = env::var_os("NO_COLOR").is_some_and(|v| !v.is_empty());
     let color = match cfg.last(|s| s.color.clone()).map(|(c, _)| c).as_deref() {
@@ -114,14 +126,12 @@ fn output_options(args: &Args, cfg: &ResolvedConfig) -> (Format, Options) {
         _ => tty && !no_color,
     };
     let max_suggestions = cfg.last(|s| s.max_suggestions).map_or(3, |(n, _)| n);
-    (
-        format,
-        Options {
-            color,
-            context: 0,
-            max_suggestions,
-        },
-    )
+    let opts = Options {
+        color,
+        context: args.context,
+        max_suggestions,
+    };
+    (format, opts)
 }
 
 fn test_rules(checker: &Checker, out: &mut dyn Write) -> io::Result<u8> {
@@ -143,14 +153,16 @@ fn check_inputs(
     (format, opts): (Format, Options),
     out: &mut dyn Write,
 ) -> io::Result<u8> {
-    let mut fmt = formatter(format, opts);
+    let mut fmt = (!args.quiet).then(|| formatter(format, opts));
+    let mut stats = Stats::default();
     let mut code = EXIT_OK;
     let mut failed_projects = Vec::new();
+    let mut warned_formats: Vec<String> = Vec::new();
     for path in inputs {
         let name = input_name(args, path);
         let project = setup.project_for(&disc::start_dir(name));
-        let checker = match setup.get(project.clone()) {
-            Ok(b) => &b.checker,
+        let built = match setup.get(project.clone()) {
+            Ok(b) => b,
             Err(errors) => {
                 if !failed_projects.contains(&project) {
                     report_errors(errors);
@@ -160,49 +172,58 @@ fn check_inputs(
                 continue;
             }
         };
-        match read_input(path) {
+        let format_name = input::format_name(args.input_format, name, &built.config);
+        let filter = input::filter(&format_name).unwrap_or_else(|| {
+            if !warned_formats.contains(&format_name) {
+                eprintln!(
+                    "gramblit: warning: {format_name} input isn't supported yet; checking it as plain text"
+                );
+                warned_formats.push(format_name.clone());
+            }
+            InputFormat::Text
+        });
+        let src = match input::read_input(path) {
+            Ok(src) => src,
             Err(error) => {
                 eprintln!("gramblit: {name}: {error}");
                 code = code.max(EXIT_ERROR);
-                fmt.file(
-                    out,
-                    &FileOutcome::Failed {
-                        path: name,
-                        error: &error,
-                    },
-                )?;
-            }
-            Ok(src) => {
-                let diags = checker.check(&src, InputFormat::Text);
-                if !diags.is_empty() {
-                    code = code.max(EXIT_FOUND);
+                if let Some(fmt) = &mut fmt {
+                    fmt.file(
+                        out,
+                        &FileOutcome::Failed {
+                            path: name,
+                            error: &error,
+                        },
+                    )?;
+                    out.flush()?;
                 }
-                let lines = LineIndex::new(&src);
-                let located: Vec<_> = diags.iter().map(|d| d.locate(name, &src, &lines)).collect();
-                let report = FileReport {
-                    path: name,
-                    src: &src,
-                    lines: &lines,
-                    diags: &located,
-                };
-                fmt.file(out, &FileOutcome::Checked(report))?;
+                continue;
             }
+        };
+        let diags = built.checker.check(&src, filter);
+        if !diags.is_empty() {
+            code = code.max(EXIT_FOUND);
         }
-        out.flush()?;
+        let lines = LineIndex::new(&src);
+        let located: Vec<_> = diags.iter().map(|d| d.locate(name, &src, &lines)).collect();
+        stats.add(name, &located);
+        if let Some(fmt) = &mut fmt {
+            let report = FileReport {
+                path: name,
+                src: &src,
+                lines: &lines,
+                diags: &located,
+            };
+            fmt.file(out, &FileOutcome::Checked(report))?;
+            out.flush()?;
+        }
     }
-    fmt.finish(out)?;
+    if let Some(fmt) = &mut fmt {
+        fmt.finish(out)?;
+    }
+    if args.stats {
+        out.flush()?;
+        stats.print(&mut io::stderr().lock())?;
+    }
     Ok(code)
-}
-
-/// The text of a file, or of stdin for `-`. Errors are messages for people.
-fn read_input(path: &str) -> Result<String, String> {
-    let mut bytes = Vec::new();
-    let read = if path == "-" {
-        io::stdin().lock().read_to_end(&mut bytes).map(|_| ())
-    } else {
-        fs::read(path).map(|b| bytes = b)
-    };
-    read.map_err(|e| e.to_string())?;
-    String::from_utf8(bytes)
-        .map_err(|e| format!("not valid UTF-8 (at byte {})", e.utf8_error().valid_up_to()))
 }

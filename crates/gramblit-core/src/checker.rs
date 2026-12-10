@@ -11,7 +11,7 @@ use crate::lexicon::tag::tag_sentence;
 use crate::markup::{self, InputFormat};
 use crate::rules::pattern::{TokenView, Tokens};
 use crate::rules::run::{Env, pattern_diagnostics, regex_diagnostics};
-use crate::rules::{Rule, RuleInfo, RuleSet, TestFailure, examples};
+use crate::rules::{Example, Rule, RuleInfo, RuleSet, TestFailure, examples};
 use crate::text::{self, Abbreviations};
 
 /// Holds compiled rules, the lexicon, and settings. `check` is cheap and takes `&self`.
@@ -62,6 +62,13 @@ impl Checker {
             .iter()
             .map(|r| &r.info)
             .zip(self.enabled.iter().copied())
+    }
+
+    /// One rule by id: its info, whether it's enabled, and its examples.
+    pub fn rule(&self, id: &str) -> Option<(&RuleInfo, bool, &[Example])> {
+        let i = self.rules.iter().position(|r| r.info.id == id)?;
+        let r = &self.rules[i];
+        Some((&r.info, self.enabled[i], &r.examples))
     }
 
     pub fn min_severity(&self) -> Severity {

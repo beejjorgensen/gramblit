@@ -14,6 +14,9 @@ pub(crate) struct Args {
     /// Files to check. With none, or `-`, reads stdin.
     pub(crate) files: Vec<String>,
 
+    /// Input format.
+    #[arg(short = 'f', long, value_enum, default_value_t = InputArg::Auto)]
+    pub(crate) input_format: InputArg,
     /// Treat stdin as this file: its name picks the input format and project config.
     #[arg(long, value_name = "NAME")]
     pub(crate) stdin_filename: Option<String>,
@@ -56,6 +59,28 @@ pub(crate) struct Args {
     /// Output format [default: human on a terminal, gnu otherwise]
     #[arg(short = 'o', long = "format", value_enum)]
     pub(crate) format: Option<FormatArg>,
+    /// When to color `human` output. If NO_COLOR is set, auto means never.
+    #[arg(long, value_enum, value_name = "WHEN")]
+    pub(crate) color: Option<ColorArg>,
+    /// Lines of source context around each diagnostic in `human` output.
+    #[arg(short = 'C', long, value_name = "N", default_value_t = 0)]
+    pub(crate) context: usize,
+    /// Show at most N suggestions per diagnostic (0 = no limit) [default: 3]
+    #[arg(long, value_name = "N")]
+    pub(crate) max_suggestions: Option<usize>,
+    /// Print no diagnostics; only the exit status reports the result.
+    #[arg(short = 'q', long)]
+    pub(crate) quiet: bool,
+    /// After all files, print counts per file, severity, and rule to stderr.
+    #[arg(long)]
+    pub(crate) stats: bool,
+
+    /// List every rule: id, category, severity, on/off, and fixable.
+    #[arg(long)]
+    pub(crate) list_rules: bool,
+    /// Explain one rule: message, description, parameters, and examples.
+    #[arg(long, value_name = "ID")]
+    pub(crate) explain: Option<String>,
 
     /// Run every loaded rule's examples and report failures.
     #[arg(long)]
@@ -76,6 +101,17 @@ pub(crate) enum FormatArg {
     Jsonl,
 }
 
+impl FormatArg {
+    fn name(self) -> &'static str {
+        match self {
+            FormatArg::Human => "human",
+            FormatArg::Gnu => "gnu",
+            FormatArg::Json => "json",
+            FormatArg::Jsonl => "jsonl",
+        }
+    }
+}
+
 impl From<FormatArg> for Format {
     fn from(f: FormatArg) -> Self {
         match f {
@@ -85,6 +121,22 @@ impl From<FormatArg> for Format {
             FormatArg::Jsonl => Format::Jsonl,
         }
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub(crate) enum InputArg {
+    Auto,
+    Text,
+    Markdown,
+    Latex,
+    Html,
+}
+
+#[derive(Debug, Clone, Copy, ValueEnum)]
+pub(crate) enum ColorArg {
+    Auto,
+    Always,
+    Never,
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
@@ -144,6 +196,11 @@ pub(crate) fn settings(args: &Args, steps: Vec<Select>) -> Result<Settings, Stri
             SeverityArg::Warning => Severity::Warning,
             SeverityArg::Info => Severity::Info,
         }),
+        format: args.format.map(|f| f.name().to_owned()),
+        color: args
+            .color
+            .map(|c| c.to_possible_value().unwrap().get_name().to_owned()),
+        max_suggestions: args.max_suggestions,
         select: steps,
         overrides,
         ..Settings::default()
