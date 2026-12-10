@@ -96,3 +96,11 @@ A project that adds rules usually needs words the bundled lexicon lacks.
 An example such as `long-sentence`'s good sentence would fail under a lowered `max_words`.
 One output stream can't switch format per file.
 Docs: config.md (files and locations, overrides, profiles).
+
+## 2026-12-10: Directive details settled in stage 9
+
+Decision: `gramblit-enable` with no ids returns every rule to its config state rather than turning every rule on.
+A plain-text directive line ends the paragraph before it.
+Why: turning on every off-by-default style rule would surprise anyone who only meant to undo an earlier `gramblit-disable`.
+Without the break, the lines on either side of a removed directive would join into one sentence.
+Docs: config.md (inline directives).

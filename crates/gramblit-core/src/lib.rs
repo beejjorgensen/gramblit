@@ -7,6 +7,7 @@
 mod checker;
 mod config;
 mod diagnostic;
+mod directives;
 mod error;
 mod fix;
 mod lexicon;
@@ -20,6 +21,7 @@ pub use config::{
     Layer, Override, Pos, Profile, ProjectFiles, ResolvedConfig, Select, Settings, parse_config,
 };
 pub use diagnostic::{Category, Diagnostic, LocatedDiagnostic, Severity, Span, Suggestion};
+pub use directives::Warning;
 pub use error::DataError;
 pub use fix::apply_fixes;
 pub use lexicon::{Lexicon, LexiconBuilder};

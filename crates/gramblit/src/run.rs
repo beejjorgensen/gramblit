@@ -200,11 +200,15 @@ fn check_inputs(
                 continue;
             }
         };
-        let diags = built.checker.check(&src, filter);
+        let (diags, warnings) = built.checker.check_with_warnings(&src, filter);
+        let lines = LineIndex::new(&src);
+        for w in &warnings {
+            let (line, col) = lines.position(&src, w.span.start);
+            eprintln!("gramblit: {name}:{line}:{col}: warning: {}", w.message);
+        }
         if !diags.is_empty() {
             code = code.max(EXIT_FOUND);
         }
-        let lines = LineIndex::new(&src);
         let located: Vec<_> = diags.iter().map(|d| d.locate(name, &src, &lines)).collect();
         stats.add(name, &located);
         if let Some(fmt) = &mut fmt {

@@ -143,7 +143,7 @@ The commands:
 | Directive | Effect |
 |---|---|
 | `gramblit-disable [IDS]` | Turn rules off from here to the matching `gramblit-enable`, or to the end of the file. With no ids, turns everything off. |
-| `gramblit-enable [IDS]` | Turn them back on. With no ids, turns everything back on. |
+| `gramblit-enable [IDS]` | Turn them back on. With no ids, every rule goes back to the state the config gave it. |
 | `gramblit-disable-line [IDS]` | Skip diagnostics that start on the same line as the directive. |
 | `gramblit-disable-next-line [IDS]` | Skip diagnostics that start on the next line that isn't blank. |
 
@@ -151,4 +151,6 @@ IDS is a list of rule ids or categories separated by commas or spaces.
 Directives can also **enable** a rule that is off by default.
 An unknown id produces a warning on stderr, not an error.
 
-In plain text, the directive line is itself removed from the prose before checking.
+In plain text, the directive line is itself removed from the prose before checking, and it ends the paragraph before it.
+Plain text spells each command after `gramblit:`, as in `gramblit: disable-next-line a-an`.
+A warning about a directive looks like `gramblit: notes.txt:4:1: warning: unknown rule or category "x" in directive`.

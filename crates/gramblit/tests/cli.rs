@@ -212,3 +212,15 @@ fn stdin_filename_names_the_input_and_picks_its_format() {
     let (_, _, err) = run(&["-f", "text", "--stdin-filename", "notes.md"], "x\n");
     assert_eq!(err, "");
 }
+
+#[test]
+fn directives_in_plain_text_and_unknown_id_warnings() {
+    let src = "It was a apple.\ngramblit: disable a-an, nope\nIt was a apple.\n";
+    let (code, out, err) = run(&[], src);
+    assert_eq!(code, 1);
+    assert_eq!(out, "-:1:8: error: Use \"an\" before \"apple\". [a-an]\n");
+    assert_eq!(
+        err,
+        "gramblit: -:2:1: warning: unknown rule or category \"nope\" in directive\n"
+    );
+}

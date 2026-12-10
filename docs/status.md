@@ -19,7 +19,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 6. Starter rule set, builtins, catalog test ([rule-catalog.md](rule-catalog.md))
 - [x] 7. Config resolution, profiles, discovery, `--check-config`, `--print-config` ([config.md](config.md))
 - [x] 8. The rest of the CLI switches and exit codes ([cli.md](cli.md)), except the spelling switches (stage 11) and `--diff`/`--write` (stage 12)
-- [ ] 9. Inline directives ([config.md](config.md#inline-directives))
+- [x] 9. Inline directives ([config.md](config.md#inline-directives))
 - [ ] 10. Markup filters: markdown, html, latex ([architecture.md](architecture.md#markup-filters))
 - [ ] 11. Spelling backend ([spelling.md](spelling.md))
 - [ ] 12. `--diff` / `--write` ([cli.md](cli.md#fixing))

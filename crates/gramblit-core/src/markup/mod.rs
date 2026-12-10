@@ -6,6 +6,7 @@ mod text;
 use std::ops::Range;
 
 use crate::diagnostic::Span;
+use crate::directives::Directive;
 
 /// The format of a source buffer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,6 +21,8 @@ pub(crate) struct Prose {
     pub(crate) map: OffsetMap,
     /// Prose offsets where a new block (heading, list item, …) starts. Sorted.
     pub(crate) breaks: Vec<usize>,
+    /// Inline directives, in source order.
+    pub(crate) directives: Vec<Directive>,
 }
 
 pub(crate) fn filter(src: &str, format: InputFormat) -> Prose {
@@ -53,10 +56,6 @@ impl Prose {
     }
 
     /// Marks the start of a new block at the current end of the prose.
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "used by markup filters from stage 10")
-    )]
     pub(crate) fn block_break(&mut self) {
         if self.breaks.last() != Some(&self.text.len()) {
             self.breaks.push(self.text.len());

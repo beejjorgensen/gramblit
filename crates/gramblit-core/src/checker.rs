@@ -4,6 +4,7 @@
 use crate::config::ResolvedConfig;
 use crate::config::select;
 use crate::diagnostic::{Diagnostic, Severity, sort_and_dedup};
+use crate::directives::{self, Warning};
 use crate::error::DataError;
 use crate::lexicon::Lexicon;
 use crate::lexicon::disambig::{self, Disambiguation};
@@ -51,9 +52,18 @@ impl Checker {
     /// Diagnostics for `src`, sorted and deduplicated, with spans into `src`.
     /// Diagnostics below the configured minimum severity are left out.
     pub fn check(&self, src: &str, format: InputFormat) -> Vec<Diagnostic> {
-        let mut out = self.check_with(src, format, &|i| self.enabled[i]);
+        self.check_with_warnings(src, format).0
+    }
+
+    /// Like [`Checker::check`], plus warnings about the document's inline directives.
+    pub fn check_with_warnings(
+        &self,
+        src: &str,
+        format: InputFormat,
+    ) -> (Vec<Diagnostic>, Vec<Warning>) {
+        let (mut out, warnings) = self.check_with(src, format, &|i| self.enabled[i]);
         out.retain(|d| d.severity <= self.min_severity);
-        out
+        (out, warnings)
     }
 
     /// Every loaded rule, with overrides applied, and whether it's enabled.
@@ -79,7 +89,7 @@ impl Checker {
     pub fn test_rules(&self) -> Vec<TestFailure> {
         let mut failures = disambig::run_examples(&self.disambig, |text| self.tokens(text));
         failures.extend(examples::run(&self.rules, |i, text| {
-            self.check_with(text, InputFormat::Text, &|j| j == i)
+            self.check_with(text, InputFormat::Text, &|j| j == i).0
         }));
         failures
     }
@@ -106,8 +116,9 @@ impl Checker {
         src: &str,
         format: InputFormat,
         on: &dyn Fn(usize) -> bool,
-    ) -> Vec<Diagnostic> {
+    ) -> (Vec<Diagnostic>, Vec<Warning>) {
         let prose = markup::filter(src, format);
+        let directives = directives::resolve(&prose.directives, &self.rules);
         let env = Env {
             prose: &prose,
             lexicon: &self.lexicon,
@@ -116,7 +127,7 @@ impl Checker {
             .rules
             .iter()
             .enumerate()
-            .filter(|(i, _)| on(*i))
+            .filter(|(i, _)| on(*i) || directives.enables(*i))
             .map(|(_, r)| r)
             .collect();
         let mut out = Vec::new();
@@ -131,8 +142,9 @@ impl Checker {
                 }
             }
         }
+        directives.filter(src, &self.rules, on, &mut out);
         sort_and_dedup(&mut out);
-        out
+        (out, directives.warnings)
     }
 }
 
@@ -269,5 +281,41 @@ mod tests {
                 .contains("params.prefer must be one of: always, never"),
             "{e}"
         );
+    }
+
+    #[test]
+    fn directives_turn_rules_off_and_on_by_region_and_line() {
+        let c = bundled();
+        let rules_at = |src: &str| -> Vec<(String, usize)> {
+            let lines = crate::lines::LineIndex::new(src);
+            c.check(src, InputFormat::Text)
+                .iter()
+                .map(|d| (d.rule.clone(), lines.position(src, d.span.start).0))
+                .collect()
+        };
+        let src = "A apple.\ngramblit: disable a-an\nA apple.\ngramblit: enable\nA apple.\n";
+        assert_eq!(rules_at(src), [("a-an".into(), 1), ("a-an".into(), 5)]);
+        let src = "gramblit: disable grammar\nA apple.\ngramblit: enable a-an\nA apple.\n";
+        assert_eq!(rules_at(src), [("a-an".into(), 4)]);
+        let src = "gramblit: disable-next-line\n\nA apple.\nA apple.\n";
+        assert_eq!(rules_at(src), [("a-an".into(), 4)]);
+        let src = "gramblit: disable\nA apple.\ngramblit: enable\nA apple.\n";
+        assert_eq!(rules_at(src), [("a-an".into(), 4)]);
+    }
+
+    #[test]
+    fn directives_can_enable_off_rules_and_warn_about_unknown_names() {
+        let c = bundled();
+        let src = "It is very fine.\ngramblit: enable weasel-words, nope\nIt is very fine.\n";
+        let (diags, warnings) = c.check_with_warnings(src, InputFormat::Text);
+        let rules: Vec<&str> = diags.iter().map(|d| d.rule.as_str()).collect();
+        assert_eq!(rules, ["weasel-words"]);
+        assert!(diags[0].span.start > 17);
+        assert_eq!(warnings.len(), 1);
+        assert_eq!(
+            warnings[0].message,
+            "unknown rule or category \"nope\" in directive"
+        );
+        assert_eq!(warnings[0].span.start, 17);
     }
 }
