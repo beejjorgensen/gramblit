@@ -1,7 +1,12 @@
 # Gramblit: CLI grammar checker
 
-Development directed by Brian "Beej" Hall <beej@beej.us>; coded by Claude.
-See `LICENSE.md` for indemnification details.
+***This doesn't really work, so don't use it.***
+
+*It's just an LLM coding experiment. Lots of bad grammar is still making it past the checker!*
+
+Maybe it will be better one day. Need to keep working on it.
+
+Development directed by Brian "Beej" Hall <beej@beej.us>; coded by Claude. See `LICENSE.md` for indemnification details.
 
 This README is for humans.
 The authoritative specification lives in [docs/](docs/README.md); if this file and the docs disagree, the docs win.
