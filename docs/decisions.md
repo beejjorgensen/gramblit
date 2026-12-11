@@ -130,6 +130,13 @@ Docs: spelling.md (backend selection, protocol, what gets checked).
 
 Decision: the generated lexicon and a generated inflection index are sorted text files that Gramblit binary-searches where they sit in the binary, instead of parsing them into a hash map or using `fst`.
 Curated words keep only their curated readings.
+Inflection transforms take the bundled form first, the first in byte order, and only then forms from added files, instead of the first in load order.
 Why: parsing the 344,000-line lexicon took about 900 ms at startup, against a 50 ms target; searching in place starts in under 10 ms with no new dependency, and the files stay plain text that diffs well.
 Curated entries are checked by hand, and Moby's coarse tags for closed-class words (`that`, `be`) would otherwise add wrong readings and forms such as `bes`.
 Docs: text-model.md (lexicon), architecture.md (crate layout).
+
+## 2026-12-11: Block-initial alt text is a fragment
+
+Decision: in HTML, `alt` text that starts a block is a fragment block, like a list item.
+Why: alt text is usually a caption such as "a owl on a branch", and flagging its lowercase start as a sentence start was a false positive.
+Docs: architecture.md (markup filters).

@@ -18,10 +18,15 @@ impl LineIndex {
     /// 1-based `(line, column)` of a byte offset.
     /// An offset inside a UTF-8 sequence counts as the start of that character.
     /// An offset past the end is clamped to the end.
+    /// A leading BOM isn't counted (`docs/cli.md`).
     pub fn position(&self, src: &str, offset: usize) -> (usize, usize) {
         let offset = offset.min(src.len());
         let line = self.starts.partition_point(|&s| s <= offset) - 1;
-        let start = self.starts[line];
+        let start = if line == 0 {
+            bom_len(src).min(offset)
+        } else {
+            self.starts[line]
+        };
         let column = src.as_bytes()[start..offset]
             .iter()
             .filter(|&&b| !is_utf8_continuation(b))
@@ -41,7 +46,8 @@ impl LineIndex {
             return "";
         };
         let end = self.starts.get(line).map_or(src.len(), |&next| next - 1);
-        let text = &src[start..end];
+        let start = if line == 1 { bom_len(src) } else { start };
+        let text = &src[start..end.max(start)];
         text.strip_suffix('\r').unwrap_or(text)
     }
 
@@ -49,6 +55,10 @@ impl LineIndex {
     pub fn line_start(&self, line: usize) -> usize {
         self.starts[line - 1]
     }
+}
+
+fn bom_len(src: &str) -> usize {
+    if src.starts_with('\u{feff}') { 3 } else { 0 }
 }
 
 fn is_utf8_continuation(b: u8) -> bool {
@@ -79,6 +89,17 @@ mod tests {
         assert_eq!(idx.line_text(src, 3), "");
         assert_eq!(idx.line_text(src, 4), "");
         assert_eq!(idx.position(src, 5), (2, 1));
+    }
+
+    #[test]
+    fn a_leading_bom_takes_no_column() {
+        let src = "\u{feff}ab\r\ncd";
+        let idx = LineIndex::new(src);
+        assert_eq!(idx.position(src, 3), (1, 1));
+        assert_eq!(idx.position(src, 4), (1, 2));
+        assert_eq!(idx.position(src, 0), (1, 1));
+        assert_eq!(idx.line_text(src, 1), "ab");
+        assert_eq!(idx.position(src, 7), (2, 1));
     }
 
     #[test]

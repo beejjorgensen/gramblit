@@ -157,6 +157,7 @@ So "Run `ls` now." stays one sentence of three tokens, without a double space, a
 
 List items and table cells (`<li>`, `<td>`, `<th>`, `<dt>`, `<dd>`, `\item`) are *fragment* blocks.
 The first sentence of a fragment has no sentence start, so `sentence-capital` doesn't flag a lowercase list item.
+HTML `alt` text that starts a block is a fragment too, since it's usually a caption rather than a sentence.
 
 The HTML filter is a small hand-written tag stripper, because it needs exact source offsets.
 It decodes numeric references and a common set of named ones.
@@ -225,8 +226,8 @@ These are requirements for v1, even though v1 has no editor support:
   Data files are embedded with `include_str!`.
   The lexicon generator in `tools/` is a development tool, and its output is committed.
 * No grammar-checker crates.
-  Expected crates: `clap`, `serde`, `toml`, `serde_json`, `regex`, `pulldown-cmark` (it reports source offsets), `html5ever` (or a small hand-written tag stripper if offset tracking proves awkward), `unicode-segmentation`, `similar` (for diffs), and `is-terminal`.
-  The LaTeX filter is written by hand.
+  Crates in use: `clap`, `serde`, `toml`, `serde_json`, `regex`, `pulldown-cmark` (it reports source offsets), and `similar` (for diffs).
+  The HTML and LaTeX filters are written by hand, and terminal detection uses the standard library.
 
 ## Testing
 

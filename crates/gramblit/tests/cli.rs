@@ -60,6 +60,17 @@ fn temp_file(name: &str, contents: &[u8]) -> String {
 }
 
 #[test]
+fn a_leading_bom_takes_no_column() {
+    let (code, out, _) = run(
+        &["-o", "gnu"],
+        "\u{feff}It was a apple.\r\nCafé is a apple.\r\n",
+    );
+    assert_eq!(code, 1);
+    assert!(out.contains("-:1:8:"), "{out}");
+    assert!(out.contains("-:2:9:"), "{out}");
+}
+
+#[test]
 fn stdin_with_problems_prints_gnu_and_exits_one() {
     let (code, out, err) = run(&[], "It was a apple.\n");
     assert_eq!(code, 1);

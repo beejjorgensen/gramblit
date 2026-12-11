@@ -33,15 +33,15 @@ Module paths are from [architecture.md](architecture.md#crate-layout).
 
 | Working on | Read |
 |---|---|
-| `markup/`, `directives.rs` | [architecture.md](architecture.md#markup-filters), [config.md](config.md#inline-directives) |
-| `text/`, `lexicon/`, `data/en/{lexicon.txt,abbreviations.txt,guess.toml}` | [text-model.md](text-model.md) |
+| `markup/`, `directives.rs`, `data/latex.toml` | [architecture.md](architecture.md#markup-filters), [config.md](config.md#inline-directives) |
+| `text/`, `lexicon/`, `data/en/{lexicon.txt,inflections.txt,abbreviations.txt,guess.toml}`, `tools/lexicon/` | [text-model.md](text-model.md) |
 | `rules/` | [rules.md](rules.md) |
 | `data/en/rules/` | [rules.md](rules.md), [rule-catalog.md](rule-catalog.md) |
 | `spell.rs`, `spell_process.rs` | [spelling.md](spelling.md) |
 | `config.rs`, `config_discovery.rs` | [config.md](config.md) |
-| `cli.rs`, `run.rs`, `main.rs` | [cli.md](cli.md) |
-| `diagnostic.rs`, `fix.rs`, `output/` | [output.md](output.md) |
-| `checker.rs`, crate boundaries, new files | [architecture.md](architecture.md) |
+| `cli.rs`, `run.rs`, `main.rs`, `input.rs`, `fixing.rs`, `introspect.rs`, `stats.rs`, `print_config.rs`, `setup.rs` | [cli.md](cli.md) |
+| `diagnostic.rs`, `fix.rs`, `lines.rs`, `output/` | [output.md](output.md) |
+| `checker.rs`, `error.rs`, crate boundaries, new files | [architecture.md](architecture.md) |
 
 ## Goals
 

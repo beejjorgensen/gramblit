@@ -71,10 +71,13 @@ fn golden_cases_match() {
         })
         .collect();
     names.sort();
-    assert!(
-        names.len() >= INPUTS.len(),
-        "expected a case per input format: {names:?}"
-    );
+    for ext in INPUTS {
+        let suffix = format!(".{ext}");
+        assert!(
+            names.iter().any(|n| n.ends_with(&suffix)),
+            "no golden case for .{ext}: {names:?}"
+        );
+    }
     let mut failures = Vec::new();
     for name in &names {
         let stem = name.rsplit_once('.').unwrap().0;
