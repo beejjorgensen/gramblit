@@ -110,7 +110,13 @@ pub(super) fn filter(src: &str) -> Prose {
         }
         for (key, value) in attrs {
             match key.as_str() {
-                "alt" => push_text(src, value, &mut prose),
+                "alt" => {
+                    // Alt text that starts a block is a caption-like fragment, not a sentence.
+                    if prose.text.is_empty() || prose.text.ends_with("\n\n") {
+                        prose.fragment(value.start);
+                    }
+                    push_text(src, value, &mut prose);
+                }
                 "title" => {
                     prose.separate(value.start);
                     push_text(src, value.clone(), &mut prose);

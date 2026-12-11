@@ -24,7 +24,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 11. Spelling backend ([spelling.md](spelling.md))
 - [x] 12. `--diff` / `--write` ([cli.md](cli.md#fixing))
 - [x] 13. Lexicon generator from Moby POS and WordNet (`tools/`)
-- [ ] 14. Golden tests for every format, and the performance targets ([architecture.md](architecture.md#performance-targets))
+- [x] 14. Golden tests for every format, and the performance targets ([architecture.md](architecture.md#performance-targets))
 
 ## Open to-dos
 

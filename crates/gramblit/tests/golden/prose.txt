@@ -1,0 +1,9 @@
+It was a apple, and I could of gone home.
+Their is a problem here. the next sentence starts low.
+We waited an hour , then left.
+
+gramblit: disable a-an
+This is a error that nobody will see.
+gramblit: enable
+Fish and chips  are fine.
+He said that that was fine.

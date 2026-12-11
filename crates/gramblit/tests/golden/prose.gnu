@@ -1,0 +1,6 @@
+prose.txt:1:8: error: Use "an" before "apple". [a-an]
+prose.txt:1:23: error: "could of" should be "could have". [could-of]
+prose.txt:2:1: error: Did you mean "There"? [their-there-theyre]
+prose.txt:2:26: warning: Start the sentence with a capital letter. [sentence-capital]
+prose.txt:3:18: warning: Remove the space before ",". [space-before-punct]
+prose.txt:8:15: info: Use one space here. [double-space]

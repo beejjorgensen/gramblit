@@ -8,6 +8,7 @@ mod sorted;
 pub(crate) mod tag;
 
 use std::collections::{HashMap, HashSet};
+use std::sync::Mutex;
 
 pub use load::LexiconBuilder;
 pub(crate) use load::parse_tags;
@@ -34,6 +35,9 @@ pub struct Lexicon {
     replaced: HashSet<String>,
     /// `(lemma, tag)` → the first word in added files with that reading.
     inflections: HashMap<(String, String), String>,
+    /// Lookups already done: searching the bundled file is slow in a tight loop, and word
+    /// frequencies are skewed, so most lookups hit. Cleared when it gets big.
+    cache: Mutex<HashMap<String, Option<Vec<Reading>>>>,
     guesser: Guesser,
 }
 
@@ -41,6 +45,19 @@ impl Lexicon {
     /// Readings for `word`: as written, then lowercase, then (for a hyphenated word) its last part,
     /// with the earlier parts put back on the lemma (`well-known` → `well-know`).
     pub(crate) fn lookup(&self, word: &str) -> Option<Vec<Reading>> {
+        let mut cache = self.cache.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(hit) = cache.get(word) {
+            return hit.clone();
+        }
+        let found = self.lookup_uncached(word);
+        if cache.len() >= CACHE_LIMIT {
+            cache.clear();
+        }
+        cache.insert(word.to_owned(), found.clone());
+        found
+    }
+
+    fn lookup_uncached(&self, word: &str) -> Option<Vec<Reading>> {
         let word = normalize(word);
         if let Some(r) = self.find(&word) {
             return Some(r);
@@ -90,6 +107,9 @@ impl Lexicon {
         })
     }
 }
+
+/// The most lookups [`Lexicon`] remembers.
+const CACHE_LIMIT: usize = 50_000;
 
 /// Lexicon keys treat a curly apostrophe as a straight one.
 fn normalize(word: &str) -> String {

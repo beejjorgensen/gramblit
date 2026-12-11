@@ -1,0 +1,143 @@
+{
+  "files": [
+    {
+      "diagnostics": [
+        {
+          "category": "grammar",
+          "column": 8,
+          "end": 8,
+          "end_column": 9,
+          "end_line": 1,
+          "file": "prose.txt",
+          "fixable": true,
+          "line": 1,
+          "matched": "a",
+          "message": "Use \"an\" before \"apple\".",
+          "rule": "a-an",
+          "severity": "error",
+          "start": 7,
+          "suggestions": [
+            {
+              "end": 8,
+              "replacement": "an",
+              "start": 7
+            }
+          ]
+        },
+        {
+          "category": "grammar",
+          "column": 23,
+          "end": 30,
+          "end_column": 31,
+          "end_line": 1,
+          "file": "prose.txt",
+          "fixable": true,
+          "line": 1,
+          "matched": "could of",
+          "message": "\"could of\" should be \"could have\".",
+          "rule": "could-of",
+          "severity": "error",
+          "start": 22,
+          "suggestions": [
+            {
+              "end": 30,
+              "replacement": "could have",
+              "start": 22
+            }
+          ]
+        },
+        {
+          "category": "usage",
+          "column": 1,
+          "end": 47,
+          "end_column": 6,
+          "end_line": 2,
+          "file": "prose.txt",
+          "fixable": false,
+          "line": 2,
+          "matched": "Their",
+          "message": "Did you mean \"There\"?",
+          "rule": "their-there-theyre",
+          "severity": "error",
+          "start": 42,
+          "suggestions": [
+            {
+              "end": 47,
+              "replacement": "There",
+              "start": 42
+            }
+          ]
+        },
+        {
+          "category": "punctuation",
+          "column": 26,
+          "end": 70,
+          "end_column": 29,
+          "end_line": 2,
+          "file": "prose.txt",
+          "fixable": true,
+          "line": 2,
+          "matched": "the",
+          "message": "Start the sentence with a capital letter.",
+          "rule": "sentence-capital",
+          "severity": "warning",
+          "start": 67,
+          "suggestions": [
+            {
+              "end": 70,
+              "replacement": "The",
+              "start": 67
+            }
+          ]
+        },
+        {
+          "category": "punctuation",
+          "column": 18,
+          "end": 115,
+          "end_column": 19,
+          "end_line": 3,
+          "file": "prose.txt",
+          "fixable": true,
+          "line": 3,
+          "matched": " ",
+          "message": "Remove the space before \",\".",
+          "rule": "space-before-punct",
+          "severity": "warning",
+          "start": 114,
+          "suggestions": [
+            {
+              "end": 115,
+              "replacement": "",
+              "start": 114
+            }
+          ]
+        },
+        {
+          "category": "typography",
+          "column": 15,
+          "end": 223,
+          "end_column": 17,
+          "end_line": 8,
+          "file": "prose.txt",
+          "fixable": true,
+          "line": 8,
+          "matched": "  ",
+          "message": "Use one space here.",
+          "rule": "double-space",
+          "severity": "info",
+          "start": 221,
+          "suggestions": [
+            {
+              "end": 223,
+              "replacement": " ",
+              "start": 221
+            }
+          ]
+        }
+      ],
+      "path": "prose.txt"
+    }
+  ],
+  "gramblit_version": "0.1.0",
+  "schema_version": 1
+}

@@ -1,0 +1,18 @@
+prose.txt:1:8: error: Use "an" before "apple". [a-an]
+   1 | It was a apple, and I could of gone home.
+     |        ^ → an
+prose.txt:1:23: error: "could of" should be "could have". [could-of]
+   1 | It was a apple, and I could of gone home.
+     |                       ^^^^^^^^ → could have
+prose.txt:2:1: error: Did you mean "There"? [their-there-theyre]
+   2 | Their is a problem here. the next sentence starts low.
+     | ^^^^^ → There
+prose.txt:2:26: warning: Start the sentence with a capital letter. [sentence-capital]
+   2 | Their is a problem here. the next sentence starts low.
+     |                          ^^^ → The
+prose.txt:3:18: warning: Remove the space before ",". [space-before-punct]
+   3 | We waited an hour , then left.
+     |                  ^ → ""
+prose.txt:8:15: info: Use one space here. [double-space]
+   8 | Fish and chips  are fine.
+     |               ^^ →  

@@ -77,6 +77,7 @@ data/
     SOURCES.md             where the generated data comes from, and its licenses
 tools/
   check.sh                 every check (AGENTS.md)
+  bench.sh                 the performance targets
   lexicon/                 generate.py, curated.txt, README.md (not run during a build)
 ```
 
@@ -211,9 +212,10 @@ These are requirements for v1, even though v1 has no editor support:
 ## Performance targets
 
 * Startup with the bundled rules and lexicon: under 50 ms.
-  The lexicon is embedded with `include_str!` and parsed into a hash map when the `Checker` is built.
-  If that turns out to be too slow, it can be pre-built into an `fst`.
+  The lexicon is embedded with `include_str!` and binary-searched in place (see [text-model.md](text-model.md#lexicon)), with a cache of recent lookups.
 * Throughput: at least 1 MB of prose per second, not counting spelling.
+* `tools/bench.sh` builds a release binary and checks both targets.
+  It isn't part of `tools/check.sh`, because timing depends on the machine.
 
 ## Dependency policy
 
@@ -232,6 +234,8 @@ These are requirements for v1, even though v1 has no editor support:
 * `--test-rules` runs the examples embedded in every rule.
   CI fails if a bundled rule has no examples or any example fails.
 * Golden tests: `crates/gramblit/tests/golden/<name>.{txt,md,tex,html}` alongside expected `.jsonl` output, run with spelling off.
+  `prose.txt` is also compared in the other formats (`prose.gnu`, `prose.human`, `prose.json`), and every case must give the same output twice.
+  Set `GRAMBLIT_BLESS=1` to rewrite the expected files, then review the diff.
 * Spelling integration tests use a fake `SpellChecker`.
   One optional test runs against a real hunspell when it's installed.
 * A catalog test checks that the rule ids in the tables of [rule-catalog.md](rule-catalog.md) are exactly the bundled rule ids.

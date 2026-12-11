@@ -112,6 +112,7 @@ impl LexiconBuilder {
             words: self.words,
             replaced: self.replaced,
             inflections,
+            cache: Default::default(),
             guesser: Guesser::bundled(),
         }
     }
