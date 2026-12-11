@@ -58,6 +58,17 @@ impl Pattern {
 
     /// The longest non-empty match starting at token `start`.
     pub(crate) fn longest_at(&self, toks: &Tokens, start: usize) -> Option<Match> {
+        // Most patterns fail on their first token: check it before setting up a search.
+        if let Some(e) = self.elements.first()
+            && e.min > 0
+            && e.skip == 0
+            && !toks
+                .items
+                .get(start)
+                .is_some_and(|t| element_matches(e, t, |_| false))
+        {
+            return None;
+        }
         let mut search = Search {
             pattern: self,
             toks: &toks.items,
@@ -113,26 +124,31 @@ impl Search<'_> {
 
     fn matches(&self, e: &Element, i: usize) -> bool {
         let t = &self.toks[i];
-        let text = if e.case_sensitive { &t.text } else { &t.lower };
         let same = |earlier: usize| {
             self.assigned
                 .get(earlier)
                 .and_then(|r| r.clone().last())
                 .is_some_and(|j| self.toks[j].lower == t.lower)
         };
-        let ok = e.word.as_ref().is_none_or(|w| w == text)
-            && e.words.as_ref().is_none_or(|ws| ws.contains(text))
-            && e.regex.as_ref().is_none_or(|r| r.is_match(&t.text))
-            && e.lemma
-                .as_ref()
-                .is_none_or(|ls| t.lemmas.iter().any(|l| ls.contains(l)))
-            && e.pos
-                .as_ref()
-                .is_none_or(|p| t.tags.iter().any(|tag| p.is_match(tag)))
-            && e.same_as.is_none_or(same)
-            && e.sentence_start.is_none_or(|s| s == t.first_word);
-        ok != e.not
+        element_matches(e, t, same)
     }
+}
+
+/// Whether token `t` meets element `e`; `same` answers `same_as`. Cheap tests come first.
+fn element_matches(e: &Element, t: &TokenView, same: impl Fn(usize) -> bool) -> bool {
+    let text = if e.case_sensitive { &t.text } else { &t.lower };
+    let ok = e.sentence_start.is_none_or(|s| s == t.first_word)
+        && e.word.as_ref().is_none_or(|w| w == text)
+        && e.words.as_ref().is_none_or(|ws| ws.contains(text))
+        && e.regex.as_ref().is_none_or(|r| r.is_match(&t.text))
+        && e.lemma
+            .as_ref()
+            .is_none_or(|ls| t.lemmas.iter().any(|l| ls.contains(l)))
+        && e.pos
+            .as_ref()
+            .is_none_or(|p| t.tags.iter().any(|tag| p.is_match(tag)))
+        && e.same_as.is_none_or(same);
+    ok != e.not
 }
 
 #[cfg(test)]
