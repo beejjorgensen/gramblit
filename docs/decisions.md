@@ -140,3 +140,9 @@ Docs: text-model.md (lexicon), architecture.md (crate layout).
 Decision: in HTML, `alt` text that starts a block is a fragment block, like a list item.
 Why: alt text is usually a caption such as "a owl on a branch", and flagging its lowercase start as a sentence start was a false positive.
 Docs: architecture.md (markup filters).
+
+## 2026-12-11: Capitalized words also get their lowercase readings
+
+Decision: lookup combines a word's readings as written with its lowercase form's readings, instead of trying lowercase only when the word as written isn't found.
+Why: the generated lexicon has about 40,000 capitalized entries, mostly names, so a sentence-initial `Me`, `He`, or `May` got only `NNP` and lost `PRP` or `MD`, which hid it from POS-based rules.
+Docs: text-model.md (lexicon).

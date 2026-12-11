@@ -75,9 +75,20 @@ impl Lexicon {
         )
     }
 
+    /// The readings as written, plus the lowercase word's readings when they differ: the
+    /// generated lexicon has names (`Me`, `May`) that would otherwise hide the common word.
     fn find(&self, word: &str) -> Option<Vec<Reading>> {
-        self.find_exact(word)
-            .or_else(|| self.find_exact(&word.to_lowercase()))
+        let lower = word.to_lowercase();
+        if lower == word {
+            return self.find_exact(word);
+        }
+        let mut out = self.find_exact(word).unwrap_or_default();
+        for r in self.find_exact(&lower).into_iter().flatten() {
+            if !out.contains(&r) {
+                out.push(r);
+            }
+        }
+        (!out.is_empty()).then_some(out)
     }
 
     /// Bundled readings (unless replaced), then readings from added files.

@@ -189,10 +189,12 @@ mod tests {
     }
 
     #[test]
-    fn lookup_as_written_then_lowercase_then_last_hyphen_part() {
+    fn lookup_as_written_plus_lowercase_then_last_hyphen_part() {
         let lex = lexicon("");
         assert_eq!(tags(&lex, "ran"), ["VBD"]);
         assert_eq!(tags(&lex, "The"), ["DT"]);
+        // A capitalized word keeps the lowercase word's readings after its own.
+        assert_eq!(tags(&lex, "Me"), ["NNP", "PRP"]);
         assert_eq!(tags(&lex, "don’t"), ["VBP+RB"]);
         let r = lex.lookup("super-ran").unwrap();
         assert_eq!(

@@ -70,7 +70,7 @@ don't	do	VBP+RB
 * Blank lines and lines starting with `#` are ignored.
 * A word can appear on more than one line (for different lemmas).
   The lines' tags are combined.
-* Lookup tries the word as written, then lowercase.
+* Lookup takes the word's readings as written, plus its lowercase form's readings when that differs (`Me` is both `NNP` and `PRP`).
   A curly apostrophe (`’`) counts as a straight one.
   For a hyphenated word that isn't found, it tries the last part, and puts the earlier parts back on the lemma (e.g. `super-ran` → `ran`, lemma `super-run`).
 * Entries in the user's `$CONF/lexicon.txt` and the project's lexicon add to the bundled lexicon.
