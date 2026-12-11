@@ -81,6 +81,275 @@ examples = [
 ]
 
 [[rule]]
+id = "object-pronoun-subject"
+category = "grammar"
+severity = "error"
+fixable = true
+message = "Use a subject pronoun here: \"{suggestion}\"."
+description = "An object pronoun (me, him, her, us, them) in a subject joined by \"and\" at the start of a sentence, as in \"Me and my brother went\". Two object pronouns together (\"Me and him went\") aren't flagged."
+antipatterns = [
+  # Two object pronouns: the fix needs both changed.
+  [ { words = ["me", "him", "her", "us", "them"] }, { word = "and" }, { words = ["me", "him", "us", "them"] } ],
+  [ { words = ["me", "him", "her", "us", "them"] }, { word = "and" }, { word = "her" }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" } ],
+  # An imperative or other verb first: "Let you and me go."
+  [ { sentence_start = true, pos = "VB" } ],
+]
+
+[[rule.variant]]
+pattern = [
+  { word = "me", sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["{3} and I", "I and {3}"]
+examples = [
+  { bad = "Me and my brother went home.", fix = "My brother and I went home." },
+  { bad = "Me and my brother go to the park every Saturday.", fix = "My brother and I go to the park every Saturday." },
+  { good = "My brother and I went home." },
+  { good = "I and my brother went home." },
+  { good = "Me and my brother, we went home." },
+]
+
+[[rule.variant]]
+pattern = [
+  { word = "him", sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["{3} and he", "he and {3}"]
+examples = [ { bad = "Him and his wife can't come.", fix = "His wife and he can't come." }, { good = "Me and him went home." } ]
+
+[[rule.variant]]
+pattern = [
+  { word = "her", sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["{3} and she", "she and {3}"]
+
+[[rule.variant]]
+pattern = [
+  { word = "us", sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["{3} and we", "we and {3}"]
+
+[[rule.variant]]
+pattern = [
+  { word = "them", sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["{3} and they", "they and {3}"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { word = "me", mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["I"]
+examples = [
+  { bad = "My brother and me went home.", fix = "My brother and I went home." },
+  { bad = "You and me should talk.", fix = "You and I should talk." },
+  { good = "Mom gave my brother and me a ride." },
+  { good = "Between you and me, it's fine." },
+  { good = "Let you and me go." },
+]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { word = "him", mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["he"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { word = "her", mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["she"]
+examples = [ { bad = "John and her are late.", fix = "John and she are late." }, { good = "John and her brother are late." } ]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { word = "us", mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["we"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { word = "them", mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+]
+suggest = ["they"]
+
+[[rule]]
+id = "compound-subject-verb"
+category = "grammar"
+severity = "warning"
+message = "A subject joined by \"and\" is plural: use \"{suggestion}\"."
+description = "Two noun phrases joined by \"and\" at the start of a sentence, each starting with a pronoun, determiner, or possessive, followed by a singular verb. Not fixable: set phrases and titles (\"The Fox and the Hound is a film\") are singular."
+antipatterns = [
+  [ { words = ["each", "every"] }, { word = "and" } ],
+  [ { words = ["this", "that"] }, { word = "and" }, { words = ["this", "that"] } ],
+  # One person with two titles: "The president and CEO is speaking."
+  [ { word = "and" }, { regex = "[A-Z]{2,}", case_sensitive = true } ],
+  # A possessive makes the last noun the head: "My mother and father's house is big."
+  [ { word = "and" }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD", min = 0, max = 3 }, { regex = ".+'s" } ],
+]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "is", mark = true },
+]
+suggest = ["are"]
+examples = [ { bad = "The cat and the dog is outside.", fix = "The cat and the dog are outside." }, { good = "The cat and the dog are outside." }, { good = "Each and every one is here." }, { good = "Bread and butter is my favorite." }, { good = "This and that is fine." }, { good = "The president and CEO is speaking today." }, { good = "My mother and father's house is big." } ]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "was", mark = true },
+]
+suggest = ["were"]
+examples = [ { bad = "He and his sister was late.", fix = "He and his sister were late." } ]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "has", mark = true },
+]
+suggest = ["have"]
+examples = [ { bad = "My aunt and my uncle has a farm.", fix = "My aunt and my uncle have a farm." } ]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "does", mark = true },
+]
+suggest = ["do"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "doesn't", mark = true },
+]
+suggest = ["don't"]
+examples = [ { bad = "She and I doesn't agree.", fix = "She and I don't agree." } ]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "isn't", mark = true },
+]
+suggest = ["aren't"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "wasn't", mark = true },
+]
+suggest = ["weren't"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "hasn't", mark = true },
+]
+suggest = ["haven't"]
+
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { word = "and" },
+  { pos = "DT|PRP\\$|CD|PRP|NNP" },
+  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBZ", mark = true },
+]
+antipatterns = [ [ { lemma = ["be", "have", "do"], pos = "VBZ" } ] ]
+suggest = ["{7:base}"]
+examples = [
+  { bad = "My brother and I goes to the park every Saturday.", fix = "My brother and I go to the park every Saturday." },
+  { good = "My brother and I go to the park every Saturday." },
+  { good = "My friend and colleague runs the lab." },
+]
+
+[[rule]]
 id = "subject-verb-basic"
 category = "grammar"
 severity = "error"

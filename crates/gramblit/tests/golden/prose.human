@@ -16,3 +16,9 @@ prose.txt:3:18: warning: Remove the space before ",". [space-before-punct]
 prose.txt:8:15: info: Use one space here. [double-space]
    8 | Fish and chips  are fine.
      |               ^^ →  
+prose.txt:10:1: error: Use a subject pronoun here: "My brother and I". [object-pronoun-subject]
+  10 | Me and my brother goes to the park every Saturday.
+     | ^^^^^^^^^^^^^^^^^ → My brother and I | I and my brother
+prose.txt:10:19: warning: A subject joined by "and" is plural: use "go". [compound-subject-verb]
+  10 | Me and my brother goes to the park every Saturday.
+     |                   ^^^^ → go

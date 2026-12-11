@@ -133,6 +133,55 @@
               "start": 221
             }
           ]
+        },
+        {
+          "category": "grammar",
+          "column": 1,
+          "end": 278,
+          "end_column": 18,
+          "end_line": 10,
+          "file": "prose.txt",
+          "fixable": true,
+          "line": 10,
+          "matched": "Me and my brother",
+          "message": "Use a subject pronoun here: \"My brother and I\".",
+          "rule": "object-pronoun-subject",
+          "severity": "error",
+          "start": 261,
+          "suggestions": [
+            {
+              "end": 278,
+              "replacement": "My brother and I",
+              "start": 261
+            },
+            {
+              "end": 278,
+              "replacement": "I and my brother",
+              "start": 261
+            }
+          ]
+        },
+        {
+          "category": "grammar",
+          "column": 19,
+          "end": 283,
+          "end_column": 23,
+          "end_line": 10,
+          "file": "prose.txt",
+          "fixable": false,
+          "line": 10,
+          "matched": "goes",
+          "message": "A subject joined by \"and\" is plural: use \"go\".",
+          "rule": "compound-subject-verb",
+          "severity": "warning",
+          "start": 279,
+          "suggestions": [
+            {
+              "end": 283,
+              "replacement": "go",
+              "start": 279
+            }
+          ]
         }
       ],
       "path": "prose.txt"
