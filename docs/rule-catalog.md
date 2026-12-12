@@ -19,8 +19,12 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `your-youre` | usage | error | no | pattern | *your welcome* → *you're* |
 | `their-there-theyre` | usage | error | no | variants | *their is* → *there is*; *there car* → *their car* |
 | `then-than` | usage | error | no | pattern | *bigger then* → *bigger than* |
+| `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |
 | `lose-loose` | usage | warning | no | pattern | *loose the game* → *lose* |
-| `subject-verb-basic` | grammar | error | no | variants | *he don't* → *he doesn't*; *they was* → *they were* |
+| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
+| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is* |
+| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many* |
+| `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is* |
 | `compound-subject-verb` | grammar | warning | no | variants | *the cat and the dog is* → *are*; *my brother and I goes* → *go* |
 | `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went* |
 | `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me* |

@@ -30,7 +30,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] b. Pattern language: `pos_not`, `subject`/`object` transforms
   - [x] c. Lexicon: regular comparatives, indefinite pronouns, noun-reading gaps
   - [x] d. Pronoun case: `object-pronoun-subject` broadened, `subject-pronoun-object`, `who-whom`
-  - [ ] e. Agreement: `subject-verb-basic` broadened, `noun-verb-agreement`, `determiner-noun-agreement`, `there-is-are`, `less-fewer`
+  - [x] e. Agreement: `subject-verb-basic` broadened, `noun-verb-agreement`, `determiner-noun-agreement`, `there-is-are`, `less-fewer`
   - [ ] f. Verb forms: `verb-form`, `double-comparative`, generated `irregular-forms`
   - [ ] g. Confusables: broadened possessive/contraction rules, `whose-whos`, `to-too`, `supposed-to`, `double-negative`, common misspellings
 
