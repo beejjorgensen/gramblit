@@ -295,6 +295,33 @@ mod tests {
         assert!(failures.is_empty(), "{failures:#?}");
     }
 
+    /// Alternatives found through the first-word index and by scanning must resolve the
+    /// same way: earliest, then longest, then the first in the rule.
+    #[test]
+    fn indexed_and_scanned_alternatives_keep_rule_order() {
+        let src = "[meta]\nname = \"t\"\nformat = 1\nlanguage = \"en\"\n\n\
+                   [[rule]]\nid = \"t\"\ncategory = \"grammar\"\nmessage = \"m\"\n\n\
+                   [[rule.variant]]\npattern = [ { pos = \"DT\" }, { word = \"cat\" } ]\nsuggest = [\"scanned\"]\n\n\
+                   [[rule.variant]]\nphrases = [ [\"the cat\", \"indexed\"], [\"the cat sat\", \"longer\"] ]\n\n\
+                   [[rule.variant]]\npattern = [ { word = \"sat\" } ]\nsuggest = [\"inside\"]\n";
+        let mut rules = RuleSetBuilder::default();
+        rules.add("t.toml", src).unwrap();
+        let c = Checker::new(
+            &ResolvedConfig::default(),
+            rules.build(),
+            LexiconBuilder::bundled().build(),
+        )
+        .unwrap();
+        let got: Vec<String> = c
+            .check("The cat sat. The cat ran.", InputFormat::Text)
+            .iter()
+            .map(|d| d.suggestions[0].replacement.clone())
+            .collect();
+        // "the cat sat" is the longest at its start, and "sat" overlaps it. In the second
+        // sentence the scanned "The cat" and the indexed one tie, and the first variant wins.
+        assert_eq!(got, ["Longer", "Scanned"]);
+    }
+
     #[test]
     fn every_bundled_rule_has_bad_and_good_examples() {
         for rule in &bundled().rules {

@@ -126,6 +126,7 @@ pub(super) fn compile_rule(source: &str, def: RuleDef) -> Result<Rule, Fail> {
     }
     Ok(Rule {
         info,
+        index: super::AltIndex::new(&variants),
         variants,
         examples,
     })

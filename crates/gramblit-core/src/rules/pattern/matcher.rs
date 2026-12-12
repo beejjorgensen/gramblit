@@ -48,6 +48,20 @@ impl Pattern {
         out
     }
 
+    /// The lowercase words this pattern's first token must be, if its first element
+    /// requires one of a few words (see `AltIndex`).
+    pub(crate) fn first_words(&self) -> Option<&[String]> {
+        let e = self.elements.first()?;
+        if e.min == 0 || e.skip > 0 || e.not || e.case_sensitive {
+            return None;
+        }
+        match (&e.word, &e.words) {
+            (Some(w), _) => Some(std::slice::from_ref(w)),
+            (None, Some(ws)) => Some(ws),
+            (None, None) => None,
+        }
+    }
+
     /// Whether any match of this pattern overlaps the tokens `range`.
     pub(crate) fn overlaps(&self, toks: &Tokens, range: &Range<usize>) -> bool {
         (0..range.end).any(|s| {

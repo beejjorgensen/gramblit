@@ -61,24 +61,54 @@ pub(crate) fn pattern_diagnostics(
     env: &Env,
     out: &mut Vec<Diagnostic>,
 ) {
-    let mut found: Vec<(Match, &Variant, &Alternative)> = Vec::new();
-    for v in &rule.variants {
+    let index = &rule.index;
+    let alt = |k: usize| {
+        let (vi, ai) = index.alts[k];
+        let v = &rule.variants[vi];
         let Matcher::Patterns(alts) = &v.matcher else {
-            continue;
+            unreachable!("AltIndex holds only pattern alternatives")
         };
-        for alt in alts {
-            for m in alt.pattern.find_all(toks) {
-                if !v.antipatterns.iter().any(|a| a.overlaps(toks, &m.tokens)) {
-                    found.push((m, v, alt));
+        (v, &alts[ai])
+    };
+    // (match, index into `index.alts`, variant, alternative)
+    let mut found: Vec<(Match, usize, &Variant, &Alternative)> = Vec::new();
+    let keep = |m: Match, k: usize, found: &mut Vec<_>| {
+        let (v, a) = alt(k);
+        if !v.antipatterns.iter().any(|ap| ap.overlaps(toks, &m.tokens)) {
+            found.push((m, k, v, a));
+        }
+    };
+    for &k in &index.rest {
+        for m in alt(k).1.pattern.find_all(toks) {
+            keep(m, k, &mut found);
+        }
+    }
+    if !index.by_word.is_empty() {
+        // The same as `find_all` for each alternative: after a match, its next search
+        // starts where the match ended.
+        let mut next = vec![0; index.alts.len()];
+        for (i, t) in toks.items.iter().enumerate() {
+            let Some(ks) = index.by_word.get(&t.lower) else {
+                continue;
+            };
+            for &k in ks {
+                if i < next[k] {
+                    continue;
+                }
+                if let Some(m) = alt(k).1.pattern.longest_at(toks, i) {
+                    next[k] = m.tokens.end;
+                    keep(m, k, &mut found);
                 }
             }
         }
     }
-    found.sort_by_key(|(m, _, _)| (m.tokens.start, std::cmp::Reverse(m.tokens.end)));
+    // Earliest first, then longest, then in rule order, as if each alternative were
+    // searched in turn.
+    found.sort_by_key(|(m, k, _, _)| (m.tokens.start, std::cmp::Reverse(m.tokens.end), *k));
     let names = params(rule);
     builtin_diagnostics(rule, toks, env, &names, out);
     let mut end = 0;
-    for (m, v, alt) in found {
+    for (m, _, v, alt) in found {
         if m.tokens.start < end {
             continue;
         }

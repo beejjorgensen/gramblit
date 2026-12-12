@@ -49,6 +49,45 @@ pub(crate) struct Rule {
     pub(crate) info: RuleInfo,
     pub(crate) variants: Vec<Variant>,
     pub(crate) examples: Vec<Example>,
+    /// The pattern alternatives of `variants`, indexed by their first word.
+    pub(crate) index: AltIndex,
+}
+
+/// A rule's pattern alternatives, as (variant, alternative) pairs in rule order. One whose
+/// first element needs a word (`word` or `words`, case-insensitive, not negated, not
+/// optional or skipping) can only match where that word is, so it's looked up by the
+/// token's text instead of being tried at every token.
+#[derive(Debug, Default)]
+pub(crate) struct AltIndex {
+    pub(crate) alts: Vec<(usize, usize)>,
+    /// Lowercase word -> indexes into `alts`.
+    pub(crate) by_word: std::collections::HashMap<String, Vec<usize>>,
+    /// Indexes into `alts` that must be tried everywhere.
+    pub(crate) rest: Vec<usize>,
+}
+
+impl AltIndex {
+    pub(crate) fn new(variants: &[Variant]) -> Self {
+        let mut index = Self::default();
+        for (vi, v) in variants.iter().enumerate() {
+            let Matcher::Patterns(alts) = &v.matcher else {
+                continue;
+            };
+            for (ai, alt) in alts.iter().enumerate() {
+                let k = index.alts.len();
+                index.alts.push((vi, ai));
+                match alt.pattern.first_words() {
+                    Some(words) => {
+                        for w in words {
+                            index.by_word.entry(w.clone()).or_default().push(k);
+                        }
+                    }
+                    None => index.rest.push(k),
+                }
+            }
+        }
+        index
+    }
 }
 
 #[derive(Debug)]
