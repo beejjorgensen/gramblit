@@ -234,9 +234,12 @@ These are requirements for v1, even though v1 has no editor support:
 * Unit tests per stage (filters, tokenizer, tagger, matcher).
 * `--test-rules` runs the examples embedded in every rule.
   CI fails if a bundled rule has no examples or any example fails.
+* `--test-rules` runs each rule alone, so a unit test also runs every bundled rule's examples with all default rules on: a `bad` example must still be flagged by its own rule, a `good` one must get nothing from any default grammar, usage, or typo rule, and no other fixable rule may overlap a `bad` example's reported span.
 * Golden tests: `crates/gramblit/tests/golden/<name>.{txt,md,tex,html}` alongside expected `.jsonl` output, run with spelling off.
   `prose.txt` is also compared in the other formats (`prose.gnu`, `prose.human`, `prose.json`), and every case must give the same output twice.
   Set `GRAMBLIT_BLESS=1` to rewrite the expected files, then review the diff.
+  `errors.txt` holds common grammar errors, one per line; `clean.txt` holds correct prose that rules could misfire on (inversion, subjunctive, relative clauses, collective nouns), and its expected output must stay empty.
+  A rule change that alters either one must explain the diff in its commit message.
 * Spelling integration tests use a fake `SpellChecker`.
   One optional test runs against a real hunspell when it's installed.
 * A catalog test checks that the rule ids in the tables of [rule-catalog.md](rule-catalog.md) are exactly the bundled rule ids.

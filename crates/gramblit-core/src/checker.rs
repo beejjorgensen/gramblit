@@ -234,6 +234,67 @@ mod tests {
         assert!(failures.is_empty(), "{failures:#?}");
     }
 
+    /// `--test-rules` runs each rule alone. This runs every bundled rule's examples with
+    /// all default rules on too, to catch one rule breaking another: a `bad` example must
+    /// still be flagged by its rule, a `good` one must get nothing from any default
+    /// grammar, usage, or typo rule (spelling aside), and no other fixable rule may touch a `bad` example's
+    /// reported span (its fix would fight this rule's).
+    #[test]
+    fn bundled_examples_hold_with_all_default_rules() {
+        use crate::diagnostic::Category;
+        let c = bundled();
+        let serious = |d: &Diagnostic| {
+            matches!(
+                d.category,
+                Category::Grammar | Category::Usage | Category::Typo
+            )
+        };
+        let mut failures = Vec::new();
+        for (i, rule) in c.rules.iter().enumerate() {
+            let id = &rule.info.id;
+            let on = |j: usize| j == i || c.enabled[j];
+            let check = |text: &str| {
+                let mut speller = LexiconSpeller(&c.lexicon);
+                c.check_with(text, InputFormat::Text, &on, Some(&mut speller))
+                    .diagnostics
+            };
+            for ex in &rule.examples {
+                if let Some(bad) = &ex.bad {
+                    let diags = check(bad);
+                    let own: Vec<&Diagnostic> = diags.iter().filter(|d| &d.rule == id).collect();
+                    if own.is_empty() {
+                        failures.push(format!("{id}: bad \"{bad}\" not flagged with all rules on"));
+                    }
+                    for d in diags.iter().filter(|d| &d.rule != id && d.fixable) {
+                        if own
+                            .iter()
+                            .any(|o| d.span.start < o.span.end && o.span.start < d.span.end)
+                        {
+                            failures.push(format!(
+                                "{id}: bad \"{bad}\": {} also fixes \"{}\"",
+                                d.rule,
+                                &bad[d.span.start..d.span.end]
+                            ));
+                        }
+                    }
+                }
+                if let Some(good) = &ex.good {
+                    for d in check(good)
+                        .iter()
+                        .filter(|d| serious(d) && d.rule != "spelling")
+                    {
+                        failures.push(format!(
+                            "{id}: good \"{good}\" gets {} at \"{}\"",
+                            d.rule,
+                            &good[d.span.start..d.span.end]
+                        ));
+                    }
+                }
+            }
+        }
+        assert!(failures.is_empty(), "{failures:#?}");
+    }
+
     #[test]
     fn every_bundled_rule_has_bad_and_good_examples() {
         for rule in &bundled().rules {

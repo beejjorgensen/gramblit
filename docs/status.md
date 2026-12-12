@@ -25,7 +25,15 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 12. `--diff` / `--write` ([cli.md](cli.md#fixing))
 - [x] 13. Lexicon generator from Moby POS and WordNet (`tools/`)
 - [x] 14. Golden tests for every format, and the performance targets ([architecture.md](architecture.md#performance-targets))
+- [ ] 15. Rule coverage: broad tag-driven rules for common errors ([rule-catalog.md](rule-catalog.md))
+  - [x] a. Regression guard: all-rules example test, `errors.txt` and `clean.txt` golden cases ([architecture.md](architecture.md#testing))
+  - [ ] b. Pattern language: `pos_not`, `subject`/`object` transforms
+  - [ ] c. Lexicon: regular comparatives, indefinite pronouns, noun-reading gaps
+  - [ ] d. Pronoun case: `object-pronoun-subject` broadened, `subject-pronoun-object`, `who-whom`
+  - [ ] e. Agreement: `subject-verb-basic` broadened, `noun-verb-agreement`, `determiner-noun-agreement`, `there-is-are`, `less-fewer`
+  - [ ] f. Verb forms: `verb-form`, `double-comparative`, generated `irregular-forms`
+  - [ ] g. Confusables: broadened possessive/contraction rules, `whose-whos`, `to-too`, `supposed-to`, `double-negative`, common misspellings
 
 ## Open to-dos
 
-None right now.
+* *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so there's no rule yet.
