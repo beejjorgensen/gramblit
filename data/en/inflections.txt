@@ -10216,6 +10216,7 @@ anxiousness	NN	anxiousness
 anxiousness	NNS	anxiousnesses
 anybody	NN	anybody
 anybody	NNS	anybodies
+anyone	NN	anyone
 anything	NN	anything
 anything	NNS	anythings
 aoli	NN	aoli
@@ -18462,6 +18463,8 @@ beanshooter	NN	beanshooter
 beanshooter	NNS	beanshooters
 beanstalk	NN	beanstalk
 beanstalk	NNS	beanstalks
+bear	NN	bear
+bear	NNS	bears
 bear	VB	bear
 bear	VBD	bore
 bear	VBG	bearing
@@ -19313,6 +19316,7 @@ begin	VBN	begun
 begin	VBZ	begins
 beginner	NN	beginner
 beginner	NNS	beginners
+beginning	NN	beginning
 beginning	NNS	beginnings
 begird	VB	begird
 begird	VBD	begirt
@@ -24790,11 +24794,11 @@ borderline	NN	borderline
 borderline	NNS	borderlines
 bordure	NN	bordure
 bordure	NNS	bordures
+bore	NN	bore
 bore	NNS	bores
 bore	VBD	bored
 bore	VBG	boring
 bore	VBN	bored
-bore	VBZ	bores
 borecole	NN	borecole
 borecole	NNS	borecoles
 bored	VB	bored
@@ -26183,6 +26187,8 @@ breadwinner	NN	breadwinner
 breadwinner	NNS	breadwinners
 breadwinning	NN	breadwinning
 breadwinning	NNS	breadwinnings
+break	NN	break
+break	NNS	breaks
 break	VB	break
 break	VBD	broke
 break	VBG	breaking
@@ -27986,6 +27992,8 @@ buhrstone	NN	buhrstone
 buhrstone	NNS	buhrstones
 buibui	NN	buibui
 buibui	NNS	buibuis
+build	NN	build
+build	NNS	builds
 build	VB	build
 build	VBD	built
 build	VBG	building
@@ -27995,6 +28003,7 @@ build-up	NN	build-up
 build-up	NNS	build-ups
 builder	NN	builder
 builder	NNS	builders
+building	NN	building
 building	NNS	buildings
 built	VBD	builted
 built	VBG	builting
@@ -29366,6 +29375,8 @@ butyrin	NN	butyrin
 butyrin	NNS	butyrins
 buxomness	NN	buxomness
 buxomness	NNS	buxomnesses
+buy	NN	buy
+buy	NNS	buys
 buy	VB	buy
 buy	VBD	bought
 buy	VBG	buying
@@ -30391,6 +30402,8 @@ calker	NN	calker
 calker	NNS	calkers
 calkin	NN	calkin
 calkin	NNS	calkins
+call	NN	call
+call	NNS	calls
 call	VB	call
 call	VBD	called
 call	VBG	calling
@@ -32452,6 +32465,8 @@ cardsharping	NN	cardsharping
 cardsharping	NNS	cardsharpings
 cardueline	NN	cardueline
 cardueline	NNS	carduelines
+care	NN	care
+care	NNS	cares
 care	VB	care
 care	VBD	cared
 care	VBG	caring
@@ -33587,6 +33602,8 @@ catcall	VBN	catcalled
 catcall	VBZ	catcalls
 catcaller	NN	catcaller
 catcaller	NNS	catcallers
+catch	NN	catch
+catch	NNS	catches
 catch	VB	catch
 catch	VBD	caught
 catch	VBG	catching
@@ -35664,6 +35681,8 @@ chanduy	NN	chanduy
 chanduy	NNS	chanduys
 chanfron	NN	chanfron
 chanfron	NNS	chanfrons
+change	NN	change
+change	NNS	changes
 change	VB	change
 change	VBD	changed
 change	VBG	changing
@@ -36419,6 +36438,8 @@ chebeck	NNS	chebecks
 chechako	NN	chechako
 chechako	NNS	chechakos
 chechakos	NNS	chechakos
+check	NN	check
+check	NNS	checks
 check	VB	check
 check	VBD	checked
 check	VBG	checking
@@ -53579,6 +53600,8 @@ custos	NN	custos
 custos	NNS	custodes
 custumal	NN	custumal
 custumal	NNS	custumals
+cut	NN	cut
+cut	NNS	cuts
 cut	VB	cut
 cut	VBD	cut
 cut	VBG	cutting
@@ -70428,6 +70451,7 @@ drawee	NNS	drawees
 drawer	NN	drawer
 drawer	NNS	drawers
 drawers	NNS	drawers
+drawing	NN	drawing
 drawing	NNS	drawings
 drawing-in	NN	drawing-in
 drawing-in	NNS	drawing-ins
@@ -70683,6 +70707,8 @@ drillmaster	NN	drillmaster
 drillmaster	NNS	drillmasters
 drillstock	NN	drillstock
 drillstock	NNS	drillstocks
+drink	NN	drink
+drink	NNS	drinks
 drink	VB	drink
 drink	VBD	drank
 drink	VBG	drinking
@@ -70722,6 +70748,8 @@ dripping	NN	dripping
 dripping	NNS	drippings
 dripstone	NN	dripstone
 dripstone	NNS	dripstones
+drive	NN	drive
+drive	NNS	drives
 drive	VB	drive
 drive	VBD	drove
 drive	VBG	driving
@@ -80991,8 +81019,11 @@ evert	VBN	everted
 evert	VBZ	everts
 evertor	NN	evertor
 evertor	NNS	evertors
+everybody	NN	everybody
 everydayness	NN	everydayness
 everydayness	NNS	everydaynesses
+everyone	NN	everyone
+everything	NN	everything
 evict	VB	evict
 evict	VBD	evicted
 evict	VBG	evicting
@@ -84086,6 +84117,8 @@ falderal	NN	falderal
 falderal	NNS	falderals
 faldstool	NN	faldstool
 faldstool	NNS	faldstools
+fall	NN	fall
+fall	NNS	falls
 fall	VB	fall
 fall	VBD	fell
 fall	VBG	falling
@@ -85357,6 +85390,7 @@ feel	VBN	felt
 feel	VBZ	feels
 feeler	NN	feeler
 feeler	NNS	feelers
+feeling	NN	feeling
 feeling	NNS	feelings
 feelingness	NN	feelingness
 feelingness	NNS	feelingnesses
@@ -86609,6 +86643,8 @@ figging	VBD	figginged
 figging	VBG	figginging
 figging	VBN	figginged
 figging	VBZ	figgings
+fight	NN	fight
+fight	NNS	fights
 fight	VB	fight
 fight	VBD	fought
 fight	VBG	fighting
@@ -87028,11 +87064,11 @@ find	VBN	found
 find	VBZ	finds
 finder	NN	finder
 finder	NNS	finders
+finding	NN	finding
 finding	NNS	findings
 finding	VBD	findinged
 finding	VBG	findinging
 finding	VBN	findinged
-finding	VBZ	findings
 fine	NN	fine
 fine	NNS	fines
 fine	VB	fine
@@ -87150,6 +87186,8 @@ fining	NN	fining
 fining	NNS	finings
 finis	NN	finis
 finis	NNS	finises
+finish	NN	finish
+finish	NNS	finishes
 finish	VB	finish
 finish	VBD	finished
 finish	VBG	finishing
@@ -87581,6 +87619,8 @@ fiver	NN	fiver
 fiver	NNS	fivers
 fives	NN	fives
 fives	NNS	fiveses
+fix	NN	fix
+fix	NNS	fixes
 fix	VB	fix
 fix	VBD	fixed
 fix	VBG	fixing
@@ -89428,6 +89468,8 @@ fluxmeter	NN	fluxmeter
 fluxmeter	NNS	fluxmeters
 fluyt	NN	fluyt
 fluyt	NNS	fluyts
+fly	NN	fly
+fly	NNS	flies
 fly	VB	fly
 fly	VBD	flew
 fly	VBG	flying
@@ -104897,6 +104939,7 @@ heard	VBN	hearded
 heard	VBZ	heards
 hearer	NN	hearer
 hearer	NNS	hearers
+hearing	NN	hearing
 hearing	NNS	hearings
 hearken	VB	hearken
 hearken	VBD	hearkened
@@ -105560,6 +105603,8 @@ helotism	NN	helotism
 helotism	NNS	helotisms
 helotry	NN	helotry
 helotry	NNS	helotries
+help	NN	help
+help	NNS	helps
 help	VB	help
 help	VBD	helped
 help	VBG	helping
@@ -107447,6 +107492,8 @@ histrionics	NN	histrionics
 histrionics	NNS	histrionicses
 histrionism	NN	histrionism
 histrionism	NNS	histrionisms
+hit	NN	hit
+hit	NNS	hits
 hit	VB	hit
 hit	VBD	hit
 hit	VBG	hitting
@@ -107857,6 +107904,8 @@ hokku	NN	hokku
 hokku	NNS	hokkus
 hokum	NN	hokum
 hokum	NNS	hokums
+hold	NN	hold
+hold	NNS	holds
 hold	VB	hold
 hold	VBD	held
 hold	VBG	holding
@@ -108643,6 +108692,8 @@ hop-o'-my-thumb	NN	hop-o'-my-thumb
 hop-o'-my-thumb	NNS	hop-o'-my-thumbs
 hop-picker	NN	hop-picker
 hop-picker	NNS	hop-pickers
+hope	NN	hope
+hope	NNS	hopes
 hope	VB	hope
 hope	VBD	hoped
 hope	VBG	hoping
@@ -130855,6 +130906,8 @@ leachability	NN	leachability
 leachability	NNS	leachabilities
 leacher	NN	leacher
 leacher	NNS	leachers
+lead	NN	lead
+lead	NNS	leads
 lead	VB	lead
 lead	VBD	led
 lead	VBG	leading
@@ -131251,6 +131304,7 @@ leeward	NN	leeward
 leeward	NNS	leewards
 leeway	NN	leeway
 leeway	NNS	leeways
+left	NN	left
 left	NNS	lefts
 left	VBD	lefted
 left	VBG	lefting
@@ -134523,6 +134577,8 @@ loofah	NN	loofah
 loofah	NNS	loofahs
 looie	NN	looie
 looie	NNS	looies
+look	NN	look
+look	NNS	looks
 look	VB	look
 look	VBD	looked
 look	VBG	looking
@@ -134914,6 +134970,8 @@ lovage	NN	lovage
 lovage	NNS	lovages
 lovat	NN	lovat
 lovat	NNS	lovats
+love	NN	love
+love	NNS	loves
 love	VB	love
 love	VBD	loved
 love	VBG	loving
@@ -139443,6 +139501,7 @@ meet	VBN	met
 meet	VBZ	meets
 meeter	NN	meeter
 meeter	NNS	meeters
+meeting	NN	meeting
 meeting	NNS	meetings
 meetness	NN	meetness
 meetness	NNS	meetnesses
@@ -149719,6 +149778,8 @@ nectary	NN	nectary
 nectary	NNS	nectaries
 neddy	NN	neddy
 neddy	NNS	neddies
+need	NN	need
+need	NNS	needs
 need	VB	need
 need	VBD	needed
 need	VBG	needing
@@ -158565,6 +158626,8 @@ offensive	NN	offensive
 offensive	NNS	offensives
 offensiveness	NN	offensiveness
 offensiveness	NNS	offensivenesses
+offer	NN	offer
+offer	NNS	offers
 offer	VB	offer
 offer	VBD	offered
 offer	VBG	offering
@@ -158572,6 +158635,7 @@ offer	VBN	offered
 offer	VBZ	offers
 offerer	NN	offerer
 offerer	NNS	offerers
+offering	NN	offering
 offering	NNS	offerings
 offeror	NN	offeror
 offeror	NNS	offerors
@@ -159330,6 +159394,7 @@ opener	NN	opener
 opener	NNS	openers
 openhandedness	NN	openhandedness
 openhandedness	NNS	openhandednesses
+opening	NN	opening
 opening	NNS	openings
 openwork	NN	openwork
 openwork	NNS	openworks
@@ -174637,6 +174702,8 @@ pasquinading	VBD	pasquinadinged
 pasquinading	VBG	pasquinadinging
 pasquinading	VBN	pasquinadinged
 pasquinading	VBZ	pasquinadings
+pass	NN	pass
+pass	NNS	passes
 pass	VB	pass
 pass	VBD	passed
 pass	VBG	passing
@@ -175310,6 +175377,8 @@ pax	NN	pax
 pax	NNS	paxes
 paxwax	NN	paxwax
 paxwax	NNS	paxwaxes
+pay	NN	pay
+pay	NNS	pays
 pay	VB	pay
 pay	VBD	paid
 pay	VBG	paying
@@ -181091,6 +181160,8 @@ plait	VBN	plaited
 plait	VBZ	plaits
 plaiting	NN	plaiting
 plaiting	NNS	plaitings
+plan	NN	plan
+plan	NNS	plans
 plan	VB	plan
 plan	VBD	planned
 plan	VBG	planning
@@ -181546,6 +181617,8 @@ platysmas	NNS	platysmas
 platysmata	NNS	platysmata
 plaudit	NN	plaudit
 plaudit	NNS	plaudits
+play	NN	play
+play	NNS	plays
 play	VB	play
 play	VBD	played
 play	VBG	playing
@@ -201111,6 +201184,8 @@ railwayman	NN	railwayman
 railwayman	NNS	railwaymans
 raiment	NN	raiment
 raiment	NNS	raiments
+rain	NN	rain
+rain	NNS	rains
 rain	VB	rain
 rain	VBD	rained
 rain	VBG	raining
@@ -202646,6 +202721,8 @@ reaccustom	VBD	reaccustomed
 reaccustom	VBG	reaccustoming
 reaccustom	VBN	reaccustomed
 reaccustom	VBZ	reaccustoms
+reach	NN	reach
+reach	NNS	reaches
 reach	VB	reach
 reach	VBD	reached
 reach	VBG	reaching
@@ -202797,6 +202874,7 @@ readiest	VBN	readiested
 readiest	VBZ	readiests
 readiness	NN	readiness
 readiness	NNS	readinesses
+reading	NN	reading
 reading	NNS	readings
 readjourn	VB	readjourn
 readjourn	VBD	readjourned
@@ -214081,6 +214159,8 @@ repopulating	VBN	repopulatinged
 repopulating	VBZ	repopulatings
 repopulation	NN	repopulation
 repopulation	NNS	repopulations
+report	NN	report
+report	NNS	reports
 report	VB	report
 report	VBD	reported
 report	VBG	reporting
@@ -219478,6 +219558,8 @@ riddling	VBD	riddlinged
 riddling	VBG	riddlinging
 riddling	VBN	riddlinged
 riddling	VBZ	riddlings
+ride	NN	ride
+ride	NNS	rides
 ride	VB	ride
 ride	VBD	rode
 ride	VBG	riding
@@ -219984,6 +220066,8 @@ ripsnorter	NN	ripsnorter
 ripsnorter	NNS	ripsnorters
 riptide	NN	riptide
 riptide	NNS	riptides
+rise	NN	rise
+rise	NNS	rises
 rise	VB	rise
 rise	VBD	rose
 rise	VBG	rising
@@ -220815,7 +220899,6 @@ rorqual	NNS	rorquals
 rort	NN	rort
 rort	NNS	rorts
 ros	NN	ros
-ros	NNS	roses
 rosace	NN	rosace
 rosace	NNS	rosaces
 rosaniline	NN	rosaniline
@@ -220831,11 +220914,11 @@ rosary	NN	rosary
 rosary	NNS	rosaries
 roscoelite	NN	roscoelite
 roscoelite	NNS	roscoelites
+rose	NN	rose
 rose	NNS	roses
 rose	VBD	rosed
 rose	VBG	rosing
 rose	VBN	rosed
-rose	VBZ	roses
 rose-root	NN	rose-root
 rose-root	NNS	rose-roots
 rose-slug	NN	rose-slug
@@ -223813,11 +223896,11 @@ savvy	VBD	savvied
 savvy	VBG	savvying
 savvy	VBN	savvied
 savvy	VBZ	savvies
+saw	NN	saw
 saw	NNS	saws
 saw	VBD	sawn
 saw	VBG	sawing
 saw	VBN	sawn
-saw	VBZ	saws
 saw-wort	NN	saw-wort
 saw-wort	NNS	saw-worts
 sawbill	NN	sawbill
@@ -223887,6 +223970,7 @@ say-so	NN	say-so
 say-so	NNS	say-sos
 sayer	NN	sayer
 sayer	NNS	sayers
+saying	NN	saying
 saying	NNS	sayings
 sayonara	NN	sayonara
 sayonara	NNS	sayonaras
@@ -229155,6 +229239,8 @@ sestina	NN	sestina
 sestina	NNS	sestinas
 sestinas	NNS	sestinas
 sestine	NNS	sestine
+set	NN	set
+set	NNS	sets
 set	VB	set
 set	VBD	set
 set	VBG	setting
@@ -229181,6 +229267,7 @@ settee	NN	settee
 settee	NNS	settees
 setter	NN	setter
 setter	NNS	setters
+setting	NN	setting
 setting	NNS	settings
 settle	NN	settle
 settle	NNS	settles
@@ -229576,6 +229663,8 @@ shah	NN	shah
 shah	NNS	shahs
 shahdom	NN	shahdom
 shahdom	NNS	shahdoms
+shake	NN	shake
+shake	NNS	shakes
 shake	VB	shake
 shake	VBD	shook
 shake	VBG	shaking
@@ -231092,6 +231181,8 @@ shoving	VBD	shovinged
 shoving	VBG	shovinging
 shoving	VBN	shovinged
 shoving	VBZ	shovings
+show	NN	show
+show	NNS	shows
 show	VB	show
 show	VBD	showed
 show	VBG	showing
@@ -234005,6 +234096,8 @@ sleek	VBN	sleeked
 sleek	VBZ	sleeks
 sleeker	NN	sleeker
 sleeker	NNS	sleekers
+sleep	NN	sleep
+sleep	NNS	sleeps
 sleep	VB	sleep
 sleep	VBD	slept
 sleep	VBG	sleeping
@@ -236624,6 +236717,7 @@ sombrero	NNS	sombreros
 sombreros	NNS	sombreros
 somebody	NN	somebody
 somebody	NNS	somebodies
+someone	NN	someone
 somersault	NN	somersault
 somersault	NNS	somersaults
 somersault	VB	somersault
@@ -236631,6 +236725,7 @@ somersault	VBD	somersaulted
 somersault	VBG	somersaulting
 somersault	VBN	somersaulted
 somersault	VBZ	somersaults
+something	NN	something
 somite	NN	somite
 somite	NNS	somites
 sommelier	NN	sommelier
@@ -240567,6 +240662,8 @@ stanchion	VBD	stanchioned
 stanchion	VBG	stanchioning
 stanchion	VBN	stanchioned
 stanchion	VBZ	stanchions
+stand	NN	stand
+stand	NNS	stands
 stand	VB	stand
 stand	VBD	stood
 stand	VBG	standing
@@ -240788,6 +240885,8 @@ starring	VBN	starringed
 starring	VBZ	starrings
 stars-of-bethlehem	NNS	stars-of-Bethlehem
 stars-of-jerusalem	NNS	stars-of-Jerusalem
+start	NN	start
+start	NNS	starts
 start	VB	start
 start	VBD	started
 start	VBG	starting
@@ -240992,6 +241091,8 @@ staw	VBD	stawed
 staw	VBG	stawing
 staw	VBN	stawed
 staw	VBZ	staws
+stay	NN	stay
+stay	NNS	stays
 stay	VB	stay
 stay	VBD	stayed
 stay	VBG	staying
@@ -242432,6 +242533,8 @@ stoop	VBN	stooped
 stoop	VBZ	stoops
 stooper	NN	stooper
 stooper	NNS	stoopers
+stop	NN	stop
+stop	NNS	stops
 stop	VB	stop
 stop	VBD	stopped
 stop	VBG	stopping
@@ -243591,6 +243694,8 @@ studiousness	NN	studiousness
 studiousness	NNS	studiousnesses
 studwork	NN	studwork
 studwork	NNS	studworks
+study	NN	study
+study	NNS	studies
 study	VB	study
 study	VBD	studied
 study	VBG	studying
@@ -250324,6 +250429,8 @@ swill	VBN	swilled
 swill	VBZ	swills
 swiller	NN	swiller
 swiller	NNS	swillers
+swim	NN	swim
+swim	NNS	swims
 swim	VB	swim
 swim	VBD	swam
 swim	VBG	swimming
@@ -252200,6 +252307,8 @@ talipot	NNS	talipots
 talisman	NN	talisman
 talisman	NNS	talismans
 talismans	NNS	talismans
+talk	NN	talk
+talk	NNS	talks
 talk	VB	talk
 talk	VBD	talked
 talk	VBG	talking
@@ -255680,11 +255789,11 @@ thorp	NN	thorp
 thorp	NNS	thorps
 thou	NN	thou
 thou	NNS	thous
+thought	NN	thought
 thought	NNS	thoughts
 thought	VBD	thoughted
 thought	VBG	thoughting
 thought	VBN	thoughted
-thought	VBZ	thoughts
 thoughtlessness	NN	thoughtlessness
 thoughtlessness	NNS	thoughtlessnesses
 thousand	NNS	thousands
@@ -262238,6 +262347,8 @@ turmoil	VBD	turmoiled
 turmoil	VBG	turmoiling
 turmoil	VBN	turmoiled
 turmoil	VBZ	turmoils
+turn	NN	turn
+turn	NNS	turns
 turn	VB	turn
 turn	VBD	turned
 turn	VBG	turning
@@ -266834,6 +266945,7 @@ understandability	NN	understandability
 understandability	NNS	understandabilities
 understandableness	NN	understandableness
 understandableness	NNS	understandablenesses
+understanding	NN	understanding
 understanding	NNS	understandings
 understandingness	NN	understandingness
 understandingness	NNS	understandingnesses
@@ -272419,6 +272531,8 @@ usage	NN	usage
 usage	NNS	usages
 usance	NN	usance
 usance	NNS	usances
+use	NN	use
+use	NNS	uses
 use	VB	use
 use	VBD	used
 use	VBG	using
@@ -275095,6 +275209,8 @@ visionary	VBD	visionaried
 visionary	VBG	visionarying
 visionary	VBN	visionaried
 visionary	VBZ	visionaries
+visit	NN	visit
+visit	NNS	visits
 visit	VB	visit
 visit	VBD	visited
 visit	VBG	visiting
@@ -276260,6 +276376,8 @@ waister	NN	waister
 waister	NNS	waisters
 waistline	NN	waistline
 waistline	NNS	waistlines
+wait	NN	wait
+wait	NNS	waits
 wait	VB	wait
 wait	VBD	waited
 wait	VBG	waiting
@@ -276337,6 +276455,8 @@ waling	VBD	walinged
 waling	VBG	walinging
 waling	VBN	walinged
 waling	VBZ	walings
+walk	NN	walk
+walk	NNS	walks
 walk	VB	walk
 walk	VBD	walked
 walk	VBG	walking
@@ -277010,6 +277130,8 @@ wat	NN	wat
 wat	NNS	wats
 watap	NN	watap
 watap	NNS	wataps
+watch	NN	watch
+watch	NNS	watches
 watch	VB	watch
 watch	VBD	watched
 watch	VBG	watching
@@ -277410,6 +277532,8 @@ weaponry	NN	weaponry
 weaponry	NNS	weaponries
 weaponshaw	NN	weaponshaw
 weaponshaw	NNS	weaponshaws
+wear	NN	wear
+wear	NNS	wears
 wear	VB	wear
 wear	VBD	wore
 wear	VBG	wearing
@@ -279116,6 +279240,8 @@ wimple	VBD	wimpled
 wimple	VBG	wimpling
 wimple	VBN	wimpled
 wimple	VBZ	wimples
+win	NN	win
+win	NNS	wins
 win	VB	win
 win	VBD	won
 win	VBG	winning
@@ -279580,6 +279706,8 @@ wisenheimer	NN	wisenheimer
 wisenheimer	NNS	wisenheimers
 wisent	NN	wisent
 wisent	NNS	wisents
+wish	NN	wish
+wish	NNS	wishes
 wish	VB	wish
 wish	VBD	wished
 wish	VBG	wishing
@@ -280209,6 +280337,8 @@ wore	VBD	wored
 wore	VBG	woring
 wore	VBN	wored
 wore	VBZ	wores
+work	NN	work
+work	NNS	works
 work	VB	work
 work	VBD	worked
 work	VBG	working
@@ -280670,6 +280800,7 @@ writhen	VBN	writhened
 writhen	VBZ	writhens
 writher	NN	writher
 writher	NNS	writhers
+writing	NN	writing
 writing	NNS	writings
 written	NNS	writtens
 written	VBD	writtened

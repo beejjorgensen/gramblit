@@ -28,7 +28,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [ ] 15. Rule coverage: broad tag-driven rules for common errors ([rule-catalog.md](rule-catalog.md))
   - [x] a. Regression guard: all-rules example test, `errors.txt` and `clean.txt` golden cases ([architecture.md](architecture.md#testing))
   - [x] b. Pattern language: `pos_not`, `subject`/`object` transforms
-  - [ ] c. Lexicon: regular comparatives, indefinite pronouns, noun-reading gaps
+  - [x] c. Lexicon: regular comparatives, indefinite pronouns, noun-reading gaps
   - [ ] d. Pronoun case: `object-pronoun-subject` broadened, `subject-pronoun-object`, `who-whom`
   - [ ] e. Agreement: `subject-verb-basic` broadened, `noun-verb-agreement`, `determiner-noun-agreement`, `there-is-are`, `less-fewer`
   - [ ] f. Verb forms: `verb-form`, `double-comparative`, generated `irregular-forms`

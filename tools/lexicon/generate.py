@@ -87,6 +87,24 @@ def gerund(v):
     return v + "ing"
 
 
+def syllables(w):
+    """Vowel groups, not counting a final silent e: "large" -> 1, "happy" -> 2."""
+    return len(re.findall(r"[aeiouy]+", re.sub(r"(?<=[^aeiouy])e$", "", w)))
+
+
+def comparatives(a):
+    """Regular (-er, -est) for a short adjective, or None if it takes "more"/"most"."""
+    n = syllables(a)
+    if n == 1 and not a.endswith("e"):
+        stem = a + a[-1] if ends_cvc(a) else a
+        return stem + "er", stem + "est"
+    if n == 1:
+        return a + "r", a + "st"
+    if n == 2 and re.search(r"[^aeiou]y$", a):
+        return a[:-1] + "ier", a[:-1] + "iest"
+    return None
+
+
 def main(moby_path, wn_dir, out_dir):
     curated = read_curated()
     verb_exc = read_exc(os.path.join(wn_dir, "verb.exc"))
@@ -160,6 +178,25 @@ def main(moby_path, wn_dir, out_dir):
                 add(form, lemma, "JJS")
             elif form.endswith("er") or form != lemma:
                 add(form, lemma, "JJR")
+
+    # Regular comparatives, for short adjectives without irregular ones: one syllable
+    # ("taller"), or two ending in -y that aren't also nouns ("happier", not "jettier").
+    # A form that's already a word ("number" from "numb") is left alone.
+    irregular_adjs = {lemma for lemmas in adj_exc.values() for lemma in lemmas}
+    adjs = [w for w, ls in out.items() if any("JJ" in ls[l] for l in ls if l == w)]
+    for adj in sorted(adjs):
+        noun = any(t.startswith("NN") for t in out[adj].get(adj, ()))
+        if adj in irregular_adjs or not re.fullmatch(r"[a-z]+", adj):
+            continue
+        forms = comparatives(adj)
+        if forms and noun and syllables(adj) > 1:
+            continue
+        if forms:
+            er, est = forms
+            if er not in out and er not in curated:
+                add(er, adj, "JJR")
+            if est not in out and est not in curated:
+                add(est, adj, "JJS")
 
     for word, readings in curated.items():
         for lemma, tags in readings:
