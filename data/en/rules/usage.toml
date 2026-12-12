@@ -37,22 +37,52 @@ examples = [
   { good = "It's time to go." },
 ]
 
+# "its gone", "Its late.": a participle, or an adjective ending the phrase.
+[[rule.variant]]
+patterns = [
+  [ { word = "its", mark = true }, { pos = "VBN", pos_not = "VBD|JJ.*|NN.*" } ],
+  [ { word = "its", mark = true }, { pos = "RB", min = 0, max = 1 }, { pos = "JJ", pos_not = "NN.*|VB.*|CD|DT" }, { pos = "[.,:!?]|CC|IN|TO" } ],
+]
+suggest = ["it's"]
+examples = [
+  { bad = "I think its gone.", fix = "I think it's gone." },
+  { bad = "Its late.", fix = "It's late." },
+  { good = "The dog wagged its tail." },
+  { good = "The house has its own well." },
+]
+
 [[rule]]
 id = "your-youre"
 category = "usage"
 severity = "error"
 message = "Did you mean \"{suggestion}\"?"
 description = "\"You're\" means \"you are\"; \"your\" is the possessive."
+suggest = ["you're"]
+
+[[rule.variant]]
 pattern = [
   { word = "your", mark = true },
   { words = ["welcome", "not", "going", "doing", "so", "too", "a", "an", "the", "sure", "late", "kidding", "joking"] },
 ]
-suggest = ["you're"]
 examples = [
   { bad = "Your welcome.", fix = "You're welcome." },
   { bad = "I think your going to win.", fix = "I think you're going to win." },
   { good = "Your car is red." },
   { good = "You're welcome." },
+]
+
+# "your done", "Your right." (adjective ending the phrase)
+[[rule.variant]]
+patterns = [
+  [ { word = "your", mark = true }, { pos = "VBN", pos_not = "VBD|JJ.*|NN.*" } ],
+  [ { word = "your", mark = true }, { pos = "RB", min = 0, max = 1 }, { pos = "JJ", pos_not = "NN.*|VB.*|CD|DT" }, { pos = "[.,:!?]|CC|IN|TO" } ],
+]
+examples = [
+  { bad = "I think your done.", fix = "I think you're done." },
+  { bad = "Your so happy.", fix = "You're so happy." },
+  { bad = "Your free to go.", fix = "You're free to go." },
+  { good = "Your free trial ends today." },
+  { good = "Is that your own?" },
 ]
 
 [[rule]]
@@ -77,6 +107,20 @@ suggest = ["they're"]
 examples = [
   { bad = "I think their going home.", fix = "I think they're going home." },
   { good = "I think they're going home." },
+]
+
+# "their done", "Their happy."
+[[rule.variant]]
+patterns = [
+  [ { word = "their", mark = true }, { pos = "VBN", pos_not = "VBD|JJ.*|NN.*" } ],
+  [ { word = "their", mark = true }, { pos = "RB", min = 0, max = 1 }, { pos = "JJ", pos_not = "NN.*|VB.*|CD|DT" }, { pos = "[.,:!?]|CC|IN|TO" } ],
+]
+suggest = ["they're"]
+examples = [
+  { bad = "I think their gone.", fix = "I think they're gone." },
+  { bad = "Their happy.", fix = "They're happy." },
+  { good = "Their happy dog barked." },
+  { good = "They did their best." },
 ]
 
 # "there" or "they're" before a noun that's followed by a verb: "there car is".
@@ -145,3 +189,157 @@ examples = [
   { good = "I have less money now." },
   { good = "It costs less than ten dollars." },
 ]
+
+[[rule]]
+id = "whose-whos"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Did you mean \"{suggestion}\"?"
+description = "\"Whose\" is the possessive (\"whose book\"); \"who's\" means \"who is\" or \"who has\"."
+
+[[rule.variant]]
+pattern = [ { word = "who's", mark = true }, { pos = "NNS?", pos_not = "VBG|VBN|JJ.*|RB|IN|DT|NNP.*" }, { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB" } ]
+suggest = ["whose"]
+examples = [
+  { bad = "Who's book is this?", fix = "Whose book is this?" },
+  { bad = "Who's turn is it?", fix = "Whose turn is it?" },
+  { good = "Whose book is this?" },
+  { good = "Who's home?" },
+  { good = "Who's ready?" },
+]
+
+[[rule.variant]]
+pattern = [ { word = "whose", mark = true }, { pos = "VBG|VBN", pos_not = "NN.*|JJ.*" }, { pos = "NN.*", not = true } ]
+suggest = ["who's"]
+examples = [
+  { bad = "Whose going to the party?", fix = "Who's going to the party?" },
+  { bad = "Whose been here?", fix = "Who's been here?" },
+  { good = "Who's going to the party?" },
+  { good = "The man whose winning ticket was lost." },
+]
+
+[[rule]]
+id = "to-too"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Did you mean \"{suggestion}\"?"
+description = "\"Too\" means \"also\" or \"excessively\" (\"too tall\"); \"to\" is the preposition and the infinitive marker."
+
+[[rule.variant]]
+pattern = [ { lemma = "be" }, { pos = "RB", min = 0, max = 1 }, { word = "to", mark = true }, { pos = "JJ|DT", pos_not = "NN.*|VB.*" }, { pos = "NN.*", not = true } ]
+suggest = ["too"]
+examples = [
+  { bad = "He is to tall.", fix = "He is too tall." },
+  { bad = "It was to much.", fix = "It was too much." },
+  { good = "He is too tall." },
+  { good = "The goal is to win." },
+  { good = "He is to blame." },
+  { good = "It is to many people a mystery." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "too", mark = true }, { words = ["the", "a", "an", "my", "your", "his", "her", "our", "their", "this", "these", "those"] } ]
+suggest = ["to"]
+examples = [
+  { bad = "We went too the store.", fix = "We went to the store." },
+  { good = "We went to the store." },
+  { good = "Me too, they said." },
+]
+
+[[rule]]
+id = "supposed-to"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Use \"{suggestion}\" here."
+description = "\"Supposed to\" and \"used to\" keep their -d after \"be\": \"I was supposed to go\", \"I'm used to it\"."
+
+[[rule.variant]]
+pattern = [ { lemma = "be" }, { pos = "RB", min = 0, max = 1 }, { word = "suppose", mark = true }, { word = "to" } ]
+suggest = ["supposed"]
+examples = [
+  { bad = "He was suppose to go.", fix = "He was supposed to go." },
+  { good = "He was supposed to go." },
+  { good = "I suppose to some it matters." },
+]
+
+[[rule.variant]]
+pattern = [ { lemma = "be" }, { pos = "RB", min = 0, max = 1 }, { word = "use", mark = true }, { word = "to" } ]
+suggest = ["used"]
+examples = [
+  { bad = "I'm not use to it.", fix = "I'm not used to it." },
+  { good = "I'm not used to it." },
+]
+
+[[rule]]
+id = "double-negative"
+category = "usage"
+severity = "warning"
+message = "Double negative: \"{1}\" with \"{3}\". Use \"{suggestion}\" or drop the first negative."
+description = "Two negatives in one clause (\"don't have no money\") cancel each other in standard English."
+antipatterns = [
+  [ { word = "not" }, { words = ["nothing", "for"] } ],
+  [ { lemma = ["say", "take", "answer"] }, { word = "no" } ],
+]
+examples = [
+  { good = "I don't have any money." },
+  { good = "It's not nothing." },
+  { good = "I can't say no to her." },
+  { good = "I don't know; no one does." },
+]
+
+[[rule.variant]]
+pattern = [
+  { words = ["not", "never", "cannot", "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't", "mustn't", "ain't"] },
+  { pos = '[.,:;"()]', not = true, min = 0, max = 2 },
+  { word = "no", mark = true },
+]
+suggest = ["any"]
+examples = [ { bad = "I don't have no money.", fix = "I don't have any money." } ]
+
+[[rule.variant]]
+pattern = [
+  { words = ["not", "never", "cannot", "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't", "mustn't", "ain't"] },
+  { pos = '[.,:;"()]', not = true, min = 0, max = 2 },
+  { word = "nothing", mark = true },
+]
+suggest = ["anything"]
+examples = [ { bad = "He didn't say nothing.", fix = "He didn't say anything." } ]
+
+[[rule.variant]]
+pattern = [
+  { words = ["not", "never", "cannot", "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't", "mustn't", "ain't"] },
+  { pos = '[.,:;"()]', not = true, min = 0, max = 2 },
+  { word = "nobody", mark = true },
+]
+suggest = ["anybody"]
+examples = [ { bad = "She never saw nobody.", fix = "She never saw anybody." } ]
+
+[[rule.variant]]
+pattern = [
+  { words = ["not", "never", "cannot", "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't", "mustn't", "ain't"] },
+  { pos = '[.,:;"()]', not = true, min = 0, max = 2 },
+  { word = "none", mark = true },
+]
+suggest = ["any"]
+
+[[rule.variant]]
+pattern = [
+  { words = ["not", "never", "cannot", "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't", "mustn't", "ain't"] },
+  { pos = '[.,:;"()]', not = true, min = 0, max = 2 },
+  { word = "nowhere", mark = true },
+]
+suggest = ["anywhere"]
+examples = [ { bad = "We aren't going nowhere.", fix = "We aren't going anywhere." } ]
+
+[[rule]]
+id = "irregardless"
+category = "usage"
+severity = "warning"
+fixable = true
+message = "Use \"{suggestion}\"."
+description = "\"Irregardless\" is nonstandard; \"regardless\" means the same."
+phrases = [ ["irregardless", "regardless"] ]
+examples = [ { bad = "Irregardless of that, we left.", fix = "Regardless of that, we left." }, { good = "Regardless of that, we left." } ]

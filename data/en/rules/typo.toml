@@ -35,3 +35,12 @@ examples = [
   { bad = "The cat was asleeep." },
   { good = "The cat was on the mat." },
 ]
+
+[[rule]]
+id = "alot"
+category = "typo"
+severity = "error"
+fixable = true
+message = "\"{0}\" is two words: \"{suggestion}\"."
+phrases = [ ["alot", "a lot"] ]
+examples = [ { bad = "We ate alot.", fix = "We ate a lot." }, { good = "We ate a lot." }, { good = "We allot time." } ]

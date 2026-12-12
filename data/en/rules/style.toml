@@ -112,3 +112,14 @@ examples = [
   { good = "She sprinted home." },
   { good = "He only walked away." },
 ]
+
+[[rule]]
+id = "could-care-less"
+category = "style"
+severity = "info"
+enabled = false
+fixable = true
+message = "The idiom is \"{suggestion}\"."
+description = "\"I could care less\" is a common American variant, but it says the opposite of what's meant."
+phrases = [ ["could care less", "couldn't care less"] ]
+examples = [ { bad = "I could care less.", fix = "I couldn't care less." }, { good = "I couldn't care less." } ]

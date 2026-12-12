@@ -15,11 +15,17 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university* |
 | `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
 | `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
-| `its-its` | usage | error | no | pattern | *its raining* → *it's*; *it's tail* → *its* |
-| `your-youre` | usage | error | no | pattern | *your welcome* → *you're* |
+| `its-its` | usage | error | no | variants | *its raining*, *its gone* → *it's*; *it's tail* → *its* |
+| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.* → *you're* |
 | `their-there-theyre` | usage | error | no | variants | *their is* → *there is*; *there car* → *their car* |
 | `then-than` | usage | error | no | pattern | *bigger then* → *bigger than* |
 | `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |
+| `whose-whos` | usage | error | yes | variants | *who's book* → *whose*; *whose going* → *who's* |
+| `to-too` | usage | error | yes | variants | *is to tall* → *too*; *went too the store* → *to* |
+| `supposed-to` | usage | error | yes | variants | *was suppose to* → *supposed*; *not use to it* → *used* |
+| `double-negative` | usage | warning | no | variants | *don't have no money* → *any* |
+| `irregardless` | usage | warning | yes | phrases | *irregardless* → *regardless* |
+| `alot` | typo | error | yes | phrases | *alot* → *a lot* |
 | `lose-loose` | usage | warning | no | pattern | *loose the game* → *lose* |
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
 | `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is* |
@@ -48,6 +54,7 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `weasel-words` | style | info | — | phrases | *very*, *quite*, *fairly*, *somewhat* (no suggestion) |
 | `cliches` | style | info | — | phrases | *at the end of the day*, *low-hanging fruit* |
 | `adverb-overuse` | style | info | — | pattern (`pos = "RB"`, `-ly`) | *really quickly ran* |
+| `could-care-less` | style | info | — | phrases | *could care less* → *couldn't care less* |
 | `smart-quotes` | typography | info | — | regex | `"quoted"` → `“quoted”` |
 | `oxford-comma` | punctuation | info | `prefer = "always"` | builtin `oxford-comma` | *red, white and blue* → *red, white, and blue* |
 
