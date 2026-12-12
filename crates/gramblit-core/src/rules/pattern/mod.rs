@@ -33,6 +33,8 @@ pub(crate) struct Element {
     /// 0-based index of an earlier element.
     pub(crate) same_as: Option<usize>,
     pub(crate) sentence_start: Option<bool>,
+    pub(crate) clause_start: Option<bool>,
+    pub(crate) sentence_end: Option<bool>,
     pub(crate) case_sensitive: bool,
     pub(crate) not: bool,
     pub(crate) min: usize,
@@ -57,19 +59,25 @@ pub(crate) struct TokenView {
     /// Lowercase.
     pub(crate) lemmas: Vec<String>,
     pub(crate) first_word: bool,
+    /// The first word of a sentence or clause: see [`CLAUSE_OPENERS`].
+    pub(crate) clause_start: bool,
+    /// The last word of its sentence, ignoring punctuation after it.
+    pub(crate) last_word: bool,
     /// Prose offsets.
     pub(crate) range: Range<usize>,
 }
 
 impl Tokens {
     pub(crate) fn new(prose: &str, sentence: &Sentence, analyses: Vec<Analysis>) -> Self {
-        let first = sentence.tokens.iter().position(|t| {
+        let is_word = |t: &crate::text::token::Token| {
             matches!(
                 t.kind,
                 TokenKind::Word | TokenKind::Number { .. } | TokenKind::Opaque
             )
-        });
-        let items = sentence
+        };
+        let first = sentence.tokens.iter().position(is_word);
+        let last = sentence.tokens.iter().rposition(is_word);
+        let mut items: Vec<TokenView> = sentence
             .tokens
             .iter()
             .zip(analyses)
@@ -83,10 +91,13 @@ impl Tokens {
                     tags: a.tags,
                     lemmas: a.lemmas.iter().map(|l| l.to_lowercase()).collect(),
                     first_word: Some(i) == first,
+                    clause_start: false,
+                    last_word: Some(i) == last,
                     range: t.range.clone(),
                 }
             })
             .collect();
+        mark_clause_starts(&mut items);
         Self { items }
     }
 
@@ -100,6 +111,34 @@ impl Tokens {
             return at..at;
         }
         self.items[range.start].range.start..self.items[range.end - 1].range.end
+    }
+}
+
+/// Words after which a clause starts.
+/// Not *since, after, before, until, as*: they're also prepositions, and English inverts after
+/// them (*After the meal are speeches*).
+const CLAUSE_OPENERS: [&str; 10] = [
+    "because", "although", "though", "when", "whenever", "while", "whereas", "if", "unless", "that",
+];
+
+/// Coordinators that start a clause after a comma. Not *and*/*or*, which end lists
+/// (*the cat, the bird, and the dog are*).
+const CLAUSE_COORDINATORS: [&str; 3] = ["but", "yet", "so"];
+
+/// Sets `clause_start` on the first word, and on each word after `;`, `:`, a word in
+/// [`CLAUSE_OPENERS`], or a comma plus a word in [`CLAUSE_COORDINATORS`].
+pub(crate) fn mark_clause_starts(items: &mut [TokenView]) {
+    for i in 0..items.len() {
+        let prev = |k: usize| i.checked_sub(k).map(|j| items[j].lower.as_str());
+        let opens = match prev(1) {
+            None => false,
+            Some(";" | ":") => true,
+            Some(w) if CLAUSE_OPENERS.contains(&w) => true,
+            Some(w) => CLAUSE_COORDINATORS.contains(&w) && prev(2) == Some(","),
+        };
+        let t = &mut items[i];
+        t.clause_start =
+            t.first_word || (opens && matches!(t.kind, TokenKind::Word | TokenKind::Number { .. }));
     }
 }
 

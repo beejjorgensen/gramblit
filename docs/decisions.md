@@ -171,3 +171,11 @@ Decision: a unit test runs every bundled rule's examples with all default rules 
 A rule change that alters either golden file explains the diff in its commit message.
 Why: `--test-rules` runs each rule alone, so it can't see one rule breaking another, and new broad rules made that easy to do.
 Docs: architecture.md (testing).
+
+## 2026-12-12: `clause_start` and `sentence_end` pattern keys
+
+Decision: two element keys. `clause_start` holds for a sentence's first word and for a word after `;`, `:`, a subordinator, or a comma plus *but*/*yet*/*so*; the word lists are fixed in code. `sentence_end` holds for a sentence's last word.
+`noun-verb-agreement` and the *it*/*you* checks in `subject-verb-basic` now use `clause_start` instead of `sentence_start`.
+Why: those rules only saw sentence-initial subjects and missed *…, but the ducks is…*; listing clause openers in every variant would have doubled them. *, and* and preposition-like openers (*since*, *after*) are left out because they precede lists and inversions. `sentence_end` lets a rule require that a word ends its sentence (*which it was delicious.*).
+Also, `rules.md` was split: the pattern language and templates moved to `rule-patterns.md`.
+Docs: rule-patterns.md (token patterns).

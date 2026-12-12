@@ -102,7 +102,7 @@ They live in the same files as rules, are loaded and replaced by `id` the same w
 | Field | Meaning |
 |---|---|
 | `id` | Unique kebab-case id (its namespace is separate from rule ids) |
-| `pattern` | A [token pattern](rules.md#token-patterns). Exactly one element must have `mark = true`. |
+| `pattern` | A [token pattern](rule-patterns.md#token-patterns). Exactly one element must have `mark = true`. |
 | `keep` | Tag regex: drop any tags of the marked token that **don't** match |
 | `remove` | Tag regex: drop any tags of the marked token that **do** match |
 | `set` | Replace the marked token's tags with this comma-separated list |

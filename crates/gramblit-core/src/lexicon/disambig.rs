@@ -159,6 +159,8 @@ mod tests {
                 tags: tags.split(',').map(String::from).collect(),
                 lemmas: vec![w.to_lowercase()],
                 first_word: i == 0,
+                clause_start: i == 0,
+                last_word: false,
                 range: i..i + 1,
             })
             .collect();

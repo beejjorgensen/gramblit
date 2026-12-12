@@ -83,7 +83,7 @@ examples = [
 ```
 
 The marked span is the second word.
-The suggestion `""` deletes it along with the space before it (see [deletions in pattern rules](rules.md#suggestions-and-messages)).
+The suggestion `""` deletes it along with the space before it (see [deletions in pattern rules](rule-patterns.md#suggestions-and-messages)).
 
 ```toml
 [[rule]]

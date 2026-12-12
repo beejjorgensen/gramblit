@@ -101,6 +101,8 @@ pub(crate) struct ElementDef {
     pub(crate) pos_not: Option<String>,
     pub(crate) same_as: Option<usize>,
     pub(crate) sentence_start: Option<bool>,
+    pub(crate) clause_start: Option<bool>,
+    pub(crate) sentence_end: Option<bool>,
     #[serde(default)]
     pub(crate) case_sensitive: bool,
     #[serde(default)]

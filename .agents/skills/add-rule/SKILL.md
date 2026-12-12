@@ -9,7 +9,7 @@ description: Add or change a bundled grammar/style rule in data/en/rules/. Use w
    Extend that rule rather than adding a near-duplicate.
 2. Pick the simplest matcher that works, in this order: `phrases`, `pattern`, `regex`, `builtin` ([rules.md § Matchers](../../../docs/rules.md#matchers)).
    Read only that matcher's section, plus [rules.md § Rule fields](../../../docs/rules.md#rule-fields).
-   For `pattern`, also read [rules.md § Token patterns](../../../docs/rules.md#token-patterns).
+   For `pattern`, also read [rule-patterns.md § Token patterns](../../../docs/rule-patterns.md#token-patterns).
 3. Put the rule in `data/en/rules/<category>.toml`, keeping the file's existing order.
 4. Examples: at least one `bad` and one `good` near-miss.
    Add `fix` when the rule is `fixable`.

@@ -152,6 +152,8 @@ impl Search<'_> {
 fn element_matches(e: &Element, t: &TokenView, same: impl Fn(usize) -> bool) -> bool {
     let text = if e.case_sensitive { &t.text } else { &t.lower };
     let ok = e.sentence_start.is_none_or(|s| s == t.first_word)
+        && e.clause_start.is_none_or(|s| s == t.clause_start)
+        && e.sentence_end.is_none_or(|s| s == t.last_word)
         && e.word.as_ref().is_none_or(|w| w == text)
         && e.words.as_ref().is_none_or(|ws| ws.contains(text))
         && e.regex.as_ref().is_none_or(|r| r.is_match(&t.text))
@@ -181,7 +183,7 @@ mod tests {
     /// Tokens from words separated by spaces, each tagged `tag/lemma` if given as `word/TAG/lemma`.
     fn toks(s: &str) -> Tokens {
         let mut pos = 0;
-        let items = s
+        let mut items: Vec<TokenView> = s
             .split(' ')
             .enumerate()
             .map(|(i, w)| {
@@ -201,10 +203,16 @@ mod tests {
                     tags,
                     lemmas: vec![lemma],
                     first_word: i == 0,
+                    clause_start: false,
+                    last_word: false,
                     range,
                 }
             })
             .collect();
+        if let Some(t) = items.last_mut() {
+            t.last_word = true;
+        }
+        super::super::mark_clause_starts(&mut items);
         Tokens { items }
     }
 
@@ -316,6 +324,22 @@ mod tests {
             spans(&pattern(r#"[{ lemma = ["throw", "sam"] }]"#), &t),
             [2..3, 4..5]
         );
+    }
+
+    #[test]
+    fn clause_start_and_sentence_end() {
+        let starts = |s: &str| spans(&pattern(r#"[{ clause_start = true }]"#), &toks(s));
+        assert_eq!(starts("We left ; they stayed"), [0..1, 3..4]);
+        assert_eq!(starts("I know that dogs bark"), [0..1, 3..4]);
+        assert_eq!(starts("small , but the dogs bark"), [0..1, 3..4]);
+        assert_eq!(
+            starts("cats , dogs , and birds but fish"),
+            [0..1],
+            "not after a comma and \"and\", nor after \"but\" without a comma"
+        );
+        assert_eq!(starts("After the meal"), [0..1], "not after a preposition");
+        let t = toks("It was good");
+        assert_eq!(spans(&pattern(r#"[{ sentence_end = true }]"#), &t), [2..3]);
     }
 
     #[test]

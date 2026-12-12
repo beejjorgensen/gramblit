@@ -64,6 +64,8 @@ fn element(index: usize, d: &ElementDef) -> Result<Element, String> {
             .transpose()?,
         same_as,
         sentence_start: d.sentence_start,
+        clause_start: d.clause_start,
+        sentence_end: d.sentence_end,
         case_sensitive: d.case_sensitive,
         not: d.not,
         min,

@@ -13,7 +13,8 @@ Decide which one and fix it.
 | [cli.md](cli.md) | Invocation, switches, stdin/stdout, exit codes |
 | [output.md](output.md) | Diagnostic data model, output formats, fix/diff output |
 | [config.md](config.md) | Config file locations, precedence, schema, profiles, inline suppression |
-| [rules.md](rules.md) | Rule file format (TOML), matchers, pattern language, suggestions |
+| [rules.md](rules.md) | Rule file format (TOML), matchers, examples |
+| [rule-patterns.md](rule-patterns.md) | Token-pattern language, message and suggestion templates |
 | [text-model.md](text-model.md) | Sentences, tokens, POS tags, lexicon, disambiguation |
 | [spelling.md](spelling.md) | Spell checking through hunspell/aspell |
 | [architecture.md](architecture.md) | Pipeline, crate and module layout, code organization, editor-integration constraints |
@@ -35,8 +36,8 @@ Module paths are from [architecture.md](architecture.md#crate-layout).
 |---|---|
 | `markup/`, `directives.rs`, `data/latex.toml` | [architecture.md](architecture.md#markup-filters), [config.md](config.md#inline-directives) |
 | `text/`, `lexicon/`, `data/en/{lexicon.txt,inflections.txt,abbreviations.txt,guess.toml}`, `tools/lexicon/` | [text-model.md](text-model.md) |
-| `rules/` | [rules.md](rules.md) |
-| `data/en/rules/` | [rules.md](rules.md), [rule-catalog.md](rule-catalog.md) |
+| `rules/` | [rules.md](rules.md), [rule-patterns.md](rule-patterns.md) |
+| `data/en/rules/` | [rules.md](rules.md), [rule-patterns.md](rule-patterns.md), [rule-catalog.md](rule-catalog.md) |
 | `spell.rs`, `spell_process.rs` | [spelling.md](spelling.md) |
 | `config.rs`, `config_discovery.rs` | [config.md](config.md) |
 | `cli.rs`, `run.rs`, `main.rs`, `input.rs`, `fixing.rs`, `introspect.rs`, `stats.rs`, `print_config.rs`, `setup.rs` | [cli.md](cli.md) |

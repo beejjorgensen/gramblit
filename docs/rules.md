@@ -7,8 +7,7 @@ Users add or replace rules with their own files (see [config.md](config.md) for 
 * [Rule files](#rule-files)
 * [Rule fields](#rule-fields)
 * [Matchers](#matchers)
-* [Token patterns](#token-patterns)
-* [Suggestions and messages](#suggestions-and-messages)
+* [Token patterns and suggestions](#token-patterns-and-suggestions)
 * [Examples and testing](#examples-and-testing)
 
 What rules match against (sentences, tokens, POS tags, the lexicon, and `[[disambiguate]]` tables) is in [text-model.md](text-model.md).
@@ -40,7 +39,7 @@ That catches typos, and `--check-config` reports it with its file:line:col.
 | `severity` | no | string | `error`, `warning` (default), `info` |
 | `enabled` | no | bool | On in the `default` profile (default `true`) |
 | `fixable` | no | bool | `suggestions[0]` is safe for `--diff`/`--write` (default `false`) |
-| `message` | yes | string | Short diagnostic text. It may use [placeholders](#suggestions-and-messages). |
+| `message` | yes | string | Short diagnostic text. It may use [placeholders](rule-patterns.md#suggestions-and-messages). |
 | `description` | no | string | A longer explanation, printed by `--explain` |
 | `url` | no | string | A reference link, printed by `--explain` |
 | `tags` | no | array of strings | Free-form labels, e.g. `["confused-words"]` |
@@ -88,7 +87,7 @@ Each rule (or variant) has exactly one matcher.
 
 ### 1. `pattern` / `patterns`: token sequences
 
-`pattern` is an array of [token elements](#token-patterns).
+`pattern` is an array of [token elements](rule-patterns.md#token-patterns).
 `patterns` is an array of such arrays, any one of which can match.
 Token patterns are the main way to write grammar and usage rules, because they can use word, lemma, and part-of-speech constraints.
 A pattern never crosses a sentence boundary.
@@ -201,82 +200,9 @@ builtin = "sentence-length"
 params = { max_words = 35 }
 ```
 
-## Token patterns
+## Token patterns and suggestions
 
-A pattern is a sequence of **elements**.
-Each element matches a single token unless `min`/`max` say otherwise.
-Every condition in an element must hold for the element to match (they're ANDed).
-
-| Key | Type | Matches when… |
-|---|---|---|
-| `word` | string | The token's text equals this string (ignoring case unless `case_sensitive`) |
-| `words` | array of strings | The token's text equals any of them |
-| `regex` | string | The token's text fully matches this regex (anchored, case-insensitive unless `case_sensitive`) |
-| `lemma` | string or array | Any of the token's lemmas matches |
-| `pos` | string | Any of the token's [POS tags](text-model.md#part-of-speech-tags) fully matches this regex, e.g. `"VB[DN]"` or `"NNS?"` |
-| `pos_not` | string | None of the token's tags fully matches this regex. With `pos`, `{ pos = "VBD", pos_not = "VBN" }` matches *went* but not *made*, which can be either. |
-| `same_as` | int | The token's text equals the text of the last token matched by element N (1-based, ignoring case). N must be an earlier element. |
-| `sentence_start` | bool | The token is (or isn't) the first word of its sentence |
-| `case_sensitive` | bool | Turns off case folding for `word`, `words`, and `regex` (default `false`) |
-| `not` | bool | Negates the whole element. It then matches any single token that *fails* the conditions. |
-
-Quantity and reporting:
-
-| Key | Type | Meaning |
-|---|---|---|
-| `min`, `max` | int | Repeat count (default 1, 1). `min = 0` makes the element optional. |
-| `skip` | int | Allow up to N arbitrary tokens just before this element |
-| `mark` | bool | Include this element in the reported span |
-
-* An empty element `{}` matches any one token.
-* Matching is greedy and backtracks.
-  For a given start position, the longest match wins.
-  Matches that overlap for the same rule (across its variants and alternatives) are dropped, keeping the earliest.
-* **Reported span:** it runs from the first `mark`ed token to the last `mark`ed token.
-  If nothing is marked, it's the whole match.
-* **Antipatterns:** after a rule matches, Gramblit tries each antipattern over the same sentence.
-  If an antipattern match overlaps the rule's matched tokens, the diagnostic is thrown away.
-* **Normalization:** for matching, curly quotes (`‘ ’ “ ”`) are treated as straight quotes (`' "`).
-  The original text is still what gets reported and replaced.
-
-## Suggestions and messages
-
-Templates in `message` and `suggest` can use these placeholders:
-
-| Placeholder | Value |
-|---|---|
-| `{0}` | All of the matched text |
-| `{N}` | Text matched by element N (patterns) or capture group N (regex). Empty if that element or group matched nothing. |
-| `{name}` | A named regex capture group, or a rule param (e.g. `{max_words}`) |
-| `{suggestion}` | `message` only: the first suggestion, after filling it in. Empty if there are no suggestions. |
-| `{N:op}` | Element or group N with a transform applied |
-
-Transforms:
-
-| op | Effect |
-|---|---|
-| `lower`, `upper`, `capitalize` | Change the letter case |
-| `plural`, `singular` | Noun inflection, using the [lexicon](text-model.md#lexicon) |
-| `base`, `past`, `past_participle`, `present_3s`, `gerund` | Verb inflection, using the lexicon |
-| `subject`, `object` | Personal pronoun case: *me* → *I*, *him* → *he*, *whom* → *who*, and back (*you* and *it* stay as they are) |
-
-An inflection uses the word's readings of the same part of speech first, so the verb *saw* inflects as *see* and the noun as *saw*.
-If an inflection can't be found in the lexicon, or a case transform is given a word that isn't a personal pronoun, that suggestion is dropped.
-The diagnostic is still reported.
-
-A suggestion replaces the **reported span**.
-Use `""` to delete.
-To write a literal brace, double it: `{{`.
-
-**Deletions in pattern rules:** when a pattern or phrase rule suggests `""`, the suggestion's span is the reported span plus the horizontal whitespace just before it.
-If there's none (the match starts a line), it takes the whitespace just after it instead.
-That way, deleting a word doesn't leave a double space behind.
-The diagnostic's own span stays on the word.
-Regex rules get no such adjustment, since they control their spans exactly.
-
-**Case handling** (`case = "preserve"`, the default): when the first letter of the matched text is uppercase, the suggestion's first letter is made uppercase.
-When the matched text is all uppercase and longer than one letter, the whole suggestion is made uppercase.
-With `case = "exact"`, suggestions are used exactly as written.
+The pattern language and the templates for messages and suggestions are in [rule-patterns.md](rule-patterns.md).
 
 ## Examples and testing
 
