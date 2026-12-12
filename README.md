@@ -1,6 +1,6 @@
 # Gramblit: CLI grammar checker
 
-***This doesn't really work, so don't use it.***
+***This marginally works, so use it at your own risk. It finds quite a few things, but will miss quite a bit, as well.***
 
 *It's just an LLM coding experiment. Lots of bad grammar is still making it past the checker!*
 
