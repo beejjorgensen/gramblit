@@ -132,6 +132,72 @@ pub(crate) fn sentence_hits(
     Ok(hits)
 }
 
+/// Regular-inflection repairs of an unknown word that `known` accepts, best first: a
+/// consonant + *y* inflected without *y → i* (*technologys* → *technologies*, *studyed* →
+/// *studied*), a final consonant not doubled or doubled by mistake (*stoped* → *stopped*,
+/// *visitted* → *visited*), and a silent *e* kept before *-ing* (*useing* → *using*).
+/// The word's letter case is kept.
+pub(crate) fn inflection_repairs(word: &str, known: impl Fn(&str) -> bool) -> Vec<String> {
+    let w = word.to_lowercase();
+    if !w.is_ascii() {
+        return Vec::new();
+    }
+    let consonant = |c: u8| c.is_ascii_lowercase() && !b"aeiou".contains(&c);
+    let mut out: Vec<String> = Vec::new();
+    for (bad, good) in [
+        ("ys", "ies"),
+        ("yed", "ied"),
+        ("yer", "ier"),
+        ("yest", "iest"),
+    ] {
+        if let Some(stem) = w.strip_suffix(bad)
+            && stem.len() >= 2
+            && consonant(stem.as_bytes()[stem.len() - 1])
+        {
+            out.push(format!("{stem}{good}"));
+        }
+    }
+    for suffix in ["ed", "ing", "er", "est"] {
+        let Some(stem) = w.strip_suffix(suffix) else {
+            continue;
+        };
+        let s = stem.as_bytes();
+        let n = s.len();
+        if n >= 3
+            && consonant(s[n - 1])
+            && !b"wxy".contains(&s[n - 1])
+            && !consonant(s[n - 2])
+            && consonant(s[n - 3])
+        {
+            out.push(format!("{stem}{}{suffix}", s[n - 1] as char));
+        }
+        if n >= 3 && s[n - 1] == s[n - 2] && consonant(s[n - 1]) {
+            out.push(format!("{}{suffix}", &stem[..n - 1]));
+        }
+        if suffix == "ing" && n >= 3 && s[n - 1] == b'e' && s[n - 2] != b'e' {
+            out.push(format!("{}ing", &stem[..n - 1]));
+        }
+    }
+    out.retain(|c| known(c));
+    out.dedup();
+    let upper = word.chars().count() > 1 && word.chars().all(|c| !c.is_lowercase());
+    let capital = word.starts_with(char::is_uppercase);
+    out.into_iter()
+        .map(|c| {
+            if upper {
+                c.to_uppercase()
+            } else if capital {
+                let mut cs = c.chars();
+                cs.next()
+                    .map(|f| f.to_uppercase().chain(cs).collect())
+                    .unwrap_or_default()
+            } else {
+                c
+            }
+        })
+        .collect()
+}
+
 /// A stand-in backend for `--test-rules`: a word is known if it's in the lexicon.
 pub(crate) struct LexiconSpeller<'a>(pub(crate) &'a Lexicon);
 
@@ -156,6 +222,30 @@ impl SpellChecker for LexiconSpeller<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inflection_repairs_need_a_known_word_and_keep_case() {
+        let known = |w: &str| {
+            [
+                "technologies",
+                "studied",
+                "happier",
+                "stopped",
+                "visited",
+                "using",
+            ]
+            .contains(&w)
+        };
+        let fix = |w: &str| inflection_repairs(w, known);
+        assert_eq!(fix("technologys"), ["technologies"]);
+        assert_eq!(fix("Studyed"), ["Studied"]);
+        assert_eq!(fix("HAPPYER"), ["HAPPIER"]);
+        assert_eq!(fix("stoped"), ["stopped"]);
+        assert_eq!(fix("visitted"), ["visited"]);
+        assert_eq!(fix("useing"), ["using"]);
+        assert!(fix("plays").is_empty(), "a vowel before y: no repair");
+        assert!(fix("xyzzys").is_empty(), "only words the lexicon knows");
+    }
 
     #[test]
     fn dictionary_case_rule() {

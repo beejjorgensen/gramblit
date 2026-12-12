@@ -66,7 +66,7 @@ Misspellings are reported by the built-in rule `spelling`:
 | `category` | `typo` |
 | `severity` | `error` (can be overridden) |
 | `message` | `Unknown word "{0}".` (can be overridden) |
-| `suggestions` | The backend's suggestions in its order, capped by `--max-suggestions` |
+| `suggestions` | Regular-inflection repairs that the lexicon knows (*technologys* → *technologies*, *stoped* → *stopped*), then the backend's suggestions in its order, capped by `--max-suggestions` |
 | `fixable` | `false`. Spelling suggestions are never applied automatically. |
 
 Because spelling is a normal rule, inline directives, profiles, and overrides all work on it.

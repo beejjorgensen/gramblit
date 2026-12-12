@@ -184,3 +184,10 @@ A comma plus *and* is left out because it can end a list, and preposition-like o
 `sentence_end` lets a rule require that a word ends its sentence, as in *which it was delicious*.
 Also, `rules.md` was split: the pattern language and templates moved to `rule-patterns.md`.
 Docs: rule-patterns.md (token patterns).
+
+## 2026-12-12: Spelling suggestions start with inflection repairs
+
+Decision: a misspelling's suggestions start with regular-inflection repairs of the word that the lexicon knows (*technologys* → *technologies*, *stoped* → *stopped*), ahead of the backend's.
+Why: backends rank by edit distance, so *technologys* got *technology* first; the repair is almost always what the writer meant.
+Generating every wrong *-ys* plural into `irregular-forms` was the alternative, at over 6,000 entries.
+Docs: spelling.md (diagnostics).

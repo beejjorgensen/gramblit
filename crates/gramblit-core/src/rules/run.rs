@@ -179,7 +179,18 @@ fn spelling_hits(toks: &Tokens, env: &Env) -> Vec<super::builtin::Hit> {
         error,
     } = &mut *spell;
     match spell::sentence_hits(toks, &env.prose.text, dict, &mut **checker) {
-        Ok(hits) => hits,
+        Ok(mut hits) => {
+            // The backend doesn't know inflection: put regular-inflection repairs first.
+            for h in &mut hits {
+                let word = &toks.items[h.tokens.start].text;
+                let known = |w: &str| env.lexicon.lookup(w).is_some();
+                let mut first = spell::inflection_repairs(word, known);
+                h.suggestions.retain(|s| !first.contains(s));
+                first.append(&mut h.suggestions);
+                h.suggestions = first;
+            }
+            hits
+        }
         Err(e) => {
             *error = Some(e);
             Vec::new()
