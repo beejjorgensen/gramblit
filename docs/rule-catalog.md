@@ -22,7 +22,9 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `lose-loose` | usage | warning | no | pattern | *loose the game* → *lose* |
 | `subject-verb-basic` | grammar | error | no | variants | *he don't* → *he doesn't*; *they was* → *they were* |
 | `compound-subject-verb` | grammar | warning | no | variants | *the cat and the dog is* → *are*; *my brother and I goes* → *go* |
-| `object-pronoun-subject` | grammar | error | yes | variants | *Me and my brother went* → *My brother and I went*; *you and me should* → *you and I* |
+| `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went* |
+| `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me* |
+| `who-whom` | grammar | warning | yes | pattern | *the man whom lives here* → *who* |
 | `sentence-capital` | punctuation | warning | yes | pattern (`sentence_start`) | *the end. then…* → *Then* |
 | `double-space` | typography | info | yes | regex | two spaces between words → one |
 | `space-before-punct` | punctuation | warning | yes | regex | *Hello , world* → *Hello, world* |

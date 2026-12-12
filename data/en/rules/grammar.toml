@@ -86,135 +86,210 @@ category = "grammar"
 severity = "error"
 fixable = true
 message = "Use a subject pronoun here: \"{suggestion}\"."
-description = "An object pronoun (me, him, her, us, them) in a subject joined by \"and\" at the start of a sentence, as in \"Me and my brother went\". Two object pronouns together (\"Me and him went\") aren't flagged."
+description = "An object pronoun (me, him, her, us, them) as the subject of a verb: alone at the start of a sentence or clause (\"Her went home\"), or joined by \"and\" (\"Me and my brother went\", \"Me and him went\")."
 antipatterns = [
-  # Two object pronouns: the fix needs both changed.
+  # Two object pronouns: the obj-and-obj variant handles them.
   [ { words = ["me", "him", "her", "us", "them"] }, { word = "and" }, { words = ["me", "him", "us", "them"] } ],
   [ { words = ["me", "him", "her", "us", "them"] }, { word = "and" }, { word = "her" }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" } ],
   # An imperative or other verb first: "Let you and me go."
   [ { sentence_start = true, pos = "VB" } ],
 ]
 
+# Alone, starting the sentence: "Him is tall."
 [[rule.variant]]
 pattern = [
-  { word = "me", sentence_start = true, mark = true },
+  { words = ["me", "him", "us", "them"], sentence_start = true, mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB" },
+]
+suggest = ["{1:subject}"]
+# A noun and then the verb: "Me time is precious."
+antipatterns = [ [ { words = ["me", "him", "us", "them"] }, { pos = "NN.*", pos_not = "MD" }, { pos = "VB[DPZ]|MD" } ] ]
+examples = [
+  { bad = "Him is tall.", fix = "He is tall." },
+  { bad = "Me went home early.", fix = "I went home early." },
+  { bad = "Them are late.", fix = "They are late." },
+  { bad = "Us can go now.", fix = "We can go now." },
+  { bad = "Me am tired.", fix = "I am tired." },
+  { good = "Me too." },
+  { good = "Me time is precious." },
+  { good = "Let them go." },
+]
+
+# Alone, after a word that starts a clause: "because him was late".
+[[rule.variant]]
+pattern = [
+  { words = [";", "because", "when", "if", "since", "although", "though", "while", "until", "unless", "whether"] },
+  { words = ["me", "him", "us", "them"], mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB" },
+]
+suggest = ["{2:subject}"]
+antipatterns = [ [ { words = ["me", "him", "us", "them"] }, { pos = "NN.*", pos_not = "MD" }, { pos = "VB[DPZ]|MD" } ] ]
+examples = [
+  { bad = "We left because him was late.", fix = "We left because he was late." },
+  { good = "We left because he was late." },
+  { bad = "Call me when them arrive.", fix = "Call me when they arrive." },
+]
+
+# "Her" alone: it's also a possessive, so the next word must be only a verb.
+[[rule.variant]]
+patterns = [
+  [ { word = "her", sentence_start = true, mark = true }, { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB", pos_not = "NN.*|JJ.*|DT|CD|RB|IN|PRP" } ],
+]
+suggest = ["she"]
+antipatterns = []
+examples = [
+  { bad = "Her went there.", fix = "She went there." },
+  { bad = "Her doesn't care.", fix = "She doesn't care." },
+  { good = "Her own car broke down." },
+  { good = "Her help was welcome." },
+  { good = "Her cut healed quickly." },
+  { good = "Her brother and her sister are here." },
+]
+
+# "Me and my brother went": the object pronoun first.
+[[rule.variant]]
+pattern = [
+  { words = ["me", "him", "her", "us", "them"], sentence_start = true, mark = true },
   { word = "and", mark = true },
   { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
   { pos = "RB", min = 0, max = 1 },
   { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
 ]
-suggest = ["{3} and I", "I and {3}"]
+suggest = ["{3} and {1:subject}", "{1:subject} and {3}"]
 examples = [
   { bad = "Me and my brother went home.", fix = "My brother and I went home." },
   { bad = "Me and my brother go to the park every Saturday.", fix = "My brother and I go to the park every Saturday." },
+  { bad = "Him and his wife can't come.", fix = "His wife and he can't come." },
+  { bad = "Her and her friends left.", fix = "Her friends and she left." },
   { good = "My brother and I went home." },
   { good = "I and my brother went home." },
   { good = "Me and my brother, we went home." },
 ]
 
-[[rule.variant]]
-pattern = [
-  { word = "him", sentence_start = true, mark = true },
-  { word = "and", mark = true },
-  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
-]
-suggest = ["{3} and he", "he and {3}"]
-examples = [ { bad = "Him and his wife can't come.", fix = "His wife and he can't come." }, { good = "Me and him went home." } ]
-
-[[rule.variant]]
-pattern = [
-  { word = "her", sentence_start = true, mark = true },
-  { word = "and", mark = true },
-  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
-]
-suggest = ["{3} and she", "she and {3}"]
-
-[[rule.variant]]
-pattern = [
-  { word = "us", sentence_start = true, mark = true },
-  { word = "and", mark = true },
-  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
-]
-suggest = ["{3} and we", "we and {3}"]
-
-[[rule.variant]]
-pattern = [
-  { word = "them", sentence_start = true, mark = true },
-  { word = "and", mark = true },
-  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4, mark = true },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
-]
-suggest = ["{3} and they", "they and {3}"]
-
+# "My brother and me went": the object pronoun second.
 [[rule.variant]]
 pattern = [
   { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
   { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
   { word = "and" },
-  { word = "me", mark = true },
+  { words = ["me", "him", "her", "us", "them"], mark = true },
   { pos = "RB", min = 0, max = 1 },
   { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
 ]
-suggest = ["I"]
+suggest = ["{4:subject}"]
+antipatterns = [
+  [ { words = ["me", "him", "her", "us", "them"], sentence_start = true }, { word = "and" } ],
+  [ { sentence_start = true, pos = "VB" } ],
+]
 examples = [
   { bad = "My brother and me went home.", fix = "My brother and I went home." },
   { bad = "You and me should talk.", fix = "You and I should talk." },
+  { bad = "John and her are late.", fix = "John and she are late." },
+  { bad = "The kids and them were outside.", fix = "The kids and they were outside." },
+  { good = "John and her brother are late." },
   { good = "Mom gave my brother and me a ride." },
   { good = "Between you and me, it's fine." },
   { good = "Let you and me go." },
 ]
 
+# Two object pronouns: "Me and him went" -> "He and I went".
 [[rule.variant]]
 pattern = [
-  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { word = "him", mark = true },
+  { word = "me", sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { words = ["him", "her", "us", "them"], mark = true },
   { pos = "RB", min = 0, max = 1 },
   { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
 ]
-suggest = ["he"]
+suggest = ["{3:subject} and I"]
+antipatterns = []
+examples = [
+  { bad = "Me and him went home.", fix = "He and I went home." },
+  { bad = "Me and her are friends.", fix = "She and I are friends." },
+  { bad = "Me and her brother are friends.", fix = "Her brother and I are friends." },
+]
 
 [[rule.variant]]
 pattern = [
-  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { word = "her", mark = true },
+  { words = ["him", "her", "us", "them"], sentence_start = true, mark = true },
+  { word = "and", mark = true },
+  { words = ["me", "him", "her", "us", "them"], mark = true },
   { pos = "RB", min = 0, max = 1 },
   { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
 ]
-suggest = ["she"]
-examples = [ { bad = "John and her are late.", fix = "John and she are late." }, { good = "John and her brother are late." } ]
+suggest = ["{1:subject} and {3:subject}"]
+antipatterns = []
+examples = [
+  { bad = "Him and me went home.", fix = "He and I went home." },
+  { bad = "Him and her went early.", fix = "He and she went early." },
+  { good = "He and she went early." },
+]
+
+[[rule]]
+id = "subject-pronoun-object"
+category = "grammar"
+severity = "error"
+# The span is never a sentence's first word, and a capital "I" mustn't make "Me".
+case = "exact"
+message = "Use an object pronoun after \"{1}\": \"{suggestion}\"."
+description = "A subject pronoun (I, he, she, we, they) as the object of a preposition, alone (\"to he\") or joined by \"and\" (\"between you and I\")."
+antipatterns = [
+  # A clause, not an object: "for he is a good fellow".
+  [ { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]|MD|(VB[DPZ]?|MD)\\+RB" } ],
+]
 
 [[rule.variant]]
 pattern = [
-  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { word = "us", mark = true },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+  { words = ["to", "for", "with", "from", "at", "by", "of", "about", "between", "among", "without", "toward", "towards", "against", "into", "onto", "upon", "behind", "beside", "near"] },
+  { words = ["i", "he", "she", "we", "they"], mark = true },
 ]
-suggest = ["we"]
+suggest = ["{2:object}"]
+examples = [
+  { bad = "Give it to he.", fix = "Give it to him." },
+  { bad = "They gave it to I.", fix = "They gave it to me." },
+  { bad = "She sat with they at lunch.", fix = "She sat with them at lunch." },
+  { good = "Give it to him." },
+  { good = "For he is a jolly good fellow." },
+  { good = "She is taller than he is." },
+]
 
 [[rule.variant]]
 pattern = [
-  { pos = "DT|PRP\\$|CD|PRP|NNP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
+  { words = ["to", "for", "with", "from", "at", "by", "of", "about", "between", "among", "without", "toward", "towards", "against", "into", "onto", "upon", "behind", "beside", "near"] },
+  { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 },
   { word = "and" },
-  { word = "them", mark = true },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VB[DPZ]?|MD|(VB[DPZ]?|MD)\\+RB" },
+  { words = ["i", "he", "she", "we", "they"], mark = true },
 ]
-suggest = ["they"]
+suggest = ["{4:object}"]
+examples = [
+  { bad = "Between you and I, it's fine.", fix = "Between you and me, it's fine." },
+  { bad = "She made dinner for my wife and I.", fix = "She made dinner for my wife and me." },
+  { good = "Between you and me, it's fine." },
+  { good = "I went with my wife and I said nothing." },
+]
+
+[[rule]]
+id = "who-whom"
+category = "grammar"
+severity = "warning"
+fixable = true
+message = "Use \"who\" as the subject of \"{2}\"."
+description = "\"Whom\" is an object; as the subject of a verb, use \"who\" (\"the man who lives here\")."
+pattern = [
+  { word = "whom", mark = true },
+  { pos = "VB[DPZ]", pos_not = "MD" },
+]
+suggest = ["{1:subject}"]
+antipatterns = [ [ { word = "whom" }, { lemma = ["be", "do", "have"] } ] ]
+examples = [
+  { bad = "The man whom lives here is kind.", fix = "The man who lives here is kind." },
+  { bad = "Whom went first?", fix = "Who went first?" },
+  { good = "The man whom I met is kind." },
+  { good = "Whom did you see?" },
+  { good = "Whom is she meeting?" },
+]
 
 [[rule]]
 id = "compound-subject-verb"
