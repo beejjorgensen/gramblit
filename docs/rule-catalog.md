@@ -28,8 +28,8 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
 | `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
-| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is* |
-| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many* |
+| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is* |
+| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people* |
 | `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw* |
 | `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest* |
 | `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |

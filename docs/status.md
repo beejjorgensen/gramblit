@@ -35,7 +35,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] g. Confusables: broadened possessive/contraction rules, `whose-whos`, `to-too`, `supposed-to`, `double-negative`, common misspellings
 - [ ] 16. Rule coverage, round 2: misses found in sample paragraphs
   - [x] a. Pattern language: `clause_start`, `sentence_end`; agreement rules check every clause, not just sentence starts ([rule-patterns.md](rule-patterns.md#token-patterns))
-  - [ ] b. Broader existing rules: compound subjects after *, and*; *it's*/*its*, possessive + adverb, *there* + noun, *too ADJ to*, gerund subjects, *peoples*
+  - [ ] b. Broader existing rules: a pronoun subject starting a new clause after a comma; *it's*/*its*, possessive + adverb, *there* + noun, *too ADJ to*, gerund subjects, *peoples*
   - [ ] c. New rules: `despite-of`, `compound-verb`, `if-would-have`, `resumptive-pronoun`, `unclosed-relative-clause`, `dangling-modifier`, `comma-splice`, `missing-final-period`
   - [ ] d. Spelling suggestions try regular-inflection repairs first (*technologys* → *technologies*)
 

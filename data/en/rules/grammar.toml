@@ -488,8 +488,9 @@ patterns = [
 suggest = ["{3:base}"]
 message = "\"{3}\" doesn't agree with \"{1}\"."
 antipatterns = [
-  # Part of a compound subject ("My brother and he go"): compound-subject-verb handles those.
-  [ { words = ["and", "or", "nor"] }, { words = ["i", "he", "she", "it", "we", "they", "you"] } ],
+  # A compound subject ("My brother and I goes") is left to compound-subject-verb, but not a
+  # new clause after a comma ("It rained, and they goes home").
+  [ { regex = ",", not = true }, { words = ["and", "or", "nor"] }, { words = ["i", "we", "they", "you"] } ],
   [ { words = ["i", "we", "they", "you"] }, { pos = "RB", min = 0, max = 1 }, { lemma = "be" } ],
   # "We kids loved it", "You guys are": the pronoun goes with a noun.
   [ { words = ["we", "you"] }, { pos = "NNS" }, { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB" } ],
@@ -505,6 +506,7 @@ examples = [
   { good = "World War I ends the chapter." },
   { good = "You kids are noisy." },
   { good = "We kids loved it." },
+  { bad = "It rained, and they goes home.", fix = "It rained, and they go home." },
 ]
 
 # Forms of "be" and contractions, which don't inflect regularly.
@@ -583,14 +585,16 @@ patterns = [
   [ { word = "you", clause_start = true }, { word = "was", mark = true } ],
 ]
 suggest = ["were"]
-examples = [ { bad = "They was late.", fix = "They were late." }, { good = "It was late." }, { bad = "You was right.", fix = "You were right." }, { good = "The book I lent you was great." } ]
+# "were" is right for a compound subject too ("John and we were"), so no antipattern.
+antipatterns = []
+examples = [ { bad = "They was late.", fix = "They were late." }, { good = "It was late." }, { bad = "You was right.", fix = "You were right." }, { good = "The book I lent you was great." }, { bad = "We went, and we was happy.", fix = "We went, and we were happy." }, { bad = "John and we was late.", fix = "John and we were late." } ]
 
 [[rule]]
 id = "noun-verb-agreement"
 category = "grammar"
 severity = "warning"
 message = "\"{suggestion}\" agrees with the subject."
-description = "A noun-phrase subject at the start of a sentence whose verb has the wrong number (\"The dogs runs\", \"The dog go\", \"Everyone have\", \"One of the dogs are\"). Collective nouns (\"The team are\") and plural-looking singulars (\"The news is\") are left alone."
+description = "A noun-phrase subject at the start of a sentence or clause whose verb has the wrong number (\"The dogs runs\", \"The dog go\", \"Everyone have\", \"One of the dogs are\", \"Learning a language are\"). Collective nouns (\"The team are\") and plural-looking singulars (\"The news is\") are left alone."
 antipatterns = [
   [ { words = ["aircraft", "athletics", "bison", "cattle", "data", "deer", "economics", "ethics", "fish", "headquarters", "mathematics", "means", "media", "moose", "news", "offspring", "physics", "police", "politics", "salmon", "series", "sheep", "species", "swine", "trout"] } ],
   [ { words = ["team", "government", "family", "staff", "police", "crew", "committee", "band", "audience", "group", "couple", "majority", "public", "company", "class", "board", "council", "jury", "army", "club", "party", "crowd", "rest", "remainder", "bulk"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBP|VBD|VBP\\+RB|VBD\\+RB" } ],
@@ -768,6 +772,22 @@ pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true 
 suggest = ["doesn't"]
 examples = [ { bad = "Each of the boys don't care.", fix = "Each of the boys doesn't care." } ]
 
+# A gerund phrase as the subject is singular: "Learning a new language are hard."
+# Only with a singular object noun, so "Flying planes are" (either reading) is left alone.
+[[rule.variant]]
+pattern = [ { pos = "VBG", clause_start = true }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*" }, { word = "are", mark = true } ]
+suggest = ["is"]
+examples = [
+  { bad = "Learning a new language are difficult.", fix = "Learning a new language is difficult." },
+  { good = "Learning a new language is difficult." },
+  { good = "Flying planes are dangerous." },
+]
+
+[[rule.variant]]
+pattern = [ { pos = "VBG", clause_start = true }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*" }, { word = "were", mark = true } ]
+suggest = ["was"]
+examples = [ { bad = "Fixing the old car were hard.", fix = "Fixing the old car was hard." } ]
+
 [[rule]]
 id = "determiner-noun-agreement"
 category = "grammar"
@@ -825,6 +845,23 @@ pattern = [ { word = "much", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, 
 message = "Use \"many\" with a plural noun."
 suggest = ["many"]
 examples = [ { bad = "He has much friends.", fix = "He has many friends." }, { good = "He has much money." } ]
+
+# "Peoples" (nations) is a real word, but not after a number.
+[[rule.variant]]
+pattern = [ { word = "peoples", mark = true } ]
+message = "Use \"people\" after a number."
+suggest = ["people"]
+antipatterns = [
+  # Only after a number (checked here so the pattern starts with an indexed word).
+  [ { word = "peoples", sentence_start = true } ],
+  [ { pos = "CD", not = true }, { word = "peoples" } ],
+  [ { words = ["the", "these", "those", "both", "all", "our", "their", "its", "my", "your", "his", "her"] }, { pos = "CD" }, { word = "peoples" } ],
+]
+examples = [
+  { bad = "It drew over a thousand peoples.", fix = "It drew over a thousand people." },
+  { good = "The two peoples share a border." },
+  { good = "Many peoples live in the region." },
+]
 
 [[rule]]
 id = "there-is-are"

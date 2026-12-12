@@ -52,6 +52,69 @@ examples = [
   { good = "Its written form is old." },
 ]
 
+# "its" + an adverb that can't start a noun phrase: "Learning is hard, but its also rewarding."
+[[rule.variant]]
+pattern = [ { word = "its", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
+suggest = ["it's"]
+antipatterns = [
+  # A noun follows: "its very nature", "their badly damaged roof".
+  [ { word = "its" }, { pos = "RB" }, { pos = "JJ.*|VBN|VBG|RB", min = 0, max = 3 }, { pos = "NN.*" } ],
+  # "your very best", "its very own"
+  [ { word = "its" }, { pos = "RB" }, { pos = "JJS" } ],
+  [ { word = "its" }, { pos = "RB" }, { word = "own" } ],
+]
+examples = [
+  { bad = "Learning is hard, but its also rewarding.", fix = "Learning is hard, but it's also rewarding." },
+  { good = "The dog wagged its tail." },
+  { good = "Its very nature is odd." },
+  { good = "Its badly damaged roof leaks." },
+]
+
+# "it's" + a plural noun: "announced it's plans to expand".
+[[rule.variant]]
+pattern = [ { word = "it's", mark = true }, { pos = "NNS", pos_not = "NN|VB[DPN]?|JJ.*|PRP" }, { pos = "TO|IN|VB[DPZ]|MD", pos_not = "CC" } ]
+suggest = ["its"]
+antipatterns = [
+  # A cleft or comparison: "It's dogs that bark", "It's apples like these".
+  [ { word = "it's" }, { pos = "NNS" }, { words = ["that", "who", "which", "like", "and", "or", "than"] } ],
+  # Time and amounts: "it's years since", "it's thanks to you".
+  [ { word = "it's" }, { words = ["years", "ages", "days", "weeks", "months", "hours", "minutes", "decades", "lots", "loads", "tons", "thanks", "tens", "dozens", "hundreds", "thousands", "millions", "billions", "odds"] } ],
+]
+examples = [
+  { bad = "The firm announced it's plans to expand.", fix = "The firm announced its plans to expand." },
+  { good = "It's dogs that bark." },
+  { good = "It's years since we met." },
+  { good = "It's thanks to you." },
+]
+
+# "it's own" is always "its own".
+[[rule.variant]]
+pattern = [ { word = "it's", mark = true }, { word = "own" } ]
+suggest = ["its"]
+examples = [ { bad = "The house has it's own well.", fix = "The house has its own well." }, { good = "It's owned by the city." } ]
+
+# "it's" + a singular noun after a preposition or a verb: "lost it's feather".
+[[rule.variant]]
+# (The word before "it's" is checked by antipatterns, so the pattern starts with an indexed word.)
+pattern = [ { word = "it's", mark = true }, { pos = "JJ", min = 0, max = 2 }, { pos = "NN", pos_not = "VB[DZN]|JJ.*|RB|PRP|DT|CD" } ]
+suggest = ["its"]
+antipatterns = [
+  # Only after a verb or preposition.
+  [ { word = "it's", sentence_start = true } ],
+  [ { pos = "VB.*|IN|TO", pos_not = "MD", not = true }, { word = "it's" } ],
+  # A verb that takes a clause: "I knew it's time", "He said it's fine".
+  [ { lemma = ["know", "think", "say", "guess", "hope", "believe", "feel", "mean", "bet", "suppose", "realize", "realise", "see", "find", "announce", "decide", "admit", "agree", "hear", "notice", "seem", "wish", "worry", "fear", "sure", "claim", "show", "prove", "swear", "assume", "figure", "reckon", "understand", "tell", "learn", "read", "remember", "forget", "expect", "imagine", "insist", "argue", "explain", "note", "ensure", "confirm", "deny", "mention", "report", "discover", "suggest", "warn", "promise", "be", "because", "if", "that", "when", "while", "since", "until", "unless", "although", "though", "whether", "as", "so", "like", "once", "before", "after"] }, { word = "it's" } ],
+  # Nouns that follow "it is" without an article: "it's time", "it's kind of".
+  [ { word = "it's" }, { pos = "JJ", min = 0, max = 2 }, { words = ["time", "fun", "okay", "ok", "nothing", "something", "everything", "anything", "money", "lunch", "dinner", "breakfast", "noon", "midnight", "kind", "sort", "half", "part", "enough", "home", "bedtime", "chaos", "work"] } ],
+]
+examples = [
+  { bad = "The duck lost it's feather.", fix = "The duck lost its feather." },
+  { bad = "The cat ran to it's bowl.", fix = "The cat ran to its bowl." },
+  { good = "I knew it's time to go." },
+  { good = "Come in, it's lunch time." },
+  { good = "Because it's late, we left." },
+]
+
 [[rule]]
 id = "your-youre"
 category = "usage"
@@ -85,6 +148,23 @@ examples = [
   { good = "Your free trial ends today." },
   { good = "I like your new, shiny car." },
   { good = "Is that your own?" },
+]
+
+# "your" + an adverb that can't start a noun phrase: "I hope your also happy."
+[[rule.variant]]
+pattern = [ { word = "your", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
+suggest = ["you're"]
+antipatterns = [
+  # A noun follows: "its very nature", "their badly damaged roof".
+  [ { word = "your" }, { pos = "RB" }, { pos = "JJ.*|VBN|VBG|RB", min = 0, max = 3 }, { pos = "NN.*" } ],
+  # "your very best", "its very own"
+  [ { word = "your" }, { pos = "RB" }, { pos = "JJS" } ],
+  [ { word = "your" }, { pos = "RB" }, { word = "own" } ],
+]
+examples = [
+  { bad = "I hope your also happy.", fix = "I hope you're also happy." },
+  { good = "Your very best is enough." },
+  { good = "Your newly painted door looks good." },
 ]
 
 [[rule]]
@@ -138,6 +218,49 @@ examples = [
   { bad = "They're car was stolen.", fix = "Their car was stolen." },
   { good = "Their car is red." },
   { good = "Over there people were waiting." },
+]
+
+# "their" + an adverb that can't start a noun phrase: "I think their also happy."
+[[rule.variant]]
+pattern = [ { word = "their", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
+suggest = ["they're"]
+antipatterns = [
+  # A noun follows: "its very nature", "their badly damaged roof".
+  [ { word = "their" }, { pos = "RB" }, { pos = "JJ.*|VBN|VBG|RB", min = 0, max = 3 }, { pos = "NN.*" } ],
+  # "your very best", "its very own"
+  [ { word = "their" }, { pos = "RB" }, { pos = "JJS" } ],
+  [ { word = "their" }, { pos = "RB" }, { word = "own" } ],
+]
+examples = [
+  { bad = "I think their also happy.", fix = "I think they're also happy." },
+  { good = "Their very best was not enough." },
+  { good = "Their very lives were at risk." },
+]
+
+# "there" + a noun after a verb or preposition: "submit there ideas".
+[[rule.variant]]
+# (The word before "there" is checked by antipatterns, so the pattern starts with an indexed word.)
+pattern = [
+  { word = "there", mark = true },
+  { pos = "JJ", pos_not = "RB|NN.*", min = 0, max = 2 },
+  { pos = "NN.*", pos_not = "VB[DNGP]?|RB|JJ.*|CD|DT|PRP|IN|NNP.*" },
+]
+suggest = ["their"]
+antipatterns = [
+  # Only after a verb or preposition.
+  [ { word = "there", sentence_start = true } ],
+  [ { pos = "VB.*|IN", pos_not = "MD", not = true }, { word = "there" } ],
+  # "be" and verbs of motion or staying take "there" as a place: "Is there water?", "lived there years".
+  [ { lemma = ["be", "go", "come", "get", "stay", "live", "work", "sit", "stand", "remain", "arrive", "move", "travel", "walk", "run", "drive", "fly", "head", "return", "seem", "appear", "exist", "happen", "lie", "wait", "sleep", "keep", "leave", "put", "out", "over", "in", "up", "down", "from", "near", "around", "by", "of"] }, { word = "there" } ],
+  [ { word = "there" }, { words = ["years", "days", "weeks", "months", "hours", "minutes", "times", "yesterday", "today", "tonight", "tomorrow", "now", "once", "twice", "all", "alone", "together"] } ],
+]
+examples = [
+  { bad = "Please submit there ideas by Friday.", fix = "Please submit their ideas by Friday." },
+  { bad = "We read about there plans.", fix = "We read about their plans." },
+  { good = "Is there water?" },
+  { good = "We lived there years ago." },
+  { good = "I left it in there yesterday." },
+  { good = "Have there been problems?" },
 ]
 
 [[rule]]
@@ -243,6 +366,17 @@ examples = [
   { good = "It is to many people a mystery." },
   { good = "This is to a large extent true." },
   { good = "The plan is to all meet at noon." },
+]
+
+# "too ADJ to VERB": the second "to" shows the adjective is a degree ("to shy to speak").
+# Here the adjective may have other readings ("shy" is also a verb).
+[[rule.variant]]
+pattern = [ { lemma = "be" }, { pos = "RB", min = 0, max = 1 }, { word = "to", mark = true }, { pos = "JJ" }, { word = "to" }, { pos = "VB" } ]
+suggest = ["too"]
+examples = [
+  { bad = "I was to shy to speak.", fix = "I was too shy to speak." },
+  { good = "He was to free the slaves." },
+  { good = "I was too shy to speak." },
 ]
 
 [[rule.variant]]

@@ -6,6 +6,13 @@ name = "disambiguation"
 format = 1
 language = "en"
 
+# "be to ADJ to VERB" is "too ADJ to VERB" misspelled: keep the adjective ("I was to shy to speak").
+[[disambiguate]]
+id = "be-to-adj-to"
+pattern = [ { lemma = "be" }, { word = "to" }, { pos = "JJ", mark = true }, { word = "to" } ]
+keep = "JJ"
+examples = [ { text = "I was to shy to speak.", token = "shy", tags = "JJ" } ]
+
 # "to" before a word that can be a base-form verb makes it one: "want to run".
 [[disambiguate]]
 id = "to-verb"
