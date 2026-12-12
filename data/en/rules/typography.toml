@@ -32,3 +32,23 @@ examples = [
   { bad = "She said \"hello\" twice.", fix = "She said “hello” twice." },
   { good = "She said “hello” twice." },
 ]
+
+[[rule]]
+id = "missing-final-period"
+category = "typography"
+severity = "info"
+enabled = false
+message = "End the paragraph with a period."
+description = "A paragraph of two or more sentences whose last sentence has no closing punctuation. One-sentence paragraphs (headings, list items) are left alone."
+# A sentence ends (two letters, then . ! or ?, then a capital), and the text after it, with no
+# closing punctuation, ends the paragraph. "1. Intro", "c. Lexicon", and "*the end. then…*" don't count.
+regex = '\p{L}\p{Ll}[.!?]["”’)]?\s+["“‘(]?\p{Lu}[^.!?]*[\p{L}\p{N}](?P<mark>)\s*\z'
+suggest = ["."]
+examples = [
+  { bad = "We ate. It was delicious" },
+  { good = "We ate. It was delicious." },
+  { good = "A heading with no period" },
+  { good = "1. Setup and first steps" },
+  { good = "c. Lexicon: comparatives and gaps" },
+  { good = "*the end. then…* → *Then*" },
+]

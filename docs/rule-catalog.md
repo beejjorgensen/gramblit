@@ -25,11 +25,15 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `supposed-to` | usage | error | yes | variants | *was suppose to* → *supposed*; *not use to it* → *used* |
 | `double-negative` | usage | warning | no | variants | *don't have no money* → *any* |
 | `irregardless` | usage | warning | yes | phrases | *irregardless* → *regardless* |
+| `despite-of` | usage | warning | yes | phrases | *despite of* → *despite*; *inspite of* → *in spite of* |
+| `compound-verb` | usage | warning | no | variants | *will payoff* → *pay off*; *to setup the server* → *set up* |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
 | `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
 | `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is* |
 | `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people* |
+| `if-would-have` | grammar | warning | yes | patterns | *If I would have known* → *had* |
+| `resumptive-pronoun` | grammar | warning | yes | pattern (`sentence_end`) | *dinner, which it was delicious* → drop *it* |
 | `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw* |
 | `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest* |
 | `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |
@@ -39,6 +43,7 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me* |
 | `who-whom` | grammar | warning | yes | pattern | *the man whom lives here* → *who* |
 | `sentence-capital` | punctuation | warning | yes | pattern (`sentence_start`) | *the end. then…* → *Then* |
+| `unclosed-relative-clause` | punctuation | warning | no | pattern | *The talk, which was held in May was busy* → *May,* |
 | `double-space` | typography | info | yes | regex | two spaces between words → one |
 | `space-before-punct` | punctuation | warning | yes | regex | *Hello , world* → *Hello, world* |
 | `missing-space-after-punct` | punctuation | warning | yes | regex | *one,two* → *one, two* (not inside numbers or URLs) |
@@ -55,7 +60,10 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `cliches` | style | info | — | phrases | *at the end of the day*, *low-hanging fruit* |
 | `adverb-overuse` | style | info | — | pattern (`pos = "RB"`, `-ly`) | *really quickly ran* |
 | `could-care-less` | style | info | — | phrases | *could care less* → *couldn't care less* |
+| `dangling-modifier` | style | warning | — | pattern | *Running down the hall, the room was found by the manager* |
+| `comma-splice` | style | warning | — | pattern | *The keynote was the best part, it was fun* → *;* |
 | `smart-quotes` | typography | info | — | regex | `"quoted"` → `“quoted”` |
+| `missing-final-period` | typography | info | — | regex | A paragraph of two or more sentences ending *…was delicious* → *.* |
 | `oxford-comma` | punctuation | info | `prefer = "always"` | builtin `oxford-comma` | *red, white and blue* → *red, white, and blue* |
 
 ## Worked examples

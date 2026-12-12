@@ -123,3 +123,95 @@ message = "The idiom is \"{suggestion}\"."
 description = "\"I could care less\" is a common American variant, but it says the opposite of what's meant."
 phrases = [ ["could care less", "couldn't care less"] ]
 examples = [ { bad = "I could care less.", fix = "I couldn't care less." }, { good = "I couldn't care less." } ]
+
+[[rule]]
+id = "dangling-modifier"
+category = "style"
+severity = "warning"
+enabled = false
+message = "Who is \"{1}\"? The opening phrase seems to describe \"{6}\", not the one doing it."
+description = "An opening -ing phrase followed by a passive clause with \"by\", so the phrase describes the wrong noun: \"Running down the hall, the room was found by the manager.\""
+pattern = [
+  { pos = "VBG", sentence_start = true, mark = true },
+  { word = ",", not = true, min = 1, max = 8, mark = true },
+  { word = "," },
+  { pos = "DT|PRP\\$" },
+  { pos = "JJ.*|NN.*", min = 0, max = 3 },
+  { pos = "NN.*" },
+  { lemma = "be" },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBN" },
+  { word = "by" },
+]
+antipatterns = [
+  # Openers that don't need a subject: "Considering the risks, the plan was approved by the board."
+  [ { words = ["considering", "given", "regarding", "assuming", "including", "according", "concerning", "judging", "speaking", "following", "barring", "excluding", "depending", "provided", "providing", "notwithstanding", "allowing", "granting", "supposing", "seeing", "talking"], sentence_start = true } ],
+]
+examples = [
+  { bad = "Running down the hallway, the meeting room was found by the manager." },
+  { good = "Running down the hallway, the manager found the meeting room." },
+  { good = "Considering the risks, the plan was approved by the board." },
+]
+
+[[rule]]
+id = "comma-splice"
+category = "style"
+severity = "warning"
+enabled = false
+message = "Two sentences joined by a comma: use a semicolon or a period."
+description = "A comma joining two independent clauses: \"The keynote was the best part, it was informative.\""
+suggest = [";"]
+
+# The subject first: "The keynote was the best part, it was…"
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$|NNP.*|PRP", sentence_start = true },
+  { regex = '[,;:()"]|and|but|or|nor|so|yet|who|whom|which|that|where|when|while|because|if|what|after|before|since|until|as|than|although|though|whether|unless|once', not = true, min = 0, max = 4 },
+  { pos = "VBD|VBZ|VBP|MD|(VBD|VBZ|VBP|MD)\\+RB" },
+  { regex = '[,;:()"]|and|but|or|nor|so|yet|who|whom|which|that|where|when|while|because|if|what|after|before|since|until|as|than|although|though|whether|unless|once', not = true, min = 0, max = 8 },
+  { word = ",", mark = true },
+  { words = ["it", "he", "she", "they", "we", "i", "there"] },
+  { pos = "VBD|VBZ|VBP|MD|(VBD|VBZ|VBP|MD)\\+RB" },
+]
+antipatterns = [
+  # A subordinate clause first: "If a file is empty, it…" ("If" is also in the lexicon as a name).
+  [ { words = ["if", "when", "whenever", "while", "because", "although", "though", "since", "after", "before", "until", "unless", "as", "once", "whether", "where", "wherever"], sentence_start = true } ],
+  # "The truth is, it works", "He said, it was fine": what comes after is what's said.
+  [ { lemma = ["be", "say", "think", "guess", "mean", "know", "hope", "bet", "feel", "believe", "suppose", "wish", "promise", "swear", "admit"] }, { word = "," } ],
+  # A reporting tag: "It was late, he said."
+  [ { word = "," }, { words = ["he", "she", "they", "we", "i"] }, { lemma = ["say", "think", "guess", "suppose", "reckon", "believe", "admit", "explain", "add", "reply", "ask", "write", "note", "claim"] } ],
+]
+examples = [
+  { bad = "The keynote was the best part, it was both informative and entertaining." },
+  { good = "The keynote was the best part; it was informative." },
+  { good = "The truth is, it works." },
+  { good = "It was late, he said." },
+  { good = "When I left, it was raining." },
+  { good = "If a file has no diagnostics, it produces no lines." },
+]
+
+# After an opening phrase: "Between you and me, the keynote was the best part, it was…"
+[[rule.variant]]
+pattern = [
+  { pos = "IN|RB|VBG|JJ", sentence_start = true },
+  { word = ",", not = true, min = 1, max = 6 },
+  { word = "," },
+  { pos = "DT|PRP\\$|NNP.*|PRP" },
+  { regex = '[,;:()"]|and|but|or|nor|so|yet|who|whom|which|that|where|when|while|because|if|what|after|before|since|until|as|than|although|though|whether|unless|once', not = true, min = 0, max = 4 },
+  { pos = "VBD|VBZ|VBP|MD|(VBD|VBZ|VBP|MD)\\+RB" },
+  { regex = '[,;:()"]|and|but|or|nor|so|yet|who|whom|which|that|where|when|while|because|if|what|after|before|since|until|as|than|although|though|whether|unless|once', not = true, min = 0, max = 8 },
+  { word = ",", mark = true },
+  { words = ["it", "he", "she", "they", "we", "i", "there"] },
+  { pos = "VBD|VBZ|VBP|MD|(VBD|VBZ|VBP|MD)\\+RB" },
+]
+antipatterns = [
+  # "The truth is, it works", "He said, it was fine": what comes after is what's said.
+  [ { lemma = ["be", "say", "think", "guess", "mean", "know", "hope", "bet", "feel", "believe", "suppose", "wish", "promise", "swear", "admit"] }, { word = "," } ],
+  # A reporting tag: "It was late, he said."
+  [ { word = "," }, { words = ["he", "she", "they", "we", "i"] }, { lemma = ["say", "think", "guess", "suppose", "reckon", "believe", "admit", "explain", "add", "reply", "ask", "write", "note", "claim"] } ],
+]
+examples = [
+  { bad = "Between you and me, the keynote was the best part, it was fun." },
+  { good = "Between you and me, the keynote was the best part; it was fun." },
+  { good = "In the end, the plan worked, and it was cheap." },
+]

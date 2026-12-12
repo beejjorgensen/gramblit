@@ -490,3 +490,125 @@ message = "Use \"{suggestion}\"."
 description = "\"Irregardless\" is nonstandard; \"regardless\" means the same."
 phrases = [ ["irregardless", "regardless"] ]
 examples = [ { bad = "Irregardless of that, we left.", fix = "Regardless of that, we left." }, { good = "Regardless of that, we left." } ]
+
+[[rule]]
+id = "despite-of"
+category = "usage"
+severity = "warning"
+fixable = true
+message = "Use \"{suggestion}\"."
+description = "\"Despite\" takes no \"of\"; \"in spite of\" does."
+phrases = [ ["despite of", "despite"], ["inspite of", "in spite of"] ]
+examples = [
+  { bad = "Despite of the costs, we went.", fix = "Despite the costs, we went." },
+  { bad = "We went inspite of the rain.", fix = "We went in spite of the rain." },
+  { good = "Despite the costs, we went." },
+  { good = "We went in spite of the rain." },
+]
+
+[[rule]]
+id = "compound-verb"
+category = "usage"
+severity = "warning"
+message = "As a verb, \"{1}\" is two words: \"{suggestion}\"."
+description = "A closed compound noun (\"payoff\", \"setup\", \"login\") used as a verb after a modal, \"do\", or \"to\" before an object. The verb is two words (\"pay off\")."
+# Each pattern is just the word, so it's found through the first-word index; the antipatterns
+# keep only a modal, "do", or a subject pronoun before it, or "to" before it and an object after it.
+antipatterns = [
+  [ { words = ["payoff", "setup", "login", "logout", "backup", "workout", "checkout", "signup", "breakdown", "pickup", "shutdown", "lookup", "followup", "layoff", "cutoff", "handout", "dropoff", "rollout", "startup", "buildup"], clause_start = true } ],
+  [ { regex = "will|would|can|could|shall|should|may|might|must|won't|wouldn't|can't|cannot|couldn't|shouldn't|mustn't|do|does|did|don't|doesn't|didn't|not|to|'ll|'d|i|you|we|they", not = true }, { words = ["payoff", "setup", "login", "logout", "backup", "workout", "checkout", "signup", "breakdown", "pickup", "shutdown", "lookup", "followup", "layoff", "cutoff", "handout", "dropoff", "rollout", "startup", "buildup"] } ],
+  [ { word = "to" }, { words = ["payoff", "setup", "login", "logout", "backup", "workout", "checkout", "signup", "breakdown", "pickup", "shutdown", "lookup", "followup", "layoff", "cutoff", "handout", "dropoff", "rollout", "startup", "buildup"] }, { pos = "DT|PRP\\$|PRP", not = true } ],
+  [ { word = "to" }, { words = ["payoff", "setup", "login", "logout", "backup", "workout", "checkout", "signup", "breakdown", "pickup", "shutdown", "lookup", "followup", "layoff", "cutoff", "handout", "dropoff", "rollout", "startup", "buildup"], sentence_end = true } ],
+]
+examples = [
+  { bad = "The investment will payoff in time.", fix = "The investment will pay off in time." },
+  { bad = "You can't login yet.", fix = "You can't log in yet." },
+  { bad = "Did you backup the files?", fix = "Did you back up the files?" },
+  { bad = "I backup my files daily.", fix = "I back up my files daily." },
+  { bad = "We need to setup the server.", fix = "We need to set up the server." },
+  { good = "The payoff was big." },
+  { good = "It led to setup problems." },
+  { good = "We went to checkout." },
+  { good = "Your login failed." },
+  { good = "When setup finishes, restart." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "payoff", mark = true } ]
+suggest = ["pay off"]
+
+[[rule.variant]]
+pattern = [ { word = "setup", mark = true } ]
+suggest = ["set up"]
+
+[[rule.variant]]
+pattern = [ { word = "login", mark = true } ]
+suggest = ["log in"]
+
+[[rule.variant]]
+pattern = [ { word = "logout", mark = true } ]
+suggest = ["log out"]
+
+[[rule.variant]]
+pattern = [ { word = "backup", mark = true } ]
+suggest = ["back up"]
+
+[[rule.variant]]
+pattern = [ { word = "workout", mark = true } ]
+suggest = ["work out"]
+
+[[rule.variant]]
+pattern = [ { word = "checkout", mark = true } ]
+suggest = ["check out"]
+
+[[rule.variant]]
+pattern = [ { word = "signup", mark = true } ]
+suggest = ["sign up"]
+
+[[rule.variant]]
+pattern = [ { word = "breakdown", mark = true } ]
+suggest = ["break down"]
+
+[[rule.variant]]
+pattern = [ { word = "pickup", mark = true } ]
+suggest = ["pick up"]
+
+[[rule.variant]]
+pattern = [ { word = "shutdown", mark = true } ]
+suggest = ["shut down"]
+
+[[rule.variant]]
+pattern = [ { word = "lookup", mark = true } ]
+suggest = ["look up"]
+
+[[rule.variant]]
+pattern = [ { word = "followup", mark = true } ]
+suggest = ["follow up"]
+
+[[rule.variant]]
+pattern = [ { word = "layoff", mark = true } ]
+suggest = ["lay off"]
+
+[[rule.variant]]
+pattern = [ { word = "cutoff", mark = true } ]
+suggest = ["cut off"]
+
+[[rule.variant]]
+pattern = [ { word = "handout", mark = true } ]
+suggest = ["hand out"]
+
+[[rule.variant]]
+pattern = [ { word = "dropoff", mark = true } ]
+suggest = ["drop off"]
+
+[[rule.variant]]
+pattern = [ { word = "rollout", mark = true } ]
+suggest = ["roll out"]
+
+[[rule.variant]]
+pattern = [ { word = "startup", mark = true } ]
+suggest = ["start up"]
+
+[[rule.variant]]
+pattern = [ { word = "buildup", mark = true } ]
+suggest = ["build up"]

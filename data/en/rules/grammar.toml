@@ -990,12 +990,15 @@ pattern = [
   { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*", mark = true },
 ]
 suggest = ["{3:base}"]
+# The month: "It was held in May was busy" lacks a comma, but "May" isn't a modal there.
+antipatterns = [ [ { word = "May", case_sensitive = true, sentence_start = false } ] ]
 examples = [
   { bad = "He can goes home.", fix = "He can go home." },
   { bad = "She will went home.", fix = "She will go home." },
   { bad = "You can't went there.", fix = "You can't go there." },
   { good = "He can go home." },
   { good = "The can goes in the bin." },
+  { good = "The fair in May was busy." },
 ]
 
 # "could been": a modal + a participle, missing "have".
@@ -1103,4 +1106,51 @@ message = "\"{2}\" is already superlative: drop \"{1}\"."
 examples = [
   { bad = "She is the most smartest.", fix = "She is the smartest." },
   { good = "It was the most beautiful day." },
+]
+
+[[rule]]
+id = "if-would-have"
+category = "grammar"
+severity = "warning"
+fixable = true
+message = "In an \"if\" clause about the past, use \"{suggestion}\"."
+description = "\"If I would have known\" for \"If I had known\": the conditional goes in the main clause, not the \"if\" clause. Not after verbs where \"if\" means \"whether\" (\"I wonder if he would have liked it\")."
+suggest = ["had"]
+patterns = [
+  [ { word = "if" }, { pos = "PRP|DT|PRP\\$|JJ.*|NN.*|NNP.*", min = 1, max = 3 }, { word = "would", mark = true }, { word = "have", mark = true }, { pos = "VBN" } ],
+  [ { word = "if" }, { pos = "PRP|DT|PRP\\$|JJ.*|NN.*|NNP.*", min = 1, max = 3 }, { word = "would've", mark = true }, { pos = "VBN" } ],
+]
+antipatterns = [
+  [ { lemma = ["wonder", "ask", "know", "see", "check", "sure", "unsure", "doubt", "decide", "tell", "find", "as", "even"] }, { word = "if" } ],
+]
+examples = [
+  { bad = "If I would have started earlier, I would have won.", fix = "If I had started earlier, I would have won." },
+  { bad = "If she would've known, she'd have come.", fix = "If she had known, she'd have come." },
+  { good = "If I had started earlier, I would have won." },
+  { good = "I wonder if he would have liked it." },
+  { good = "If you would have a look, I'd be grateful." },
+]
+
+[[rule]]
+id = "resumptive-pronoun"
+category = "grammar"
+severity = "warning"
+fixable = true
+message = "\"{2}\" is already the subject: drop \"{3}\"."
+description = "A pronoun repeating the subject of a relative clause: \"the dinner, which it was delicious\"."
+pattern = [
+  { word = "," },
+  { words = ["which", "who"] },
+  { words = ["it", "he", "she", "they"], mark = true },
+  { lemma = "be" },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "JJ", pos_not = "NN.*|VB.*", sentence_end = true },
+]
+suggest = [""]
+examples = [
+  { bad = "We went to dinner, which it was delicious.", fix = "We went to dinner, which was delicious." },
+  { bad = "I met Sam, who he was very nice.", fix = "I met Sam, who was very nice." },
+  { good = "We went to dinner, which was delicious." },
+  { good = "Look at the state, which it was in." },
+  { good = "It was a test, which it was important to pass." },
 ]

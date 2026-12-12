@@ -65,3 +65,29 @@ examples = [
   { good = "We need red, white, and blue paint." },
   { good = "We need red and blue paint." },
 ]
+
+[[rule]]
+id = "unclosed-relative-clause"
+category = "punctuation"
+severity = "warning"
+message = "The clause that starts with \", {5}\" needs a closing comma: \"{suggestion}\"."
+description = "A nonrestrictive clause after the subject opens with a comma but doesn't close with one: \"The conference, which was held in May was busy.\""
+pattern = [
+  { pos = "DT|PRP\\$|NNP.*", sentence_start = true },
+  { pos = "JJ.*|NN.*|NNP.*", min = 0, max = 3 },
+  { pos = "NN.*|NNP.*" },
+  { word = "," },
+  { words = ["which", "who"] },
+  { pos = "VBD|VBZ|MD" },
+  { regex = '[,;:()"]|and|but|or|nor|so|yet|who|whom|which|that|where|when|while|because|if|what|after|before|since|until|as|than|although|though|whether|unless|once|i|he|she|it|we|they|you', not = true, min = 1, max = 8 },
+  { pos = "NN.*|NNP.*|CD", mark = true },
+  { pos = "VBD|VBZ|MD", pos_not = "VBN|NN.*|JJ.*" },
+]
+suggest = ["{8},"]
+examples = [
+  { bad = "The conference, which was held in Chicago last month was busy.", fix = "The conference, which was held in Chicago last month, was busy." },
+  { good = "The conference, which was held in Chicago last month, was busy." },
+  { good = "The house, which was built by workers trained in Italy, still stands." },
+  { good = "The plan, which seemed simple when people heard it, failed." },
+  { good = "My aunt, who lives in Ohio, is here." },
+]
