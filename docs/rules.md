@@ -214,6 +214,7 @@ Every condition in an element must hold for the element to match (they're ANDed)
 | `regex` | string | The token's text fully matches this regex (anchored, case-insensitive unless `case_sensitive`) |
 | `lemma` | string or array | Any of the token's lemmas matches |
 | `pos` | string | Any of the token's [POS tags](text-model.md#part-of-speech-tags) fully matches this regex, e.g. `"VB[DN]"` or `"NNS?"` |
+| `pos_not` | string | None of the token's tags fully matches this regex. With `pos`, `{ pos = "VBD", pos_not = "VBN" }` matches *went* but not *ran*, which can be either. |
 | `same_as` | int | The token's text equals the text of the last token matched by element N (1-based, ignoring case). N must be an earlier element. |
 | `sentence_start` | bool | The token is (or isn't) the first word of its sentence |
 | `case_sensitive` | bool | Turns off case folding for `word`, `words`, and `regex` (default `false`) |
@@ -257,8 +258,9 @@ Transforms:
 | `lower`, `upper`, `capitalize` | Change the letter case |
 | `plural`, `singular` | Noun inflection, using the [lexicon](text-model.md#lexicon) |
 | `base`, `past`, `past_participle`, `present_3s`, `gerund` | Verb inflection, using the lexicon |
+| `subject`, `object` | Personal pronoun case: *me* → *I*, *him* → *he*, *whom* → *who*, and back (*you* and *it* stay as they are) |
 
-If an inflection can't be found in the lexicon, that suggestion is dropped.
+If an inflection can't be found in the lexicon, or a case transform is given a word that isn't a personal pronoun, that suggestion is dropped.
 The diagnostic is still reported.
 
 A suggestion replaces the **reported span**.

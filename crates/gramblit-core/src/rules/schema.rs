@@ -98,6 +98,7 @@ pub(crate) struct ElementDef {
     pub(crate) regex: Option<String>,
     pub(crate) lemma: Option<OneOrMany>,
     pub(crate) pos: Option<String>,
+    pub(crate) pos_not: Option<String>,
     pub(crate) same_as: Option<usize>,
     pub(crate) sentence_start: Option<bool>,
     #[serde(default)]

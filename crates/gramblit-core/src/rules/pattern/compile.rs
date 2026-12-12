@@ -57,6 +57,11 @@ fn element(index: usize, d: &ElementDef) -> Result<Element, String> {
             .clone()
             .map(|l| l.into_vec().iter().map(|s| s.to_lowercase()).collect()),
         pos: d.pos.as_deref().map(|r| anchored(r, false)).transpose()?,
+        pos_not: d
+            .pos_not
+            .as_deref()
+            .map(|r| anchored(r, false))
+            .transpose()?,
         same_as,
         sentence_start: d.sentence_start,
         case_sensitive: d.case_sensitive,

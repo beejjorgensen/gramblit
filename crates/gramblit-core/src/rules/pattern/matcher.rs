@@ -147,6 +147,9 @@ fn element_matches(e: &Element, t: &TokenView, same: impl Fn(usize) -> bool) -> 
         && e.pos
             .as_ref()
             .is_none_or(|p| t.tags.iter().any(|tag| p.is_match(tag)))
+        && e.pos_not
+            .as_ref()
+            .is_none_or(|p| !t.tags.iter().any(|tag| p.is_match(tag)))
         && e.same_as.is_none_or(same);
     ok != e.not
 }
@@ -224,6 +227,33 @@ mod tests {
             spans(&pattern(r#"[{ regex = "at" }]"#), &t),
             [] as [Range<usize>; 0],
             "regex is anchored"
+        );
+    }
+
+    #[test]
+    fn pos_not() {
+        let t = toks("He/PRP went/VBD/go and/CC ran/VBD,VBN/run home/NN");
+        assert_eq!(
+            spans(&pattern(r#"[{ pos = "VBD", pos_not = "VBN" }]"#), &t),
+            [1..2]
+        );
+        assert_eq!(
+            spans(&pattern(r#"[{ pos_not = "VB.*|NN" }]"#), &t),
+            [0..1, 2..3],
+            "pos_not alone"
+        );
+        assert_eq!(
+            spans(&pattern(r#"[{ pos_not = "VB" }]"#), &t).len(),
+            5,
+            "pos_not is anchored"
+        );
+        assert_eq!(
+            spans(
+                &pattern(r#"[{ pos = "VBD", pos_not = "VBN", not = true }]"#),
+                &t
+            ),
+            [0..1, 2..3, 3..4, 4..5],
+            "not negates pos_not too"
         );
     }
 

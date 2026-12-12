@@ -146,3 +146,11 @@ Docs: architecture.md (markup filters).
 Decision: lookup combines a word's readings as written with its lowercase form's readings, instead of trying lowercase only when the word as written isn't found.
 Why: the generated lexicon has about 40,000 capitalized entries, mostly names, so a sentence-initial `Me`, `He`, or `May` got only `NNP` and lost `PRP` or `MD`, which hid it from POS-based rules.
 Docs: text-model.md (lexicon).
+
+## 2026-12-12: `pos_not` and pronoun-case transforms
+
+Decision: a token-pattern element can set `pos_not`, a tag regex that no tag of the token may match.
+Templates gain the `subject` and `object` transforms for personal pronouns.
+Why: broad grammar rules need "a past tense that can't be a participle" (*has went*), which `not` can't say inside one element, and pronoun-case rules otherwise need one variant per pronoun.
+The case table is fixed in code: the pronouns are a closed set, and the lexicon doesn't link *me* to *I*.
+Docs: rules.md (token patterns, suggestions and messages).

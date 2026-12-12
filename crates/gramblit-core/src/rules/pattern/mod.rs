@@ -28,6 +28,8 @@ pub(crate) struct Element {
     /// Lowercase.
     pub(crate) lemma: Option<Vec<String>>,
     pub(crate) pos: Option<Regex>,
+    /// No tag may match.
+    pub(crate) pos_not: Option<Regex>,
     /// 0-based index of an earlier element.
     pub(crate) same_as: Option<usize>,
     pub(crate) sentence_start: Option<bool>,

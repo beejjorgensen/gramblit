@@ -22,7 +22,22 @@ enum Op {
     Capitalize,
     /// Inflect to the word with this Penn tag.
     Inflect(&'static str),
+    /// Personal pronoun case: `true` for subject (`me` → `I`), `false` for object.
+    Case(bool),
 }
+
+/// Subject and object forms of the personal pronouns, for the `subject` and `object`
+/// transforms. `you` and `it` are the same in both cases.
+const PRONOUN_CASES: &[(&str, &str)] = &[
+    ("I", "me"),
+    ("he", "him"),
+    ("she", "her"),
+    ("we", "us"),
+    ("they", "them"),
+    ("who", "whom"),
+    ("you", "you"),
+    ("it", "it"),
+];
 
 /// What a placeholder can refer to, for checking a template when its rule loads.
 pub(crate) struct Scope<'a> {
@@ -140,6 +155,8 @@ fn parse_op(op: &str) -> Result<Op, String> {
         "past_participle" => Op::Inflect("VBN"),
         "present_3s" => Op::Inflect("VBZ"),
         "gerund" => Op::Inflect("VBG"),
+        "subject" => Op::Case(true),
+        "object" => Op::Case(false),
         _ => return Err(format!("unknown transform \"{op}\"")),
     })
 }
@@ -155,7 +172,20 @@ fn apply(op: Option<Op>, text: &str, lex: &Lexicon, strict: bool) -> Option<Stri
             None if strict => return None,
             None => text.to_owned(),
         },
+        Some(Op::Case(subject)) => match pronoun_case(text, subject) {
+            Some(w) => w.to_owned(),
+            None if strict => return None,
+            None => text.to_owned(),
+        },
     })
+}
+
+/// `text` (a personal pronoun in either case, any letter case) in the subject or object case.
+fn pronoun_case(text: &str, subject: bool) -> Option<&'static str> {
+    PRONOUN_CASES
+        .iter()
+        .find(|(s, o)| s.eq_ignore_ascii_case(text) || o.eq_ignore_ascii_case(text))
+        .map(|&(s, o)| if subject { s } else { o })
 }
 
 /// The word sharing a lemma with `text` and having `tag`.
@@ -206,6 +236,7 @@ mod tests {
         let names_list: Vec<String> = names.iter().map(|(n, _)| n.clone()).collect();
         let scope = Scope {
             names: &names_list,
+            groups: groups.len().saturating_sub(1).max(SCOPE.groups),
             ..SCOPE
         };
         let lex = LexiconBuilder::bundled().build();
@@ -257,6 +288,19 @@ mod tests {
             "going goes gone"
         );
         assert_eq!(render("{2:past}", &g, &[], true), None, "no past of a noun");
+        let p = ["", "Me", "him", "she", "I", "you", "Whom"];
+        assert_eq!(
+            render(
+                "{1:subject} {2:subject} {3:subject} {4:object} {5:object} {6:subject}",
+                &p,
+                &[],
+                true
+            )
+            .unwrap(),
+            "I he she me you who"
+        );
+        assert_eq!(render("{1:object}", &p, &[], true).unwrap(), "me");
+        assert_eq!(render("{1:subject}", &g, &[], true), None, "not a pronoun");
         assert_eq!(
             render("{2:past}", &g, &[], false).unwrap(),
             "child",
