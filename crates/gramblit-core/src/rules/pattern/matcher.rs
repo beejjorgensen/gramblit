@@ -244,6 +244,27 @@ mod tests {
         );
     }
 
+    /// Only a plain, required first word is indexed; anything else must be tried at every
+    /// token, or a rule would silently stop matching.
+    #[test]
+    fn first_words_only_for_plain_required_words() {
+        let words = |src: &str| pattern(src).first_words().map(<[String]>::to_vec);
+        assert_eq!(words(r#"[{ word = "The" }]"#), Some(vec!["the".to_owned()]));
+        assert_eq!(
+            words(r#"[{ words = ["a", "An"] }, {}]"#),
+            Some(vec!["a".to_owned(), "an".to_owned()])
+        );
+        for src in [
+            r#"[{ word = "The", case_sensitive = true }]"#,
+            r#"[{ word = "the", not = true }]"#,
+            r#"[{ word = "the", min = 0 }, { word = "cat" }]"#,
+            r#"[{ word = "the", skip = 1 }]"#,
+            r#"[{ pos = "DT" }]"#,
+        ] {
+            assert_eq!(words(src), None, "{src}");
+        }
+    }
+
     #[test]
     fn pos_not() {
         let t = toks("He/PRP went/VBD/go and/CC ran/VBD,VBN/run home/NN");

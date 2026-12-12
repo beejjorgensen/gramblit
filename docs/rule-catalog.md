@@ -26,7 +26,7 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `double-negative` | usage | warning | no | variants | *don't have no money* → *any* |
 | `irregardless` | usage | warning | yes | phrases | *irregardless* → *regardless* |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
-| `lose-loose` | usage | warning | no | pattern | *loose the game* → *lose* |
+| `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
 | `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is* |
 | `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many* |

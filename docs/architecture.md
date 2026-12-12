@@ -240,6 +240,7 @@ These are requirements for v1, even though v1 has no editor support:
   `prose.txt` is also compared in the other formats (`prose.gnu`, `prose.human`, `prose.json`), and every case must give the same output twice.
   Set `GRAMBLIT_BLESS=1` to rewrite the expected files, then review the diff.
   `errors.txt` holds common grammar errors, one per line; `clean.txt` holds correct prose that rules could misfire on (inversion, subjunctive, relative clauses, collective nouns), and its expected output must stay empty.
+  A line of `errors.txt` with no diagnostic in `errors.jsonl` is a known miss, kept so that catching it later shows up in the diff.
   A rule change that alters either one must explain the diff in its commit message.
 * Spelling integration tests use a fake `SpellChecker`.
   One optional test runs against a real hunspell when it's installed.

@@ -311,6 +311,12 @@ mod tests {
             "I he she me you who"
         );
         assert_eq!(render("{1:object}", &p, &[], true).unwrap(), "me");
+        let caps = ["", "HIM", "WE"];
+        assert_eq!(
+            render("{1:subject} {2:object}", &caps, &[], true).unwrap(),
+            "he us",
+            "any letter case is recognized; case is restored for the whole suggestion later"
+        );
         assert_eq!(render("{1:subject}", &g, &[], true), None, "not a pronoun");
         assert_eq!(
             render("{2:past}", &g, &[], false).unwrap(),

@@ -164,3 +164,10 @@ Why: the over-regularized forms (*runned*, *catched*) must be exactly the ones t
 Those words are also unknown to the spell checker, and "irregular: use *ran*" says more than "unknown word".
 The verb *saw* inflected through the noun *saw* gave *sawn*.
 Docs: architecture.md (crate layout), output.md (ordering and deduplication), rules.md (suggestions and messages), tools/lexicon/README.md.
+
+## 2026-12-12: Tests for rules working together
+
+Decision: a unit test runs every bundled rule's examples with all default rules on, and the golden cases `errors.txt` and `clean.txt` track what common errors are caught and which correct prose must stay clean.
+A rule change that alters either golden file explains the diff in its commit message.
+Why: `--test-rules` runs each rule alone, so it can't see one rule breaking another, and new broad rules made that easy to do.
+Docs: architecture.md (testing).

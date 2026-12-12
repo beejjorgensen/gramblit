@@ -1,7 +1,7 @@
 # Lexicon generator
 
 `generate.py` builds `data/en/lexicon.txt` and `data/en/inflections.txt` from three inputs.
-It also writes the `irregular-forms` rule, `data/en/rules/irregular-forms.toml`: the regular *-ed* forms of the curated irregular verbs (*runned*) and the regular plurals of a short list of irregular nouns (*childs*), leaving out any that are real words.
+It also writes the `irregular-forms` rule, `data/en/rules/irregular-forms.toml`: the regular *-ed* forms of the curated irregular verbs (*runned*) and the regular plurals of a short list of irregular nouns (*childs*), plus a few errors no suffix rule makes (*brang*), leaving out any that are real words (`REAL_WORDS` lists those the lexicon lacks, such as *leaded*).
 The outputs are committed; the build never runs this script or touches the network.
 See [docs/text-model.md § Lexicon](../../docs/text-model.md#lexicon) for the file format and how Gramblit searches it.
 

@@ -187,6 +187,9 @@ def main(moby_path, wn_dir, out_dir):
     irregular_adjs = {lemma for lemmas in adj_exc.values() for lemma in lemmas}
     adjs = [w for w, ls in out.items() if any("JJ" in ls[l] for l in ls if l == w)]
     for adj in sorted(adjs):
+        # Moby lists some comparatives as plain adjectives ("drier"): don't inflect them again.
+        if any(t in ("JJR", "JJS") for tags in out[adj].values() for t in tags):
+            continue
         noun = any(t.startswith("NN") for t in out[adj].get(adj, ()))
         if adj in irregular_adjs or not re.fullmatch(r"[a-z]+", adj):
             continue
@@ -229,8 +232,10 @@ INFLECTION_TAGS = ["NN", "NNS", "VB", "VBD", "VBG", "VBN", "VBZ"]
 # regular forms are also right ("cactuses"), so the list is by hand.
 IRREGULAR_NOUNS = ["man", "woman", "child", "foot", "tooth", "goose", "mouse", "louse", "ox"]
 # Over-regularized forms that no suffix rule produces.
-EXTRA_WRONG = {"brang": "bring", "brung": "bring", "thunk": "think", "snuck": None}
-del EXTRA_WRONG["snuck"]  # "snuck" is standard in American English.
+# ("thunk" is a real word, and "snuck" is standard in American English.)
+EXTRA_WRONG = {"brang": "bring", "brung": "bring"}
+# Real words that the generated forms would hit but that the lexicon lacks.
+REAL_WORDS = {"leaded", "mens"}
 
 
 def irregular_verbs_curated():
@@ -266,7 +271,7 @@ def write_irregular_rule(w, out):
         if not right:
             continue
         for wrong in (past(lemma), doubled(lemma)):
-            if wrong and wrong not in out and wrong not in right:
+            if wrong and wrong not in out and wrong not in REAL_WORDS and wrong not in right:
                 entries.setdefault(wrong, right)
     for wrong, lemma in EXTRA_WRONG.items():
         right = forms(lemma, "VBD") + [f for f in forms(lemma, "VBN") if f not in forms(lemma, "VBD")]
@@ -275,7 +280,7 @@ def write_irregular_rule(w, out):
     for noun in IRREGULAR_NOUNS:
         right = forms(noun, "NNS")
         for wrong in [plural(noun)] + [plural(r) for r in right]:
-            if wrong not in out and wrong not in right:
+            if wrong not in out and wrong not in REAL_WORDS and wrong not in right:
                 entries.setdefault(wrong, right)
 
     single = {k: v for k, v in entries.items() if len(v) == 1}
@@ -294,7 +299,8 @@ def write_irregular_rule(w, out):
     w.write('[[rule]]\nid = "irregular-forms"\ncategory = "grammar"\nseverity = "error"\n'
             'message = "\\"{0}\\" is irregular: use \\"{suggestion}\\"."\n'
             'description = "A regular -ed or -s ending on a verb or noun whose past tense or '
-            'plural is irregular (\\"runned\\", \\"childs\\")."\n\n')
+            'plural is irregular (\\"runned\\", \\"childs\\", \\"feets\\"), or a common '
+            'non-standard past (\\"brang\\")."\n\n')
     w.write("# One right form: safe to fix.\n[[rule.variant]]\nfixable = true\nphrases = [\n")
     w.write(phrases(single))
     w.write(']\nexamples = [\n'

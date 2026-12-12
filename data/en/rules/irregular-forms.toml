@@ -12,7 +12,7 @@ id = "irregular-forms"
 category = "grammar"
 severity = "error"
 message = "\"{0}\" is irregular: use \"{suggestion}\"."
-description = "A regular -ed or -s ending on a verb or noun whose past tense or plural is irregular (\"runned\", \"childs\")."
+description = "A regular -ed or -s ending on a verb or noun whose past tense or plural is irregular (\"runned\", \"childs\", \"feets\"), or a common non-standard past (\"brang\")."
 
 # One right form: safe to fix.
 [[rule.variant]]
@@ -38,13 +38,11 @@ phrases = [
   ["holded", "held"],
   ["keeped", "kept"],
   ["layed", "laid"],
-  ["leaded", "led"],
   ["lices", "lice"],
   ["losed", "lost"],
   ["maked", "made"],
   ["meaned", "meant"],
   ["meeted", "met"],
-  ["mens", "men"],
   ["mices", "mice"],
   ["oxens", "oxen"],
   ["oxes", "oxen"],
@@ -63,7 +61,6 @@ phrases = [
   ["teeths", "teeth"],
   ["telled", "told"],
   ["thinked", "thought"],
-  ["thunk", "thought"],
   ["understanded", "understood"],
 ]
 examples = [

@@ -4,7 +4,9 @@ use toml::Spanned;
 
 use super::schema::{ElementDef, ExampleDef, RuleDef, VariantDef};
 use super::template::{Scope, Template};
-use super::{Alternative, Example, Matcher, Rule, RuleInfo, Variant, builtin, pattern, phrases};
+use super::{
+    AltIndex, Alternative, Example, Matcher, Rule, RuleInfo, Variant, builtin, pattern, phrases,
+};
 use crate::diagnostic::{Category, Severity};
 
 /// A compile error: byte offset into the file (if known) and message.
@@ -126,7 +128,7 @@ pub(super) fn compile_rule(source: &str, def: RuleDef) -> Result<Rule, Fail> {
     }
     Ok(Rule {
         info,
-        index: super::AltIndex::new(&variants),
+        index: AltIndex::new(&variants),
         variants,
         examples,
     })
@@ -281,4 +283,28 @@ fn compile_examples(defs: Vec<ExampleDef>) -> Result<Vec<Example>, Fail> {
             })
         })
         .collect()
+}
+
+impl AltIndex {
+    pub(crate) fn new(variants: &[Variant]) -> Self {
+        let mut index = Self::default();
+        for (vi, v) in variants.iter().enumerate() {
+            let Matcher::Patterns(alts) = &v.matcher else {
+                continue;
+            };
+            for (ai, alt) in alts.iter().enumerate() {
+                let k = index.alts.len();
+                index.alts.push((vi, ai));
+                match alt.pattern.first_words() {
+                    Some(words) => {
+                        for w in words {
+                            index.by_word.entry(w.clone()).or_default().push(k);
+                        }
+                    }
+                    None => index.rest.push(k),
+                }
+            }
+        }
+        index
+    }
 }

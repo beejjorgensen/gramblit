@@ -66,30 +66,6 @@ pub(crate) struct AltIndex {
     pub(crate) rest: Vec<usize>,
 }
 
-impl AltIndex {
-    pub(crate) fn new(variants: &[Variant]) -> Self {
-        let mut index = Self::default();
-        for (vi, v) in variants.iter().enumerate() {
-            let Matcher::Patterns(alts) = &v.matcher else {
-                continue;
-            };
-            for (ai, alt) in alts.iter().enumerate() {
-                let k = index.alts.len();
-                index.alts.push((vi, ai));
-                match alt.pattern.first_words() {
-                    Some(words) => {
-                        for w in words {
-                            index.by_word.entry(w.clone()).or_default().push(k);
-                        }
-                    }
-                    None => index.rest.push(k),
-                }
-            }
-        }
-        index
-    }
-}
-
 #[derive(Debug)]
 pub(crate) struct Variant {
     pub(crate) matcher: Matcher,
