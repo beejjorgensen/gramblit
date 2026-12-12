@@ -188,11 +188,16 @@ fn pronoun_case(text: &str, subject: bool) -> Option<&'static str> {
         .map(|&(s, o)| if subject { s } else { o })
 }
 
-/// The word sharing a lemma with `text` and having `tag`.
+/// The word sharing a lemma with `text` and having `tag`. Readings of the same part of
+/// speech as `tag` are tried first: the verb "saw" inflects as "see", not as the noun.
 fn inflect(lex: &Lexicon, text: &str, tag: &str) -> Option<String> {
     let readings = lex.lookup(text)?;
+    let class = &tag[..2];
+    let same = |r: &&crate::lexicon::Reading| r.tags.iter().any(|t| t.starts_with(class));
     readings
         .iter()
+        .filter(same)
+        .chain(readings.iter().filter(|r| !same(r)))
         .find_map(|r| lex.inflect(&r.lemma, tag))
         .map(str::to_owned)
 }
@@ -288,6 +293,12 @@ mod tests {
             "going goes gone"
         );
         assert_eq!(render("{2:past}", &g, &[], true), None, "no past of a noun");
+        let saw = ["", "saw"];
+        assert_eq!(
+            render("{1:past_participle} {1:plural}", &saw, &[], true).unwrap(),
+            "seen saws",
+            "a verb transform uses the verb reading, a noun one the noun"
+        );
         let p = ["", "Me", "him", "she", "I", "you", "Whom"];
         assert_eq!(
             render(

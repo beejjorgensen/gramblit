@@ -848,3 +848,171 @@ antipatterns = [
 ]
 examples = [ { bad = "There were a cat outside.", fix = "There was a cat outside." } ]
 
+
+[[rule]]
+id = "verb-form"
+category = "grammar"
+severity = "error"
+message = "Use \"{suggestion}\" after \"{1}\"."
+description = "The wrong form of a verb after an auxiliary: a past tense where a participle belongs (\"has went\", \"was took\"), a past or -s form after a modal, \"do\", or \"to\" (\"can goes\", \"didn't went\", \"to went\"), or a participle with no auxiliary (\"I seen it\")."
+
+# "has went": have + a past tense that can't be a participle.
+[[rule.variant]]
+patterns = [
+  [ { lemma = "have" }, { pos = "RB", min = 0, max = 2 }, { pos = "VBD", pos_not = "VBN", mark = true } ],
+  [ { regex = ".+'ve" }, { pos = "RB", min = 0, max = 2 }, { pos = "VBD", pos_not = "VBN", mark = true } ],
+]
+suggest = ["{3:past_participle}"]
+examples = [
+  { bad = "He has went home.", fix = "He has gone home." },
+  { bad = "She had ran away.", fix = "She had run away." },
+  { bad = "I have never saw it.", fix = "I have never seen it." },
+  { bad = "We've came back.", fix = "We've come back." },
+  { good = "He has gone home." },
+  { good = "I have a saw." },
+]
+
+# "has go": have + a plain verb.
+[[rule.variant]]
+pattern = [
+  { lemma = "have", pos = "VB[DPZ]|VB[DPZ]\\+RB" },
+  { pos = "RB", min = 0, max = 2 },
+  { pos = "VB", pos_not = "VBN|VBD|NN.*|JJ.*|IN|RB|DT", mark = true },
+]
+suggest = ["{3:past_participle}"]
+antipatterns = [ [ { word = "had" }, { words = ["better", "best"] } ] ]
+examples = [
+  { bad = "She has eat already.", fix = "She has eaten already." },
+  { good = "She has eaten already." },
+  { good = "You had better go." },
+  { good = "We have fun." },
+]
+
+# "was took": be + a past tense that can't be a participle.
+[[rule.variant]]
+pattern = [ { lemma = "be" }, { pos = "RB", min = 0, max = 2 }, { pos = "VBD", pos_not = "VBN|JJ.*|NN.*", mark = true } ]
+suggest = ["{3:past_participle}"]
+antipatterns = [ [ { lemma = "be" }, { pos = "RB", min = 0, max = 2 }, { lemma = "do" } ] ]
+examples = [
+  { bad = "It was took yesterday.", fix = "It was taken yesterday." },
+  { bad = "The letters were wrote by hand.", fix = "The letters were written by hand." },
+  { good = "It was taken yesterday." },
+]
+
+# "can goes": a modal + a past or -s form.
+[[rule.variant]]
+pattern = [
+  { pos = "MD|MD\\+RB" },
+  { pos = "RB", min = 0, max = 2 },
+  { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*", mark = true },
+]
+suggest = ["{3:base}"]
+examples = [
+  { bad = "He can goes home.", fix = "He can go home." },
+  { bad = "She will went home.", fix = "She will go home." },
+  { bad = "You can't went there.", fix = "You can't go there." },
+  { good = "He can go home." },
+  { good = "The can goes in the bin." },
+]
+
+# "could been": a modal + a participle, missing "have".
+[[rule.variant]]
+pattern = [
+  { pos = "MD" },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBN", pos_not = "VB|VBD|VBP|JJ.*|NN.*", mark = true },
+]
+suggest = ["have {3}"]
+examples = [
+  { bad = "We could been there.", fix = "We could have been there." },
+  { bad = "He should gone home.", fix = "He should have gone home." },
+  { good = "We could have been there." },
+]
+
+# "didn't went": do + a past or -s form.
+[[rule.variant]]
+patterns = [
+  [ { words = ["didn't", "doesn't", "don't", "did", "does"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*", mark = true } ],
+]
+suggest = ["{3:base}"]
+examples = [
+  { bad = "He didn't went.", fix = "He didn't go." },
+  { bad = "She did not went home.", fix = "She did not go home." },
+  { good = "He didn't go." },
+  { good = "Did plants grow there?" },
+]
+
+# "Does he likes it?": inverted do + subject + an -s or past form.
+[[rule.variant]]
+pattern = [
+  { words = ["do", "does", "did", "don't", "doesn't", "didn't"], sentence_start = true },
+  { words = ["i", "you", "he", "she", "it", "we", "they"] },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN", mark = true },
+]
+suggest = ["{4:base}"]
+message = "Use \"{suggestion}\" after \"{1} {2}\"."
+examples = [
+  { bad = "Does he likes it?", fix = "Does he like it?" },
+  { bad = "Did you saw that?", fix = "Did you see that?" },
+  { good = "Does he like it?" },
+]
+
+# "to went": to + a past or -s form.
+[[rule.variant]]
+pattern = [ { word = "to" }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*|CD", mark = true } ]
+suggest = ["{2:base}"]
+examples = [
+  { bad = "I want to went home.", fix = "I want to go home." },
+  { good = "I want to go home." },
+  { good = "I went to bed." },
+]
+
+# "I seen it": a subject + a participle with no auxiliary.
+[[rule.variant]]
+patterns = [
+  [ { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBN", pos_not = "VBD|VB|VBP|JJ.*|NN.*", mark = true } ],
+  [ { word = "you", sentence_start = true }, { pos = "RB", min = 0, max = 1 }, { pos = "VBN", pos_not = "VBD|VB|VBP|JJ.*|NN.*", mark = true } ],
+]
+suggest = ["{3:past}"]
+message = "Use \"{suggestion}\", or add \"have\", after \"{1}\"."
+antipatterns = [
+  [ { words = ["i", "he", "she", "we", "they", "you"] }, { pos = "RB", min = 0, max = 1 }, { word = "been" } ],
+  # An inversion: "Had he known", "Was she seen".
+  [ { lemma = ["have", "be", "get"] }, { words = ["i", "he", "she", "we", "they", "you"] } ],
+]
+examples = [
+  { bad = "I seen it yesterday.", fix = "I saw it yesterday." },
+  { bad = "She done it again.", fix = "She did it again." },
+  { good = "I saw it yesterday." },
+  { good = "Had he known, he would have come." },
+  { good = "They been there before." },
+]
+
+[[rule]]
+id = "double-comparative"
+category = "grammar"
+severity = "warning"
+fixable = true
+message = "\"{2}\" is already {kind}: drop \"{1}\"."
+params = { kind = "comparative" }
+description = "\"More\" or \"most\" with an adjective that's already comparative or superlative: \"more taller\", \"most smartest\"."
+
+[[rule.variant]]
+pattern = [ { word = "more", mark = true }, { pos = "JJR", pos_not = "NN.*|VB.*" }, { pos = "NN.*", not = true } ]
+suggest = [""]
+examples = [
+  { bad = "He is more taller than me.", fix = "He is taller than me." },
+  { bad = "This is more better.", fix = "This is better." },
+  { good = "We need more older volunteers." },
+  { good = "He is more careful now." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "most", mark = true }, { pos = "JJS", pos_not = "NN.*|VB.*" }, { pos = "NN.*", not = true } ]
+suggest = [""]
+message = "\"{2}\" is already superlative: drop \"{1}\"."
+examples = [
+  { bad = "She is the most smartest.", fix = "She is the smartest." },
+  { good = "It was the most beautiful day." },
+]

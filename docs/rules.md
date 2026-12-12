@@ -260,6 +260,7 @@ Transforms:
 | `base`, `past`, `past_participle`, `present_3s`, `gerund` | Verb inflection, using the lexicon |
 | `subject`, `object` | Personal pronoun case: *me* → *I*, *him* → *he*, *whom* → *who*, and back (*you* and *it* stay as they are) |
 
+An inflection uses the word's readings of the same part of speech first, so the verb *saw* inflects as *see* and the noun as *saw*.
 If an inflection can't be found in the lexicon, or a case transform is given a word that isn't a personal pronoun, that suggestion is dropped.
 The diagnostic is still reported.
 

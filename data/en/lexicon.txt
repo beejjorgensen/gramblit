@@ -48168,7 +48168,6 @@ alacritous	alacritous	JJ
 alacrity	alacrity	NN
 alae	ala	NNS
 alae	alae	NN,NNS
-alaes	alae	NNS
 alalia	alalia	NN
 alalias	alalia	NNS
 alameda	alameda	NN
@@ -54497,7 +54496,6 @@ apical	apical	JJ
 apically	apically	RB
 apices	apex	NNS
 apices	apices	NN
-apiceses	apices	NNS
 apiculate	apiculate	JJ
 apicultural	apicultural	JJ
 apiculture	apiculture	NN
@@ -55690,7 +55688,6 @@ arcadings	arcading	VBZ
 arcae	arcae	NNS
 arcana	arcana	NN
 arcana	arcanum	NNS
-arcanas	arcana	NNS
 arcane	arcane	JJ
 arcanist	arcanist	NN
 arcanists	arcanist	NNS
@@ -56633,13 +56630,11 @@ arsy-versy	arsy-versy	RB
 art	art	NN,VB,VBP
 artal	artal	NN
 artal	rotl	NNS
-artals	artal	NNS
 arted	art	VBD,VBN
 artefact	artefact	NN
 artefacts	artefact	NNS
 artel	artel	NN
 artel	rotl	NNS
-artels	artel	NNS
 artemisia	artemisia	NN
 artemisias	artemisia	NNS
 arterial	arterial	JJ
@@ -56961,7 +56956,6 @@ ascidia	ascidium	NNS
 ascidian	ascidian	JJ,NN
 ascidians	ascidian	NNS
 ascidium	ascidium	NN
-ascis	asci	NNS
 ascites	ascites	NN
 asciteses	ascites	NNS
 ascitic	ascitic	JJ
@@ -58604,7 +58598,6 @@ auramines	auramine	NNS
 aurar	aurar	NN
 aurar	eyir	NNS
 aurar	eyrir	NNS
-aurars	aurar	NNS
 auras	auras	NNS
 aureate	aureate	JJ
 aureately	aureately	RB
@@ -59038,7 +59031,6 @@ autolyzings	autolyzing	VBZ
 automat	automat	NN
 automata	automata	NN
 automata	automaton	NNS
-automatas	automata	NNS
 automate	automate	VB,VBP
 automated	automate	VBD,VBN
 automated	automated	VB,VBP
@@ -59617,7 +59609,6 @@ axes	ax	NNS,VBZ
 axes	axe	NNS,VBZ
 axes	axes	NN
 axes	axis	NNS
-axeses	axes	NNS
 axial	axial	JJ
 axialities	axiality	NNS
 axiality	axiality	NN
@@ -61243,7 +61234,6 @@ bania	bania	NN
 banian	banian	NN
 banians	banian	NNS
 banias	bania	NNS
-banis	bani	NNS
 banish	banish	VB,VBP
 banished	banish	VBD,VBN
 banisher	banisher	NN
@@ -62137,7 +62127,6 @@ baser	baser	JJ
 bases	base	NNS,VBZ
 bases	bases	NN
 bases	basis	NNS
-baseses	bases	NNS
 basest	basest	JJ
 bash	bash	NN,VB,VBP
 bashaw	bashaw	NN
@@ -63068,7 +63057,6 @@ beaux	beaux	NN
 beaux-arts	beaux-arts	NNS
 beaux-esprits	beaux-esprits	NN
 beaux-espritses	beaux-esprits	NNS
-beauxes	beaux	NNS
 beaver	beaver	NN,VB,VBP
 beaver-tree	beaver-tree	NN
 beaver-trees	beaver-tree	NNS
@@ -63536,7 +63524,6 @@ beetroots	beetroot	NNS
 beets	beet	NNS
 beeves	beef	NNS
 beeves	beeves	NN
-beeveses	beeves	NNS
 beezer	beezer	NN
 beezers	beezer	NNS
 bef	bef	NN
@@ -71521,7 +71508,6 @@ bronchiectatic	bronchiectatic	JJ
 bronchiolar	bronchiolar	JJ
 bronchiole	bronchiole	NN
 bronchioles	bronchiole	NNS
-bronchis	bronchi	NNS
 bronchitic	bronchitic	JJ
 bronchitis	bronchitis	NN
 bronchitises	bronchitis	NNS
@@ -73370,7 +73356,6 @@ bussed	buss	VBD,VBN
 busses	bus	NNS
 busses	buss	NNS,VBZ
 busses	busses	NN,NNS
-busseses	busses	NNS
 bussing	bus	VBG
 bussing	buss	VBG
 bust	bust	JJ,NN,VB,VBP
@@ -74462,7 +74447,6 @@ calceolarias	calceolaria	NNS
 calceolate	calceolate	JJ
 calces	calces	NN
 calces	calx	NNS
-calceses	calces	NNS
 calcic	calcic	JJ
 calcicole	calcicole	NN
 calcicoles	calcicole	NNS
@@ -74635,7 +74619,6 @@ calibred	calibred	JJ
 calibres	calibre	NNS
 calices	calices	NN
 calices	calix	NNS
-caliceses	calices	NNS
 caliche	caliche	NN
 caliches	caliche	NNS
 calicle	calicle	NN
@@ -74885,7 +74868,6 @@ calveds	calved	VBZ
 calves	calf	NNS
 calves	calve	VBZ
 calves	calves	NN
-calveses	calves	NNS
 calving	calve	VBG
 calving	calving	VB,VBP
 calvinged	calving	VBD,VBN
@@ -74899,7 +74881,6 @@ calx	calx	NN
 calycate	calycate	JJ
 calyces	calyces	NN
 calyces	calyx	NNS
-calyceses	calyces	NNS
 calyciform	calyciform	JJ
 calycine	calycine	JJ
 calycle	calycle	NN
@@ -75940,7 +75921,6 @@ capitally	capitally	RB
 capitalness	capitalness	NN
 capitalnesses	capitalness	NNS
 capitals	capital	NNS
-capitas	capita	NNS
 capitate	capitate	JJ
 capitation	capitation	NN
 capitations	capitation	NNS
@@ -77048,7 +77028,6 @@ carping	carp	VBG
 carping	carping	JJ,NN
 carpingly	carpingly	RB
 carpings	carping	NNS
-carpis	carpi	NNS
 carpognia	carpognia	NNS
 carpogonia	carpogonium	NNS
 carpogonial	carpogonial	JJ
@@ -79039,7 +79018,6 @@ centralizinged	centralizing	VBD,VBN
 centralizinging	centralizing	VBG
 centralizings	centralizing	VBZ
 centrally	centrally	RB
-centras	centra	NNS
 centre	centre	NN,VB,VBP
 centre-fire	centre-fire	JJ
 centreboard	centreboard	NN
@@ -79427,7 +79405,6 @@ cervellières	cervellière	NNS
 cervical	cervical	JJ
 cervices	cervices	NN
 cervices	cervix	NNS
-cerviceses	cervices	NNS
 cervicitis	cervicitis	NN
 cervicitises	cervicitis	NNS
 cervid	cervid	JJ,NN
@@ -81373,7 +81350,6 @@ childminders	childminder	NNS
 childness	childness	NN
 childnesses	childness	NNS
 children	child	NNS
-childrens	children	NNS
 chile	chile	NN
 chiles	chile	NNS
 chili	chili	NN
@@ -83049,7 +83025,6 @@ cigs	cig	NNS
 cilia	cilia	NN
 cilia	cilium	NNS
 ciliary	ciliary	JJ
-cilias	cilia	NNS
 ciliate	ciliate	JJ,NN
 ciliately	ciliately	RB
 ciliates	ciliate	NNS
@@ -83171,7 +83146,6 @@ cineradiography	cineradiography	NN
 cinerararia	cinerararia	NNS
 cineraria	cineraria	NN
 cineraria	cinerarium	NNS
-cinerarias	cineraria	NNS
 cinerarium	cinerarium	NN
 cinerary	cinerary	JJ
 cineration	cineration	NN
@@ -83594,7 +83568,6 @@ cirriped	cirriped	JJ,NN
 cirripede	cirripede	JJ,NN
 cirripedes	cirripede	NNS
 cirripeds	cirriped	NNS
-cirris	cirri	NNS
 cirrocumular	cirrocumular	JJ
 cirrocumulative	cirrocumulative	JJ
 cirrocumuli	cirrocumulus	NNS
@@ -85700,7 +85673,6 @@ coccidiosis	coccidiosis	NN
 coccidiosises	coccidiosis	NNS
 coccids	coccid	NNS
 cocciferous	cocciferous	JJ
-coccis	cocci	NNS
 coccobaccilli	coccobaccilli	NNS
 coccobacillus	coccobacillus	NN
 coccobacilluses	coccobacillus	NNS
@@ -85941,7 +85913,6 @@ codger	codger	NN
 codgers	codger	NNS
 codices	codex	NNS
 codices	codices	NN
-codiceses	codices	NNS
 codicil	codicil	NN
 codicillary	codicillary	JJ
 codicils	codicil	NNS
@@ -86490,7 +86461,6 @@ colacobiosises	colacobiosis	NNS
 colacobiotic	colacobiotic	JJ
 colander	colander	NN
 colanders	colander	NNS
-colas	cola	NNS
 colascione	colascione	NN
 colasciones	colascione	NNS
 colascioni	colascioni	NNS
@@ -92867,7 +92837,6 @@ corporally	corporally	RB
 corporals	corporal	NNS
 corporalship	corporalship	NN
 corporalships	corporalship	NNS
-corporas	corpora	NNS
 corporate	corporate	JJ
 corporately	corporately	RB
 corporateness	corporateness	NN
@@ -96549,7 +96518,6 @@ crses	crs	NNS
 cru	cru	NN
 cruces	cruces	NN
 cruces	crux	NNS
-cruceses	cruces	NNS
 crucial	crucial	JJ
 crucialities	cruciality	NNS
 cruciality	cruciality	NN
@@ -96739,7 +96707,6 @@ cruppers	crupper	NNS
 crura	crura	NN
 crura	crus	NNS
 crural	crural	JJ
-cruras	crura	NNS
 crus	cru	NNS
 crus	crus	NN
 crusade	crusade	NN,VB,VBP
@@ -98061,7 +98028,6 @@ custard	custard	NN
 custards	custard	NNS
 custodes	custodes	NN,NNS
 custodes	custos	NNS
-custodeses	custodes	NNS
 custodial	custodial	JJ,NN
 custodials	custodial	NNS
 custodian	custodian	NN
@@ -99557,7 +99523,6 @@ datablenesses	datableness	NNS
 dataries	dataries	NNS
 dataries	datary	NNS
 datary	datary	NN
-datas	data	NNS
 datcha	datcha	NN
 datchas	datcha	NNS
 date	date	NN,VB,VBP
@@ -107431,7 +107396,6 @@ dicta	dicta	NN
 dicta	dictum	NNS
 dictagraph	dictagraph	NN
 dictagraphs	dictagraph	NNS
-dictas	dicta	NNS
 dictate	dictate	NN,VB,VBP
 dictated	dictate	VBD,VBN
 dictated	dictated	VB,VBP
@@ -112105,7 +112069,7 @@ divertissements	divertissement	NNS
 divertissements	divertissements	NNS
 divertive	divertive	JJ
 diverts	divert	VBZ
-dives	dive	NNS,VBZ
+dives	dive	VBZ
 divest	divest	VB,VBP
 divested	divest	VBD,VBN
 divestible	divestible	JJ
@@ -113047,7 +113011,6 @@ dominiums	dominium	NNS
 domino	domino	NN
 dominoes	domino	NNS
 dominoes	dominoes	NN
-dominoeses	dominoes	NNS
 dominos	dominos	NNS
 doms	dom	NNS
 don	don	NN,VB,VBP
@@ -116909,7 +116872,6 @@ ectotrophic	ectotrophic	JJ
 ectozoa	ectozoa	NN
 ectozoa	ectozoan	NNS
 ectozoan	ectozoan	JJ,NN
-ectozoas	ectozoa	NNS
 ectozoic	ectozoic	JJ
 ectrodactylism	ectrodactylism	NN
 ectrodactylisms	ectrodactylism	NNS
@@ -118587,13 +118549,11 @@ elver	elver	NN
 elvers	elver	NNS
 elves	elf	NNS
 elves	elves	NN
-elveses	elves	NNS
 elvish	elvish	JJ
 elvishly	elvishly	RB
 elytra	elytra	NN
 elytra	elytron	NNS
 elytra	elytrum	NNS
-elytras	elytra	NNS
 elytroid	elytroid	JJ
 elytron	elytron	NN
 elytrous	elytrous	JJ
@@ -121763,7 +121723,6 @@ entozoa	entozoa	NN
 entozoa	entozoan	NNS
 entozoa	entozoon	NNS
 entozoan	entozoan	JJ,NN
-entozoas	entozoa	NNS
 entozoic	entozoic	JJ
 entozoon	entozoon	NN
 entr	entr	NN
@@ -123387,7 +123346,6 @@ errantries	errantry	NNS
 errantry	errantry	NN
 errata	errata	NN
 errata	erratum	NNS
-erratas	errata	NNS
 erratic	erratic	JJ,NN
 erratically	erratically	RB
 erraticism	erraticism	NN
@@ -129638,7 +129596,6 @@ fees	fee	NNS,VBZ
 feet	foot	NNS
 feetfirst	feetfirst	RB
 feetless	feetless	JJ
-feets	feet	NNS
 feeze	feeze	NN,VB,VBP
 feezed	feeze	VBD,VBN
 feezed	feezed	VB,VBP
@@ -132005,7 +131962,6 @@ flagellant	flagellant	NN
 flagellantism	flagellantism	NN
 flagellantisms	flagellantism	NNS
 flagellants	flagellant	NNS
-flagellas	flagella	NNS
 flagellate	flagellate	JJ,NN,VB,VBP
 flagellated	flagellate	VBD,VBN
 flagellated	flagellated	VB,VBP
@@ -133905,7 +133861,6 @@ focalizings	focalizing	VBZ
 focally	focally	RB
 foci	foci	NN
 foci	focus	NNS
-focis	foci	NNS
 focometer	focometer	NN
 focometers	focometer	NNS
 focus	focus	NN,VB,VBP
@@ -134042,7 +133997,6 @@ foliage	foliage	NN
 foliaged	foliaged	JJ
 foliages	foliage	NNS
 foliar	foliar	JJ
-folias	folia	NNS
 foliate	foliate	JJ,VB,VBP
 foliated	foliate	VBD,VBN
 foliated	foliated	JJ
@@ -137864,7 +137818,6 @@ fundi	fundi	NN
 fundi	fundus	NNS
 fundic	fundic	JJ
 funding	fund	VBG
-fundis	fundi	NNS
 funds	fund	NNS,VBZ
 funds	funds	NNS
 fundus	fundus	NN
@@ -137891,7 +137844,6 @@ fungicidally	fungicidally	RB
 fungicide	fungicide	NN
 fungicides	fungicide	NNS
 fungiform	fungiform	JJ
-fungis	fungi	NNS
 fungistat	fungistat	NN
 fungistatic	fungistatic	JJ
 fungistatically	fungistatically	RB
@@ -139068,7 +139020,6 @@ ganglia	ganglia	NN
 ganglia	ganglion	NNS
 ganglial	ganglial	JJ
 gangliar	gangliar	JJ
-ganglias	ganglia	NNS
 gangliate	gangliate	JJ
 ganglier	ganglier	JJ
 gangliest	gangliest	JJ
@@ -139993,7 +139944,6 @@ geepounds	geepound	NNS
 gees	gee	NNS,VBZ
 geese	geese	NN
 geese	goose	NNS
-geeses	geese	NNS
 geest	geest	NN
 geests	geest	NNS
 geezer	geezer	NN
@@ -140315,7 +140265,6 @@ generalnesses	generalness	NNS
 generals	general	NNS
 generalship	generalship	NN
 generalships	generalship	NNS
-generas	genera	NNS
 generate	generate	VB,VBP
 generated	generate	VBD,VBN
 generated	generated	VB,VBP
@@ -140386,7 +140335,6 @@ genie	genie	NN
 genies	genie	NNS
 genii	genii	NN
 genii	genius	NNS
-geniis	genii	NNS
 genip	genip	NN
 genipap	genipap	NN
 genipaps	genipap	NNS
@@ -142931,7 +142879,7 @@ goer	goer	JJR,NN
 goers	goer	NNS
 goes	go	VBZ
 goesed	goes	VBD,VBN
-goeses	goes	NNS,VBZ
+goeses	goes	VBZ
 goesing	goes	VBG
 goethite	goethite	NN
 goethites	goethite	NNS
@@ -146489,7 +146437,6 @@ gymnasiarch	gymnasiarch	NN
 gymnasiarches	gymnasiarch	NNS
 gymnasiarchies	gymnasiarchy	NNS
 gymnasiarchy	gymnasiarchy	NN
-gymnasias	gymnasia	NNS
 gymnasiast	gymnasiast	NN
 gymnasiasts	gymnasiast	NNS
 gymnasium	gymnasium	NN
@@ -148243,7 +148190,6 @@ halveds	halved	VBZ
 halves	half	NNS
 halves	halve	VBZ
 halves	halves	NN
-halveses	halves	NNS
 halving	halve	VBG
 halving	halving	VB,VBP
 halvinged	halving	VBD,VBN
@@ -150550,7 +150496,6 @@ helically	helically	RB
 heliced	heliced	JJ
 helices	helices	NN
 helices	helix	NNS
-heliceses	helices	NNS
 helichrysum	helichrysum	NN
 helichrysums	helichrysum	NNS
 helicline	helicline	NN
@@ -154068,7 +154013,6 @@ hootingly	hootingly	RB
 hoots	hoot	NNS,VBZ
 hooves	hoof	NNS
 hooves	hooves	NN
-hooveses	hooves	NNS
 hop	hop	NN,VB,VBP
 hop-o'-my-thumb	hop-o'-my-thumb	NN
 hop-o'-my-thumbs	hop-o'-my-thumb	NNS
@@ -157427,7 +157371,6 @@ hypochondria	hypochondrium	NNS
 hypochondriac	hypochondriac	JJ,NN
 hypochondriacally	hypochondriacally	RB
 hypochondriacs	hypochondriac	NNS
-hypochondrias	hypochondria	NNS
 hypochondriasis	hypochondriasis	NN
 hypochondriasises	hypochondriasis	NNS
 hypochondrium	hypochondrium	NN
@@ -161919,7 +161862,6 @@ incubus	incubus	NN
 incudate	incudate	JJ
 incudes	incudes	NN
 incudes	incus	NNS
-incudeses	incudes	NNS
 inculcate	inculcate	VB,VBP
 inculcated	inculcate	VBD,VBN
 inculcated	inculcated	VB,VBP
@@ -162303,7 +162245,6 @@ indicators	indicator	NNS
 indicatory	indicatory	JJ
 indices	index	NNS
 indices	indices	NN
-indiceses	indices	NNS
 indicia	indicia	NNS
 indicial	indicial	JJ
 indicially	indicially	RB
@@ -169525,7 +169466,6 @@ iridescence	iridescence	NN
 iridescences	iridescence	NNS
 iridescent	iridescent	JJ
 iridescently	iridescently	RB
-irideses	irides	NNS
 iridic	iridic	JJ
 iridium	iridium	NN
 iridiums	iridium	NNS
@@ -171727,7 +171667,6 @@ jinks	jinks	NNS
 jinn	jinn	NN
 jinn	jinni	NNS
 jinni	jinni	NN
-jinns	jinn	NNS
 jinrikisha	jinrikisha	NN
 jinrikishas	jinrikisha	NNS
 jins	jin	NNS
@@ -172559,7 +172498,6 @@ juramentados	juramentado	NNS
 juramentados	juramentados	NNS
 jurant	jurant	JJ,NN
 jurants	jurant	NNS
-juras	jura	NNS
 jurat	jurat	NN
 juration	juration	NN
 jurations	juration	NNS
@@ -174676,7 +174614,6 @@ knitwear	knitwear	NN
 knitwears	knitwear	NNS
 knives	knife	NNS
 knives	knives	NN
-kniveses	knives	NNS
 knob	knob	NN,VB,VBP
 knobbed	knob	VBD,VBN
 knobbed	knobbed	VB,VBP
@@ -175357,7 +175294,6 @@ labializinging	labializing	VBG
 labializings	labializing	VBZ
 labially	labially	RB
 labials	labial	NNS
-labias	labia	NNS
 labiate	labiate	JJ,NN
 labiates	labiate	NNS
 labile	labile	JJ
@@ -175733,7 +175669,6 @@ ladies'-tobaccos	ladies'-tobacco	NNS
 ladies'-tobaccos	ladies'-tobaccos	NNS
 ladies-in-waiting	ladies-in-waiting	NN,NNS
 ladies-in-waiting	lady-in-waiting	NNS
-ladies-in-waitings	ladies-in-waiting	NNS
 ladies-of-the-night	ladies-of-the-night	NNS
 ladies-tresses	ladies-tresses	NN
 ladies-tresseses	ladies-tresses	NNS
@@ -176945,7 +176880,6 @@ lati	lat	NNS
 lati	lati	NN
 latices	latex	NNS
 latices	latices	NN
-laticeses	latices	NNS
 laticiferous	laticiferous	JJ
 latifundia	latifundia	NNS
 latifundia	latifundium	NNS
@@ -176954,7 +176888,6 @@ latimeria	latimeria	NN
 latimerias	latimeria	NNS
 latino	latino	NN
 latinos	latino	NNS
-latis	lati	NNS
 latish	latish	JJ
 latitude	latitude	NN
 latitudes	latitude	NNS
@@ -177602,7 +177535,6 @@ leavens	leaven	NNS,VBZ
 leaver	leaver	NN
 leavers	leaver	NNS
 leaves	leave	VBZ
-leaveses	leaves	NNS
 leaving	leave	VBG
 leavinged	leaving	VBD,VBN
 leavinging	leaving	VBG
@@ -177866,7 +177798,6 @@ legerity	legerity	NN
 legers	leger	NNS
 leges	leges	NN
 leges	lex	NNS
-legeses	leges	NNS
 legged	leg	VBD,VBN
 legged	legged	JJ
 leggier	leggier	JJ
@@ -178035,7 +177966,6 @@ leiomyomas	leiomyoma	NNS
 leiomyomas	leiomyomas	NNS
 leiomyomata	leiomyomata	NNS
 leiomyomatous	leiomyomatous	JJ
-leis	lei	NNS
 leis	leis	NNS
 leishmania	leishmania	NN
 leishmanial	leishmanial	JJ
@@ -178954,7 +178884,6 @@ licentious	licentious	JJ
 licentiously	licentiously	RB
 licentiousness	licentiousness	NN
 licentiousnesses	licentiousness	NNS
-lices	lice	NNS
 licet	licet	NN
 licets	licet	NNS
 lich	lich	NN
@@ -180355,7 +180284,6 @@ liturgist	liturgist	NN
 liturgistic	liturgistic	JJ
 liturgists	liturgist	NNS
 liturgy	liturgy	NN
-litus	litu	NNS
 lituus	lituus	NN
 lituuses	lituus	NNS
 livabilities	livability	NNS
@@ -180426,7 +180354,6 @@ liverymans	liveryman	NNS
 liverymen	liverymen	NNS
 lives	life	NNS
 lives	live	VBZ
-liveses	lives	NNS
 livest	livest	JJ
 livestock	livestock	NN
 livestocks	livestock	NNS
@@ -180566,7 +180493,6 @@ loathsomeness	loathsomeness	NN
 loathsomenesses	loathsomeness	NNS
 loaves	loaf	NNS
 loaves	loaves	NN
-loaveses	loaves	NNS
 lob	lob	NN,VB,VBP
 lobar	lobar	JJ
 lobate	lobate	JJ
@@ -180730,7 +180656,6 @@ lochus	lochus	NN
 lochuses	lochus	NNS
 loci	loci	NN
 loci	locus	NNS
-locis	loci	NNS
 lock	lock	NN,VB,VBP
 lockable	lockable	JJ
 lockage	lockage	NN
@@ -180918,7 +180843,6 @@ loggings	logging	NNS
 loggish	loggish	JJ
 logia	logia	NN
 logia	logion	NNS
-logias	logia	NNS
 logic	logic	NN
 logical	logical	JJ
 logicalities	logicality	NNS
@@ -183599,7 +183523,6 @@ maksoorah	maksoorah	NN
 maksoorahs	maksoorah	NNS
 makuta	likuta	NNS
 makuta	makuta	NN
-makutas	makuta	NNS
 malabsorption	malabsorption	NN
 malabsorptions	malabsorption	NNS
 malacca	malacca	NN
@@ -185610,7 +185533,6 @@ matriarchy	matriarchy	NN
 matric	matric	NN
 matrices	matrices	NN
 matrices	matrix	NNS
-matriceses	matrices	NNS
 matricide	matricide	NN
 matricides	matricide	NNS
 matrics	matric	NNS
@@ -185828,7 +185750,6 @@ maximal	maximal	JJ
 maximalist	maximalist	NN
 maximalists	maximalist	NNS
 maximally	maximally	RB
-maximas	maxima	NNS
 maximation	maximation	NN
 maximations	maximation	NNS
 maximin	maximin	NN
@@ -186908,7 +186829,6 @@ menoschesis	menoschesis	NN
 menoschesises	menoschesis	NNS
 menostaxis	menostaxis	NN
 menostaxises	menostaxis	NNS
-mens	men	NNS
 mensal	mensal	JJ
 mense	mense	NN,VB,VBP
 mensed	mense	VBD,VBN
@@ -186920,7 +186840,6 @@ menseful	menseful	JJ
 menseless	menseless	JJ
 menservants	manservant	NNS
 menservants	menservants	NN,NNS
-menservantses	menservants	NNS
 menses	mense	NNS,VBZ
 menses	menses	NN
 menseses	menses	NNS
@@ -187264,10 +187183,8 @@ mescalines	mescaline	NNS
 mescals	mescal	NNS
 mesdames	madame	NNS
 mesdames	mesdames	NN
-mesdameses	mesdames	NNS
 mesdemoiselles	mademoiselle	NNS
 mesdemoiselles	mesdemoiselles	NN
-mesdemoiselleses	mesdemoiselles	NNS
 meseems	meseems	VB,VBP
 meseemsed	meseems	VBD,VBN
 meseemses	meseems	VBZ
@@ -187456,7 +187373,6 @@ messiest	messiest	JJ
 messiest	messy	JJS
 messieurs	messieurs	NN
 messieurs	monsieur	NNS
-messieurses	messieurs	NNS
 messily	messily	RB
 messin	messin	NN
 messiness	messiness	NN
@@ -188184,7 +188100,6 @@ micellar	micellar	JJ
 micellarly	micellarly	RB
 micelle	micelle	NN
 micelles	micelle	NNS
-mices	mice	NNS
 miche	miche	VB,VBP
 miched	miche	VBD,VBN
 miched	miched	VB,VBP
@@ -189333,7 +189248,6 @@ minimal	minimal	JJ
 minimalist	minimalist	NN
 minimalists	minimalist	NNS
 minimally	minimally	RB
-minimas	minima	NNS
 minimax	minimax	NN
 minimaxes	minimax	NNS
 minimi	minimi	NNS
@@ -192443,7 +192357,6 @@ monadelphous	monadelphous	JJ
 monades	monad	NNS
 monades	monades	NN
 monades	monas	NNS
-monadeses	monades	NNS
 monadically	monadically	RB
 monadism	monadism	NN
 monadisms	monadism	NNS
@@ -208666,7 +208579,6 @@ nuclei	nuclei	NN
 nuclei	nucleus	NNS
 nuclein	nuclein	NN
 nucleins	nuclein	NNS
-nucleis	nuclei	NNS
 nucleli	nucleli	NNS
 nucleolar	nucleolar	JJ
 nucleolated	nucleolated	JJ
@@ -211459,7 +211371,6 @@ orarion	orarion	NN
 orarions	orarion	NNS
 orarium	orarium	NN
 orariums	orarium	NNS
-oras	ora	NNS
 orate	orate	VB,VBP
 orated	orate	VBD,VBN
 orated	orated	VB,VBP
@@ -212212,7 +212123,6 @@ osprey	osprey	NN
 ospreys	osprey	NNS
 ossa	os	NNS
 ossa	ossa	NN
-ossas	ossa	NNS
 ossein	ossein	NN
 osseins	ossein	NNS
 osselet	osselet	NN
@@ -216290,7 +216200,6 @@ ovaritises	ovaritis	NNS
 ovarium	ovarium	NN
 ovariums	ovarium	NNS
 ovary	ovary	NN
-ovas	ova	NNS
 ovate	ovate	JJ
 ovation	ovation	NN
 ovational	ovational	JJ
@@ -222535,7 +222444,6 @@ oxcart	oxcart	NN
 oxcarts	oxcart	NNS
 oxen	ox	NNS
 oxen	oxen	NN
-oxens	oxen	NNS
 oxeye	oxeye	NN
 oxeyes	oxeye	NNS
 oxford	oxford	NN
@@ -223676,7 +223584,6 @@ palpebrates	palpebrate	VBZ
 palpebrating	palpebrate	VBG
 palpi	palpi	NN
 palpi	palpus	NNS
-palpis	palpi	NNS
 palpitant	palpitant	JJ
 palpitate	palpitate	VB,VBP
 palpitated	palpitate	VBD,VBN
@@ -225947,7 +225854,6 @@ patois	patois	NN
 patoises	patois	NNS
 patresfamilias	paterfamilias	NNS
 patresfamilias	patresfamilias	NN
-patresfamiliases	patresfamilias	NNS
 patrial	patrial	NN
 patrials	patrial	NNS
 patriarch	patriarch	NN
@@ -226484,7 +226390,6 @@ pease	pease	NN
 peasecod	peasecod	NN
 peasecods	peasecod	NNS
 peaselike	peaselike	JJ
-peases	pease	NNS
 peashooter	peashooter	NN
 peashooters	peashooter	NNS
 peasouper	peasouper	NN
@@ -227137,7 +227042,6 @@ pence	penny	NNS
 pencel	pencel	NN
 penceless	penceless	JJ
 pencels	pencel	NNS
-pences	pence	NNS
 penchant	penchant	NN
 penchants	penchant	NNS
 pencil	pencil	NN,VB,VBP
@@ -228175,7 +228079,6 @@ perioecic	perioecic	JJ
 perioecid	perioecid	JJ
 perionychia	perionychia	NN
 perionychia	perionychium	NNS
-perionychias	perionychia	NNS
 perionychium	perionychium	NN
 periostea	periosteum	NNS
 periosteal	periosteal	JJ
@@ -229283,7 +229186,6 @@ phalangers	phalanger	NNS
 phalanges	phalange	NNS
 phalanges	phalanges	NN,NNS
 phalanges	phalanx	NNS
-phalangeses	phalanges	NNS
 phalansterian	phalansterian	JJ,NN
 phalansterians	phalansterian	NNS
 phalansteries	phalansteries	NNS
@@ -229503,7 +229405,6 @@ phenomenalizinged	phenomenalizing	VBD,VBN
 phenomenalizinging	phenomenalizing	VBG
 phenomenalizings	phenomenalizing	VBZ
 phenomenally	phenomenally	RB
-phenomenas	phenomena	NNS
 phenomenize	phenomenize	JJ,VB,VBP
 phenomenized	phenomenize	VBD,VBN
 phenomenizes	phenomenize	VBZ
@@ -230556,7 +230457,6 @@ phylactic	phylactic	JJ
 phylae	phylae	NNS
 phylae	phyle	NNS
 phylar	phylar	JJ
-phylas	phyla	NNS
 phyle	phyle	NN
 phyletic	phyletic	JJ
 phyletically	phyletically	RB
@@ -247780,7 +247680,6 @@ propyl	propyl	NN
 propyla	propylon	NNS
 propylaea	propylaea	NN
 propylaea	propylaeum	NNS
-propylaeas	propylaea	NNS
 propylaeum	propylaeum	NN
 propylalaea	propylalaea	NNS
 propylene	propylene	NN
@@ -249589,7 +249488,6 @@ puberulent	puberulent	JJ
 pubes	pubes	NN
 pubes	pubis	NNS
 pubescent	pubescent	JJ
-pubeses	pubes	NNS
 pubic	pubic	JJ
 pubis	pubis	NN
 publ	publ	NN
@@ -249789,7 +249687,6 @@ pulik	pulik	NNS
 puling	pule	VBG
 puling	puling	JJ
 pulingly	pulingly	RB
-pulis	puli	NNS
 pulka	pulka	NN
 pulkas	pulka	NNS
 pull	pull	NN,VB,VBP
@@ -251255,7 +251152,6 @@ quant	quant	NN,VB,VBP
 quanta	quanta	NN
 quanta	quantum	NNS
 quantal	quantal	JJ
-quantas	quanta	NNS
 quanted	quant	VBD,VBN
 quantic	quantic	NN
 quantics	quantic	NNS
@@ -253404,7 +253300,6 @@ radicel	radicel	NN
 radicels	radicel	NNS
 radices	radices	NN
 radices	radix	NNS
-radiceses	radices	NNS
 radicle	radicle	NN
 radicles	radicle	NNS
 radiculitis	radiculitis	NN
@@ -253412,7 +253307,6 @@ radiculitises	radiculitis	NNS
 radiculose	radiculose	JJ
 radii	radii	NN
 radii	radius	NNS
-radiis	radii	NNS
 radio	radio	NN,VB,VBP
 radioactinium	radioactinium	NN
 radioactiniums	radioactinium	NNS
@@ -253942,7 +253836,6 @@ ramifying	ramifying	VB,VBP
 ramifyinged	ramifying	VBD,VBN
 ramifyinging	ramifying	VBG
 ramifyings	ramifying	VBZ
-ramis	rami	NNS
 ramjet	ramjet	NN
 ramjets	ramjet	NNS
 ramlike	ramlike	JJ
@@ -258066,7 +257959,6 @@ rectangularity	rectangularity	NN
 rectangularly	rectangularly	RB
 rectangularness	rectangularness	NN
 rectangularnesses	rectangularness	NNS
-rectas	recta	NNS
 rectectomies	rectectomies	NNS
 rectectomies	rectectomy	NNS
 rectectomy	rectectomy	NN
@@ -258089,7 +257981,6 @@ rectifyinged	rectifying	VBD,VBN
 rectifyinging	rectifying	VBG
 rectifyings	rectifying	VBZ
 rectilinear	rectilinear	JJ
-rectis	recti	NNS
 rectitude	rectitude	NN
 rectitudes	rectitude	NNS
 recto	recto	NN
@@ -262309,7 +262200,6 @@ reirrigation	reirrigation	NN
 reirrigations	reirrigation	NNS
 reis	real	NNS
 reis	reis	NN
-reises	reis	NNS
 reisolate	reisolate	VB,VBP
 reisolated	reisolate	VBD,VBN
 reisolated	reisolated	VB,VBP
@@ -271060,7 +270950,6 @@ rosters	roster	NNS,VBZ
 rostra	rostra	NN
 rostra	rostrum	NNS
 rostral	rostral	JJ
-rostras	rostra	NNS
 rostrocarinate	rostrocarinate	NN
 rostrocarinates	rostrocarinate	NNS
 rostrum	rostrum	NN
@@ -274489,7 +274378,6 @@ scarting	scart	VBG
 scarts	scart	VBZ
 scarves	scarf	NNS
 scarves	scarves	NN
-scarveses	scarves	NNS
 scary	scary	JJ
 scat	scat	NN,VB,VBP
 scathe	scathe	NN,VB,VBP
@@ -276062,7 +275950,6 @@ scuta	scuta	NN
 scuta	scutum	NNS
 scutage	scutage	NN
 scutages	scutage	NNS
-scutas	scuta	NNS
 scutate	scutate	JJ
 scutch	scutch	NN,VB,VBP
 scutched	scutch	VBD,VBN
@@ -278598,7 +278485,6 @@ selvages	selvage	NNS
 selvas	selva	NNS
 selves	self	NNS
 selves	selves	NN
-selveses	selves	NNS
 sem	sem	NN
 semainier	semainier	NN
 semainiers	semainier	NNS
@@ -279947,7 +279833,6 @@ septaria	septarium	NNS
 septarian	septarian	JJ
 septariate	septariate	JJ
 septarium	septarium	NN
-septas	septa	NNS
 septate	septate	JJ
 septavalent	septavalent	JJ
 septectomies	septectomies	NNS
@@ -280124,10 +280009,8 @@ seraphicalness	seraphicalness	NN
 seraphicalnesses	seraphicalness	NNS
 seraphim	seraph	NNS
 seraphim	seraphim	NN
-seraphims	seraphim	NNS
 seraphlike	seraphlike	JJ
 seraphs	seraphs	NNS
-seras	sera	NNS
 serdab	serdab	NN
 serdabs	serdab	NNS
 sere	sere	JJ,NN,VB,VBP
@@ -281396,7 +281279,6 @@ sheaved	sheave	VBD,VBN
 sheaves	sheaf	NNS
 sheaves	sheave	NNS,VBZ
 sheaves	sheaves	NN
-sheaveses	sheaves	NNS
 sheaving	sheave	VBG
 shebang	shebang	NN
 shebangs	shebang	NNS
@@ -281564,7 +281446,6 @@ shelvers	shelver	NNS
 shelves	shelf	NNS
 shelves	shelve	VBZ
 shelves	shelves	NN
-shelveses	shelves	NNS
 shelving	shelve	VBG
 shelving	shelving	NN
 shelvings	shelving	NNS
@@ -288115,7 +287996,6 @@ sorgos	sorgos	NNS
 sori	sori	NN
 sori	sorus	NNS
 soricine	soricine	JJ
-soris	sori	NNS
 sorites	sorites	NN
 soriteses	sorites	NNS
 soritic	soritic	JJ
@@ -289038,7 +288918,6 @@ spectrality	spectrality	NN
 spectrally	spectrally	RB
 spectralness	spectralness	NN
 spectralnesses	spectralness	NNS
-spectras	spectra	NNS
 spectre	spectre	NN
 spectres	spectre	NNS
 spectrobolometer	spectrobolometer	NN
@@ -289485,7 +289364,6 @@ spics	spic	NNS
 spicula	spicula	NN
 spicula	spiculum	NNS
 spiculae	spiculae	NNS
-spiculas	spicula	NNS
 spiculate	spiculate	JJ
 spicule	spicule	NN
 spicules	spicule	NNS
@@ -291408,7 +291286,6 @@ stadholdership	stadholdership	NN
 stadholderships	stadholdership	NNS
 stadia	stadia	NN
 stadia	stadium	NNS
-stadias	stadia	NNS
 stadimeter	stadimeter	NN
 stadimeters	stadimeter	NNS
 stadiometer	stadiometer	NN
@@ -291658,7 +291535,6 @@ stamin	stamin	NN
 stamina	stamen	NNS
 stamina	stamina	NN
 staminal	staminal	JJ
-staminas	stamina	NNS
 staminate	staminate	JJ
 stamindia	stamindia	NNS
 staminiferous	staminiferous	JJ
@@ -293149,7 +293025,6 @@ stimulator	stimulator	NN
 stimulators	stimulator	NNS
 stimuli	stimuli	NN
 stimuli	stimulus	NNS
-stimulis	stimuli	NNS
 stimulus	stimulus	NN
 stimy	stimy	NN
 stimying	stimying	NNS
@@ -293499,7 +293374,6 @@ stomacks	stomack	NNS
 stomata	stoma	NNS
 stomata	stomata	NN
 stomatal	stomatal	JJ
-stomatas	stomata	NNS
 stomate	stomate	NN
 stomates	stomate	NNS
 stomatic	stomatic	JJ
@@ -294057,7 +293931,6 @@ stratagemical	stratagemical	JJ
 stratagemically	stratagemically	RB
 stratagems	stratagem	NNS
 stratal	stratal	JJ
-stratas	strata	NNS
 strategi	strategi	NNS
 strategic	strategic	JJ
 strategics	strategics	NN
@@ -302876,7 +302749,6 @@ syllabifying	syllabifying	VB,VBP
 syllabifyinged	syllabifying	VBD,VBN
 syllabifyinging	syllabifying	VBG
 syllabifyings	syllabifying	VBZ
-syllabis	syllabi	NNS
 syllabise	syllabise	VB,VBP
 syllabised	syllabise	VBD,VBN
 syllabised	syllabised	VB,VBP
@@ -305613,7 +305485,6 @@ teethings	teething	NNS,VBZ
 teethless	teethless	JJ
 teethridge	teethridge	NN
 teethridges	teethridge	NNS
-teeths	teeth	NNS
 teetotal	teetotal	JJ
 teetotaler	teetotaler	JJR,NN
 teetotalers	teetotaler	NNS
@@ -306750,7 +306621,6 @@ tester	tester	JJR,NN
 testers	tester	NNS
 testes	testes	NN,VBD,VBN
 testes	testis	NNS
-testeses	testes	NNS
 testicle	testicle	NN
 testicles	testicle	NNS
 testiculate	testiculate	JJ
@@ -310337,7 +310207,6 @@ toric	toric	JJ
 torii	torii	NN
 toriis	torii	NNS
 toring	tore	VBG
-toris	tori	NNS
 torment	torment	NN,VB,VBP
 tormented	torment	VBD,VBN
 tormentil	tormentil	NN
@@ -310421,7 +310290,6 @@ torsibilities	torsibility	NNS
 torsibility	torsibility	NN
 torsion	torsion	NN
 torsions	torsion	NNS
-torsis	torsi	NNS
 torsk	torsk	NN
 torsks	torsk	NNS
 torso	torso	NN
@@ -314938,7 +314806,6 @@ turtlets	turtlet	NNS
 turtling	turtle	VBG
 turves	turf	NNS
 turves	turves	NN
-turveses	turves	NNS
 tus	tu	NNS
 tusche	tusche	NN
 tusches	tusche	NNS
@@ -335585,7 +335452,6 @@ vacillatory	vacillatory	JJ
 vacs	vac	NNS
 vacua	vacua	NN
 vacua	vacuum	NNS
-vacuas	vacua	NNS
 vacuities	vacuities	NNS
 vacuities	vacuity	NNS
 vacuity	vacuity	NN
@@ -336501,7 +336367,6 @@ velarizing	velarizing	VB,VBP
 velarizinged	velarizing	VBD,VBN
 velarizinging	velarizing	VBG
 velarizings	velarizing	VBZ
-velas	vela	NNS
 velate	velate	JJ
 velated	velated	VB,VBP
 velateded	velated	VBD,VBN
@@ -337182,7 +337047,6 @@ vertically	vertically	RB
 verticals	vertical	NNS
 vertices	vertex	NNS
 vertices	vertices	NN
-verticeses	vertices	NNS
 verticil	verticil	NN
 verticillaster	verticillaster	NN
 verticillasters	verticillaster	NNS
@@ -338532,7 +338396,6 @@ vocatives	vocative	NNS
 vocats	vocat	NNS
 voces	voces	NN
 voces	vox	NNS
-voceses	voces	NNS
 vociferance	vociferance	NN
 vociferances	vociferance	NNS
 vociferant	vociferant	JJ,NN
@@ -338811,7 +338674,6 @@ vorticellae	vorticella	NNS
 vorticellae	vorticellae	NNS
 vortices	vortex	NNS
 vortices	vortices	NN
-vorticeses	vortices	NNS
 vorticism	vorticism	NN
 vorticisms	vorticism	NNS
 vorticities	vorticities	NNS
@@ -343662,7 +343524,6 @@ wiverns	wivern	NNS
 wives	wife	NNS
 wives	wive	VBZ
 wives	wives	NN
-wiveses	wives	NNS
 wiving	wive	VBG
 wiving	wiving	VB,VBP
 wivinged	wiving	VBD,VBN
@@ -343791,7 +343652,6 @@ wolverines	wolverine	NNS
 wolvers	wolver	NNS
 wolves	wolf	NNS
 wolves	wolves	NN
-wolveses	wolves	NNS
 woman	woman	NN
 woman-hater	woman-hater	NN
 woman-haters	woman-hater	NNS
@@ -345838,7 +345698,6 @@ zoaeae	zoaea	NNS
 zoaeae	zoea	NNS
 zoanthropies	zoanthropy	NNS
 zoanthropy	zoanthropy	NN
-zoas	zoa	NNS
 zodiac	zodiac	NN
 zodiacal	zodiacal	JJ
 zodiacs	zodiac	NNS

@@ -24,6 +24,9 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
 | `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is* |
 | `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many* |
+| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw* |
+| `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest* |
+| `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |
 | `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is* |
 | `compound-subject-verb` | grammar | warning | no | variants | *the cat and the dog is* → *are*; *my brother and I goes* → *go* |
 | `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went* |

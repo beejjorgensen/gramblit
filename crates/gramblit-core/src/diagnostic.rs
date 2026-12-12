@@ -185,6 +185,14 @@ pub(crate) fn sort_and_dedup(diags: &mut Vec<Diagnostic>) {
             kept.push(d);
         }
     }
+    // A misspelling that another rule also reports, on the same span, is left to that
+    // rule: it knows what the word is ("runned" is an irregular verb, not a typo).
+    let named: std::collections::HashSet<Span> = kept
+        .iter()
+        .filter(|d| d.rule != "spelling")
+        .map(|d| d.span)
+        .collect();
+    kept.retain(|d| d.rule != "spelling" || !named.contains(&d.span));
     *diags = kept;
 }
 
@@ -251,6 +259,21 @@ mod tests {
         ];
         sort_and_dedup(&mut d);
         assert_eq!(keys(&d), [(0, "a"), (0, "c")]);
+    }
+
+    #[test]
+    fn spelling_yields_to_another_rule_on_the_same_span() {
+        let mut d = vec![
+            diag(0, 6, "spelling", Severity::Error, &["rained"]),
+            diag(0, 6, "irregular-forms", Severity::Warning, &["ran"]),
+            diag(8, 12, "spelling", Severity::Error, &["the"]),
+            diag(8, 13, "other", Severity::Error, &["x"]),
+        ];
+        sort_and_dedup(&mut d);
+        assert_eq!(
+            keys(&d),
+            [(0, "irregular-forms"), (8, "spelling"), (8, "other")]
+        );
     }
 
     #[test]

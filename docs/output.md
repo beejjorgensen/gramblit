@@ -91,6 +91,7 @@ Adding fields doesn't change the version, so consumers must ignore fields they d
 * Within a file, diagnostics are sorted by `start`, then by `end`, then by severity (most severe first), then by rule id.
 * If two diagnostics have the **same span and the same first suggestion**, only the more severe one is kept.
   If they're equally severe, the one whose rule id sorts first is kept.
+* A `spelling` diagnostic is dropped when another rule reports the same span, since that rule knows what the word is (*runned* is an irregular verb, not a typo).
 * Diagnostics that overlap but aren't identical are all reported.
 
 ## Diff output (`--diff`)
