@@ -222,3 +222,11 @@ This refines the 2026-12-10 entry on splitting before lowercase words, which sti
 Why: every dialogue attribution after a quoted question or exclamation was flagged by `sentence-capital`.
 A `."` before a lowercase word still splits, because dialogue puts a comma there.
 Docs: text-model.md (sentences and tokens).
+
+## 2026-12-13: Relative pronouns open a clause
+
+Decision: `clause_start` also holds after *which*, *who*, and *whom*.
+This adds to the 2026-12-12 openers list; prepositions such as *since* and *after* are still left out.
+Why: *The old house, which nobody have lived in* went unchecked, because the relative clause's subject wasn't a clause start.
+A verb right after the pronoun (*who runs*) is guarded by antipatterns in the rules that look for bare subjects.
+Docs: rule-patterns.md (token patterns).

@@ -345,6 +345,7 @@ mod tests {
         let starts = |s: &str| spans(&pattern(r#"[{ clause_start = true }]"#), &toks(s));
         assert_eq!(starts("We left ; they stayed"), [0..1, 3..4]);
         assert_eq!(starts("I know that dogs bark"), [0..1, 3..4]);
+        assert_eq!(starts("the house , which nobody saw"), [0..1, 3..4, 4..5]);
         assert_eq!(starts("small , but/CC the dogs bark"), [0..1, 3..4]);
         assert_eq!(
             starts("we/PRP like/VBP cats , dogs , and birds but fish"),

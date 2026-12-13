@@ -147,8 +147,9 @@ impl Tokens {
 /// Words after which a clause starts.
 /// Not *since, after, before, until, as*: they're also prepositions, and English inverts after
 /// them (*After the meal are speeches*).
-const CLAUSE_OPENERS: [&str; 10] = [
-    "because", "although", "though", "when", "whenever", "while", "whereas", "if", "unless", "that",
+const CLAUSE_OPENERS: [&str; 13] = [
+    "because", "although", "though", "when", "whenever", "while", "whereas", "if", "unless",
+    "that", "which", "who", "whom",
 ];
 
 /// Coordinators that start a clause after a comma. Not *and*/*or*, which end lists
