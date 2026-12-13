@@ -345,13 +345,24 @@ mod tests {
         let starts = |s: &str| spans(&pattern(r#"[{ clause_start = true }]"#), &toks(s));
         assert_eq!(starts("We left ; they stayed"), [0..1, 3..4]);
         assert_eq!(starts("I know that dogs bark"), [0..1, 3..4]);
-        assert_eq!(starts("small , but the dogs bark"), [0..1, 3..4]);
+        assert_eq!(starts("small , but/CC the dogs bark"), [0..1, 3..4]);
         assert_eq!(
-            starts("cats , dogs , and birds but fish"),
+            starts("we/PRP like/VBP cats , dogs , and birds but fish"),
             [0..1],
             "not after a comma and \"and\", nor after \"but\" without a comma"
         );
         assert_eq!(starts("After the meal"), [0..1], "not after a preposition");
+        assert_eq!(
+            starts("Yesterday , the dogs ran/VBD , and so"),
+            [0..1, 2..3],
+            "after an introductory phrase with no finite verb, but not after the clause's verb"
+        );
+        assert_eq!(
+            starts("Tired/VBD,VBN,JJ , the dogs"),
+            [0..1, 2..3],
+            "a past that may be a participle isn't finite"
+        );
+        assert_eq!(starts("In the end/NN,VBP , the dogs"), [0..1]);
         let t = toks("It was good");
         assert_eq!(spans(&pattern(r#"[{ sentence_end = true }]"#), &t), [2..3]);
     }

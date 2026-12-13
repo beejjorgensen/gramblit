@@ -201,3 +201,10 @@ Why: agreement rules repeated each variant once per verb form (*is, was, isn't, 
 Every new subject shape, such as a noun followed by a prepositional phrase, would have had to be copied that many times.
 The rewrite left the golden output unchanged.
 Docs: rule-patterns.md (token patterns, transforms).
+
+## 2026-12-13: `clause_start` after an introductory phrase
+
+Decision: a word after a comma is also a clause start when nothing since the clause began could be a finite verb, and the word isn't a coordinator.
+Why: *Yesterday, the students was late* went unchecked, because agreement rules only look at clause starts.
+Treating an ambiguous word (*end* in *In the end,*) as a verb only costs a miss, never a false alarm.
+Docs: rule-patterns.md (token patterns).

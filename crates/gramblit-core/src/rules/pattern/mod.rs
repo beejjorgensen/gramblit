@@ -156,20 +156,42 @@ const CLAUSE_OPENERS: [&str; 10] = [
 const CLAUSE_COORDINATORS: [&str; 3] = ["but", "yet", "so"];
 
 /// Sets `clause_start` on the first word, and on each word after `;`, `:`, a word in
-/// [`CLAUSE_OPENERS`], or a comma plus a word in [`CLAUSE_COORDINATORS`].
+/// [`CLAUSE_OPENERS`], a comma plus a word in [`CLAUSE_COORDINATORS`], or a comma ending an
+/// introductory phrase: one with no finite verb since the clause started (*Yesterday, the
+/// students*).
 pub(crate) fn mark_clause_starts(items: &mut [TokenView]) {
+    let mut finite_seen = false;
     for i in 0..items.len() {
         let prev = |k: usize| i.checked_sub(k).map(|j| items[j].lower.as_str());
         let opens = match prev(1) {
             None => false,
             Some(";" | ":") => true,
+            // Not on a coordinator: in "small, but the dogs", the clause starts after "but".
+            Some(",") => !finite_seen && !items[i].tags.iter().any(|t| t == "CC"),
             Some(w) if CLAUSE_OPENERS.contains(&w) => true,
             Some(w) => CLAUSE_COORDINATORS.contains(&w) && prev(2) == Some(","),
         };
         let t = &mut items[i];
         t.clause_start =
             t.first_word || (opens && matches!(t.kind, TokenKind::Word | TokenKind::Number { .. }));
+        if t.clause_start {
+            finite_seen = false;
+        }
+        finite_seen |= is_finite_verb(t);
     }
+}
+
+/// Whether `t` may be a finite verb: a present, past, or modal tag, alone or in a contraction
+/// (*isn't*, *it's*). A past that may be a participle (*tired*) doesn't count.
+fn is_finite_verb(t: &TokenView) -> bool {
+    let participle = t.tags.iter().any(|tag| tag == "VBN");
+    t.tags.iter().any(|tag| {
+        tag.split('+').any(|part| match part {
+            "VBZ" | "VBP" | "MD" => true,
+            "VBD" => !participle,
+            _ => false,
+        })
+    })
 }
 
 /// Curly quotes count as straight ones when matching.
