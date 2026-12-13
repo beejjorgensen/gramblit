@@ -38,7 +38,20 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] b. Broader existing rules: a pronoun subject starting a new clause after a comma; *it's*/*its*, possessive + adverb, *there* + noun, *too ADJ to*, gerund subjects, *peoples*
   - [x] c. New rules: `despite-of`, `compound-verb`, `if-would-have`, `resumptive-pronoun`, `unclosed-relative-clause`, `dangling-modifier`, `comma-splice`, `missing-final-period`
   - [x] d. Spelling suggestions try regular-inflection repairs first (*technologys* → *technologies*)
+- [x] 17. Rule coverage, round 3: generated error and clean sentences
+  - [x] a. 95 new `errors.txt` lines and 190 new `clean.txt` sentences; two false positives fixed (subjunctive *were*, *All he did was complain*)
+  - [x] b. Pattern language: `verb_number` key, `singular_verb`/`plural_verb` transforms; agreement rules go from 40 variants to 10 ([rule-patterns.md](rule-patterns.md#token-patterns))
+  - [x] c. `clause_start` after an introductory phrase and comma (*Yesterday, the students was*)
+  - [x] d. Agreement: prepositional phrases after the head noun, subject relatives, inverted questions, *one of my friend*, *There's three*, *Us students*
+  - [x] e. Disambiguation: a verb after a clause-initial subject pronoun; lexicon past readings for zero-past and prefixed verbs (*cost*, *overcome*)
+  - [x] f. `verb-form`: *be* + plain verb (*I am agree*)
+  - [x] g. Confusables: *a hour*, *an university*, *You're car*, *There going*, *to many*, *can't hardly*, *the most easiest*, *invited my wife and I*; new rule `apostrophe-plural`; spelling yields before duplicates are dropped
 
 ## Open to-dos
 
 * *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so there's no rule yet.
+* Compound noun subjects without a second determiner (*My brother and sister is*): *my friend and colleague is* names one person, so number can't be told from tags.
+* Agreement across an object relative clause (*The man that I met yesterday were*): needs clause structure.
+* Questions led by a wh-phrase longer than one word (*What time do the store open?*).
+* *that* as a relative pronoun is tagged `DT`, so the `det-noun` disambiguation makes the next verb a noun (*The dogs that barks*).
+* Mass versus count nouns (*There are a lot of problem*) and notional agreement (*These kind of things happens*, *Who are going*).
