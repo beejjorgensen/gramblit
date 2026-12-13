@@ -671,7 +671,9 @@ examples = [ { bad = "The cat are asleep.", fix = "The cat is asleep." }, { good
 [[rule.variant]]
 pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "were", mark = true } ]
 suggest = ["was"]
-examples = [ { bad = "The cat were asleep.", fix = "The cat was asleep." } ]
+# The subjunctive: "If the cat were here".
+antipatterns = [ [ { words = ["if", "though", "unless"] }, { word = "were", skip = 5 } ] ]
+examples = [ { bad = "The cat were asleep.", fix = "The cat was asleep." }, { good = "If the cat were here, it would be fine." } ]
 
 [[rule.variant]]
 pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "aren't", mark = true } ]
@@ -1021,11 +1023,14 @@ patterns = [
   [ { words = ["didn't", "doesn't", "don't", "did", "does"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*", mark = true } ],
 ]
 suggest = ["{3:base}"]
+# A main-verb "do" ending a clause: "All he did was complain."
+antipatterns = [ [ { words = ["did", "does"] }, { lemma = "be" } ] ]
 examples = [
   { bad = "He didn't went.", fix = "He didn't go." },
   { bad = "She did not went home.", fix = "She did not go home." },
   { good = "He didn't go." },
   { good = "Did plants grow there?" },
+  { good = "All he did was complain." },
 ]
 
 # "Does he likes it?": inverted do + subject + an -s or past form.
