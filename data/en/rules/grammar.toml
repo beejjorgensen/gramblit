@@ -1065,6 +1065,42 @@ pattern = [
 suggest = ["{3:base}"]
 examples = [ { bad = "She can't swims.", fix = "She can't swim." }, { good = "She can't swim." }, { good = "The garbage can smells bad." } ]
 
+# "I am agree", "I will be go": "be" with a plain verb.
+[[rule.variant]]
+pattern = [
+  { lemma = "be", pos_not = "PRP.*|EX.*|RB.*", mark = true },
+  { pos = "VB", pos_not = "VBN|VBD|VBG|NN.*|JJ.*|IN|RB|DT|MD|PRP.*", mark = true },
+]
+message = "\"{1}\" doesn't go with the plain verb \"{2}\": drop \"{1}\" or use \"{2:gerund}\"."
+suggest = ["{2}", "{1} {2:gerund}"]
+antipatterns = [
+  # A clause ending in "do" is the subject: "All he did was complain", "What I need to do is go."
+  [ { lemma = "do" }, { lemma = "be", skip = 10 } ],
+  # "was suppose to" is supposed-to's.
+  [ { lemma = "be" }, { words = ["suppose", "use"] }, { word = "to" } ],
+]
+examples = [
+  { bad = "I am agree with you.", fix = "I agree with you." },
+  { bad = "I will be go soon.", fix = "I will go soon." },
+  { good = "I agree with you." },
+  { good = "All he did was complain." },
+  { good = "What I need to do is go home." },
+  { good = "It was cut yesterday." },
+  { good = "They were overcome by grief." },
+  { good = "Be quiet." },
+]
+
+# The same after a contraction: "I'm agree".
+[[rule.variant]]
+pattern = [
+  { regex = ".+'(m|re|s)", lemma = "be" },
+  { pos = "VB", pos_not = "VBN|VBD|VBG|NN.*|JJ.*|IN|RB|DT|MD|PRP.*", mark = true },
+]
+message = "\"{1}\" doesn't go with the plain verb \"{2}\": drop the \"be\" or use \"{2:gerund}\"."
+suggest = []
+antipatterns = [ [ { lemma = "do" }, { lemma = "be", skip = 10 } ] ]
+examples = [ { bad = "I'm agree." }, { good = "I'm agreeing." }, { good = "It's done." } ]
+
 # "to went": to + a past or -s form.
 [[rule.variant]]
 pattern = [ { word = "to" }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*|CD", mark = true } ]

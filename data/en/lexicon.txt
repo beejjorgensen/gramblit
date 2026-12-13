@@ -64688,7 +64688,7 @@ beseem	beseem	VB,VBP
 beseemed	beseem	VBD,VBN
 beseeming	beseem	VBG
 beseems	beseem	VBZ
-beset	beset	VB,VBP
+beset	beset	VB,VBD,VBN,VBP
 beseting	beset	VBG
 besetment	besetment	NN
 besetments	besetment	NNS
@@ -96298,7 +96298,7 @@ crosschecks	crosscheck	NNS,VBZ
 crosscurrent	crosscurrent	NN
 crosscurrented	crosscurrented	JJ
 crosscurrents	crosscurrent	NNS
-crosscut	crosscut	NN,VB,VBP
+crosscut	crosscut	NN,VB,VBD,VBN,VBP
 crosscuting	crosscut	VBG
 crosscuts	crosscut	NNS,VBZ
 crosscutter	crosscutter	NN
@@ -134820,7 +134820,7 @@ forereach	forereach	VB,VBP
 forereached	forereach	VBD,VBN
 forereaches	forereach	VBZ
 forereaching	forereach	VBG
-forerun	forerun	VB,VBP
+forerun	forerun	VB,VBN,VBP
 foreruning	forerun	VBG
 forerunner	forerunner	NN
 forerunners	forerunner	NNS
@@ -164479,7 +164479,7 @@ insertions	insertion	NNS
 inserts	insert	NNS,VBZ
 inses	ins	NNS
 insessorial	insessorial	JJ
-inset	inset	NN,VB,VBP
+inset	inset	NN,VB,VBD,VBN,VBP
 inseting	inset	VBG
 insets	inset	NNS,VBZ
 insetter	insetter	NN
@@ -166016,7 +166016,7 @@ intercurrences	intercurrence	NNS
 intercurrent	intercurrent	JJ
 intercurrently	intercurrently	RB
 intercuspidal	intercuspidal	JJ
-intercut	intercut	VB,VBP
+intercut	intercut	VB,VBD,VBN,VBP
 intercuting	intercut	VBG
 intercuts	intercut	VBZ
 intercutting	intercut	VBG
@@ -189697,7 +189697,7 @@ misbecame	misbecome	VBD,VBN
 misbecamed	misbecame	VBD,VBN
 misbecames	misbecame	VBZ
 misbecaming	misbecame	VBG
-misbecome	misbecome	VB,VBP
+misbecome	misbecome	VB,VBN,VBP
 misbecomes	misbecome	VBZ
 misbecoming	misbecome	VBG
 misbecoming	misbecoming	VB,VBP
@@ -190408,7 +190408,7 @@ mishearinged	mishearing	VBD,VBN
 mishearinging	mishearing	VBG
 mishearings	mishearing	VBZ
 mishears	mishear	VBZ
-mishit	mishit	NN,VB,VBP
+mishit	mishit	NN,VB,VBD,VBN,VBP
 mishiting	mishit	VBG
 mishits	mishit	NNS,VBZ
 mishitting	mishit	VBG
@@ -214725,7 +214725,7 @@ outrow	outrow	VB,VBP
 outrowed	outrow	VBD,VBN
 outrowing	outrow	VBG
 outrows	outrow	VBZ
-outrun	outrun	VB,VBP
+outrun	outrun	VB,VBN,VBP
 outrung	outrung	VB,VBP
 outrunged	outrung	VBD,VBN
 outrunging	outrung	VBG
@@ -217140,7 +217140,7 @@ overcolorations	overcoloration	NNS
 overcolored	overcolor	VBD,VBN
 overcoloring	overcolor	VBG
 overcolors	overcolor	VBZ
-overcome	overcome	VB,VBP
+overcome	overcome	VB,VBN,VBP
 overcomer	overcomer	JJR,NN
 overcomers	overcomer	NNS
 overcomes	overcome	VBZ
@@ -220925,7 +220925,7 @@ overrulinged	overruling	VBD,VBN
 overrulinging	overruling	VBG
 overrulingly	overrulingly	RB
 overrulings	overruling	VBZ
-overrun	overrun	NN,VB,VBP
+overrun	overrun	NN,VB,VBN,VBP
 overruning	overrun	VBG
 overrunning	overrun	VBG
 overrunning	overrunning	VB,VBP
@@ -221139,7 +221139,7 @@ overservileness	overservileness	NN
 overservilenesses	overservileness	NNS
 overservilities	overservility	NNS
 overservility	overservility	NN
-overset	overset	VB,VBP
+overset	overset	VB,VBD,VBN,VBP
 overseting	overset	VBG
 oversets	overset	VBZ
 oversetter	oversetter	NN
@@ -231367,7 +231367,7 @@ pince-nez	pince-nez	NN
 pince-nezes	pince-nez	NNS
 pincers	pincers	NNS
 pinch	pinch	NN,VB,VBP
-pinch-hit	pinch-hit	VB,VBP
+pinch-hit	pinch-hit	VB,VBD,VBN,VBP
 pinch-hiting	pinch-hit	VBG
 pinch-hits	pinch-hit	VBZ
 pinch-hitting	pinch-hit	VBG
@@ -254644,7 +254644,7 @@ razings	razing	VBZ
 razoo	razoo	NN
 razoos	razoo	NNS
 razor	razor	NN,VB,VBP
-razor-cut	razor-cut	NN,VB,VBP
+razor-cut	razor-cut	NN,VB,VBD,VBN,VBP
 razor-cuting	razor-cut	VBG
 razor-cuts	razor-cut	NNS,VBZ
 razor-cutting	razor-cut	VBG
@@ -265597,7 +265597,7 @@ rerouting	rerouting	VB,VBP
 reroutinged	rerouting	VBD,VBN
 reroutinging	rerouting	VBG
 reroutings	rerouting	VBZ
-rerun	rerun	NN,VB,VBP
+rerun	rerun	NN,VB,VBN,VBP
 reruning	rerun	VBG
 rerunning	rerun	VBG
 rerunning	rerunning	VB,VBP
@@ -320643,7 +320643,7 @@ underlegate	underlegate	NN
 underlegates	underlegate	NNS
 underlessee	underlessee	NN
 underlessees	underlessee	NNS
-underlet	underlet	VB,VBP
+underlet	underlet	VB,VBD,VBN,VBP
 underleting	underlet	VBG
 underlets	underlet	VBZ
 underletting	underlet	VBG

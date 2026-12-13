@@ -20363,7 +20363,9 @@ beseem	VBG	beseeming
 beseem	VBN	beseemed
 beseem	VBZ	beseems
 beset	VB	beset
+beset	VBD	beset
 beset	VBG	beseting
+beset	VBN	beset
 beset	VBZ	besets
 besetment	NN	besetment
 besetment	NNS	besetments
@@ -51852,7 +51854,9 @@ crosscurrent	NNS	crosscurrents
 crosscut	NN	crosscut
 crosscut	NNS	crosscuts
 crosscut	VB	crosscut
+crosscut	VBD	crosscut
 crosscut	VBG	crosscuting
+crosscut	VBN	crosscut
 crosscut	VBZ	crosscuts
 crosscutter	NN	crosscutter
 crosscutter	NNS	crosscutters
@@ -118230,7 +118234,9 @@ insertion	NNS	insertions
 inset	NN	inset
 inset	NNS	insets
 inset	VB	inset
+inset	VBD	inset
 inset	VBG	inseting
+inset	VBN	inset
 inset	VBZ	insets
 insetter	NN	insetter
 insetter	NNS	insetters
@@ -119731,7 +119737,9 @@ intercurl	VBZ	intercurls
 intercurrence	NN	intercurrence
 intercurrence	NNS	intercurrences
 intercut	VB	intercut
+intercut	VBD	intercut
 intercut	VBG	intercuting
+intercut	VBN	intercut
 intercut	VBZ	intercuts
 intercutting	VB	intercutting
 intercutting	VBD	intercuttinged
@@ -143563,7 +143571,9 @@ mishearing	VBZ	mishearings
 mishit	NN	mishit
 mishit	NNS	mishits
 mishit	VB	mishit
+mishit	VBD	mishit
 mishit	VBG	mishiting
+mishit	VBN	mishit
 mishit	VBZ	mishits
 mishmash	NN	mishmash
 mishmash	NNS	mishmashes
@@ -170355,7 +170365,9 @@ overservileness	NNS	overservilenesses
 overservility	NN	overservility
 overservility	NNS	overservilities
 overset	VB	overset
+overset	VBD	overset
 overset	VBG	overseting
+overset	VBN	overset
 overset	VBZ	oversets
 oversetter	NN	oversetter
 oversetter	NNS	oversetters
@@ -180188,7 +180200,9 @@ pinch	VBG	pinching
 pinch	VBN	pinched
 pinch	VBZ	pinches
 pinch-hit	VB	pinch-hit
+pinch-hit	VBD	pinch-hit
 pinch-hit	VBG	pinch-hiting
+pinch-hit	VBN	pinch-hit
 pinch-hit	VBZ	pinch-hits
 pinch-hitting	VB	pinch-hitting
 pinch-hitting	VBD	pinch-hittinged
@@ -202138,7 +202152,9 @@ razor	VBZ	razors
 razor-cut	NN	razor-cut
 razor-cut	NNS	razor-cuts
 razor-cut	VB	razor-cut
+razor-cut	VBD	razor-cut
 razor-cut	VBG	razor-cuting
+razor-cut	VBN	razor-cut
 razor-cut	VBZ	razor-cuts
 razor-shell	NN	razor-shell
 razor-shell	NNS	razor-shells
@@ -265946,7 +265962,9 @@ underlegate	NNS	underlegates
 underlessee	NN	underlessee
 underlessee	NNS	underlessees
 underlet	VB	underlet
+underlet	VBD	underlet
 underlet	VBG	underleting
+underlet	VBN	underlet
 underlet	VBZ	underlets
 underli	NNS	underli
 underlid	NN	underlid

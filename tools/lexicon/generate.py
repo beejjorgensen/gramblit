@@ -29,6 +29,10 @@ ZERO_PAST_VERBS = [
     "split", "spread", "sublet", "thrust", "typeset", "undercut", "upset", "wed",
 ]
 
+# Prefixes that make a new verb from an old one ("overcome", "upset"), for verbs that take
+# their root's past readings.
+VERB_PREFIXES = {"be", "cross", "fore", "in", "inter", "mis", "out", "over", "re", "under", "up"}
+
 
 def read_curated():
     readings = {}
@@ -178,6 +182,23 @@ def main(moby_path, wn_dir, out_dir):
             add(verb, verb, "VB", "VBP", "VBD", "VBN")
             add(third_person(verb), verb, "VBZ")
             add(gerund(verb), verb, "VBG")
+
+    # An irregular verb built on a curated one shares its root's past readings of the base
+    # form: "overcome" is a participle like "come", "upset" a past like "set".
+    base_pasts = {}
+    for lemma, readings in ((w, curated[w]) for w in curated):
+        for l, tags in readings:
+            if l == lemma:
+                base_pasts.setdefault(lemma, set()).update(t for t in tags if t in ("VBD", "VBN"))
+    for verb in sorted(irregular_verbs):
+        if verb in curated or "VB" not in out.get(verb, {}).get(verb, ()):
+            continue
+        for root, tags in base_pasts.items():
+            prefix = verb[: -len(root)]
+            if (tags and verb.endswith(root) and prefix
+                    and (prefix in VERB_PREFIXES
+                         or (prefix.endswith("-") and prefix != root + "-"))):
+                add(verb, verb, *sorted(tags))
 
     for form, lemmas in verb_exc.items():
         for lemma in lemmas:
