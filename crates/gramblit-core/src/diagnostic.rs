@@ -166,11 +166,22 @@ pub struct LocatedDiagnostic {
     pub fixable: bool,
 }
 
-/// Sorts by start, end, severity (most severe first), then rule id,
-/// and drops a diagnostic when an earlier one has the same span and first suggestion.
+/// Sorts by start, end, severity (most severe first), then rule id, drops a misspelling
+/// that another rule reports on the same span, and then drops a diagnostic when an earlier
+/// one has the same span and first suggestion.
 /// See `docs/output.md` § Ordering and deduplication.
 pub(crate) fn sort_and_dedup(diags: &mut Vec<Diagnostic>) {
     diags.sort_by(|a, b| (a.span, a.severity, &a.rule).cmp(&(b.span, b.severity, &b.rule)));
+    // A misspelling that another rule also reports, on the same span, is left to that
+    // rule: it knows what the word is ("runned" is an irregular verb, not a typo). This
+    // comes first, so a rule with no suggestion isn't dropped as a duplicate of a
+    // misspelling with none.
+    let named: std::collections::HashSet<Span> = diags
+        .iter()
+        .filter(|d| d.rule != "spelling")
+        .map(|d| d.span)
+        .collect();
+    diags.retain(|d| d.rule != "spelling" || !named.contains(&d.span));
     let mut kept: Vec<Diagnostic> = Vec::with_capacity(diags.len());
     let mut group_start = 0;
     for d in diags.drain(..) {
@@ -185,14 +196,6 @@ pub(crate) fn sort_and_dedup(diags: &mut Vec<Diagnostic>) {
             kept.push(d);
         }
     }
-    // A misspelling that another rule also reports, on the same span, is left to that
-    // rule: it knows what the word is ("runned" is an irregular verb, not a typo).
-    let named: std::collections::HashSet<Span> = kept
-        .iter()
-        .filter(|d| d.rule != "spelling")
-        .map(|d| d.span)
-        .collect();
-    kept.retain(|d| d.rule != "spelling" || !named.contains(&d.span));
     *diags = kept;
 }
 
@@ -273,6 +276,16 @@ mod tests {
         assert_eq!(
             keys(&d),
             [(0, "irregular-forms"), (8, "spelling"), (8, "other")]
+        );
+        let mut d = vec![
+            diag(0, 6, "spelling", Severity::Error, &[]),
+            diag(0, 6, "apostrophe-plural", Severity::Warning, &[]),
+        ];
+        sort_and_dedup(&mut d);
+        assert_eq!(
+            keys(&d),
+            [(0, "apostrophe-plural")],
+            "a rule with no suggestion isn't a duplicate of a misspelling with none"
         );
     }
 

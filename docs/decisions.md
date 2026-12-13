@@ -208,3 +208,9 @@ Decision: a word after a comma is also a clause start when nothing since the cla
 Why: *Yesterday, the students was late* went unchecked, because agreement rules only look at clause starts.
 Treating an ambiguous word (*end* in *In the end,*) as a verb only costs a miss, never a false alarm.
 Docs: rule-patterns.md (token patterns).
+
+## 2026-12-13: Spelling yields before duplicates are dropped
+
+Decision: a `spelling` diagnostic on the same span as another rule's is dropped first, and only then are same-span, same-suggestion duplicates removed.
+Why: a rule with no suggestion (`apostrophe-plural` on *apple's*) and a misspelling with none counted as duplicates, so the more severe misspelling won and the rule that knew what was wrong vanished.
+Docs: output.md (ordering and deduplication).

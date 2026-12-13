@@ -48,6 +48,30 @@ examples = [
   { good = "It was an apple." },
 ]
 
+# Spelled with a consonant, said with a vowel: "a hour".
+[[rule.variant]]
+pattern = [ { word = "a", mark = true }, { regex = "(hour|honest|honou?r|heir).*" } ]
+suggest = ["an"]
+examples = [
+  { bad = "A hour later we left.", fix = "An hour later we left." },
+  { bad = "She is a honest person.", fix = "She is an honest person." },
+  { good = "It was a house." },
+]
+
+# Spelled with a vowel, said with a consonant: "an university". Only prefixes that are always
+# said "you-" or "won-" ("an unimportant", "an onerous" are right).
+[[rule.variant]]
+pattern = [ { word = "an", mark = true }, { regex = "(uni[vqfotcs]|unilateral|eu|use|usu|usa|uti|ure|one|once|one-).*", case_sensitive = false } ]
+suggest = ["a"]
+antipatterns = [ [ { word = "an" }, { regex = "(oner|onc[^e]|unic[^o]).*" } ] ]
+examples = [
+  { bad = "An university is nearby.", fix = "A university is nearby." },
+  { bad = "It was an useful tool.", fix = "It was a useful tool." },
+  { good = "It was an unimportant detail." },
+  { good = "It was an onerous task." },
+  { good = "It was an unidentified object." },
+]
+
 [[rule.variant]]
 # A consonant second letter means it's spelled out (FBI, HTML), not said as a word (NASA).
 pattern = [ { word = "a", mark = true }, { regex = "[FHLMNRSX][B-DF-HJ-NP-TV-Z][A-Z0-9]*", case_sensitive = true } ]
@@ -286,6 +310,28 @@ examples = [
   { bad = "She made dinner for my wife and I.", fix = "She made dinner for my wife and me." },
   { good = "Between you and me, it's fine." },
   { good = "I went with my wife and I said nothing." },
+]
+
+# After a verb: "They invited my wife and I."
+[[rule.variant]]
+patterns = [
+  [ { pos = "VB[DPZ]?" }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { word = "and" }, { words = ["i", "he", "she", "we", "they"], mark = true, sentence_end = true } ],
+  [ { pos = "VB[DPZ]?" }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { word = "and" }, { words = ["i", "he", "she", "we", "they"], mark = true }, { pos = "IN|TO" } ],
+]
+suggest = ["{4:object}"]
+message = "Use an object pronoun here: \"{suggestion}\"."
+antipatterns = [
+  # After "be" it's a complement: "It was my wife and I."
+  [ { lemma = ["be", "become", "remain", "seem", "say"] }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { word = "and" } ],
+  # A new clause: "I called my mother and I told her."
+  [ { word = "and" }, { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", min = 0, max = 2 }, { pos = "VB[DPZ]|MD|(VB[DPZ]?|MD)\\+RB" } ],
+]
+examples = [
+  { bad = "They invited my wife and I.", fix = "They invited my wife and me." },
+  { bad = "She asked Tom and I to help.", fix = "She asked Tom and me to help." },
+  { good = "They invited my wife and me." },
+  { good = "It was my wife and I who called." },
+  { good = "I called my mother and I told her." },
 ]
 
 [[rule]]
@@ -1153,6 +1199,13 @@ examples = [
   { good = "He is more careful now." },
   { good = "We can talk more later." },
 ]
+
+# "the most easiest way": after "the", "most" can't mean "the majority of".
+[[rule.variant]]
+pattern = [ { word = "the" }, { word = "most", mark = true }, { pos = "JJS", pos_not = "NN.*|VB.*" }, { pos = "NN.*" } ]
+suggest = [""]
+message = "\"{3}\" is already superlative: drop \"{2}\"."
+examples = [ { bad = "It's the most easiest way.", fix = "It's the easiest way." }, { good = "It's the easiest way." } ]
 
 [[rule.variant]]
 pattern = [ { word = "most", mark = true }, { pos = "JJS", pos_not = "NN.*|VB.*" }, { pos = "NN.*", not = true } ]

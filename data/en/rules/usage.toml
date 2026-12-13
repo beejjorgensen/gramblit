@@ -150,6 +150,12 @@ examples = [
   { good = "Is that your own?" },
 ]
 
+# "You're car is red": "you're" before a noun and its verb.
+[[rule.variant]]
+pattern = [ { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "VB.*|JJ.*|RB|IN|DT|PRP.*" }, { pos = "VB[DPZ]|MD" } ]
+suggest = ["your"]
+examples = [ { bad = "You're car is red.", fix = "Your car is red." }, { good = "Your car is red." }, { good = "You're toast." }, { good = "You're welcome." } ]
+
 # "your" + an adverb that can't start a noun phrase: "I hope your also happy."
 [[rule.variant]]
 pattern = [ { word = "your", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
@@ -206,6 +212,13 @@ examples = [
   { good = "I saw their big and noisy dog." },
 ]
 
+# "There going home": "there" with a present participle at the start of a clause.
+[[rule.variant]]
+pattern = [ { word = "there", clause_start = true, mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" } ]
+suggest = ["they're"]
+antipatterns = [ [ { word = "there" }, { word = "being" } ] ]
+examples = [ { bad = "There going home.", fix = "They're going home." }, { good = "There being no objection, we left." }, { good = "Is there going to be a test?" } ]
+
 # "there" or "they're" before a noun that's followed by a verb: "there car is".
 [[rule.variant]]
 pattern = [ { words = ["there", "they're"], mark = true }, { pos = "NNS?" }, { pos = "VB[DPZ]|MD" } ]
@@ -249,10 +262,12 @@ suggest = ["their"]
 antipatterns = [
   # Only after a verb or preposition.
   [ { word = "there", sentence_start = true } ],
-  [ { pos = "VB.*|IN", pos_not = "MD", not = true }, { word = "there" } ],
+  [ { pos = "VB.*|IN|PRP", pos_not = "MD", not = true }, { word = "there" } ],
+  # An object pronoun must follow a verb: "gave me there number".
+  [ { pos = "VB.*|IN", not = true }, { pos = "PRP" }, { word = "there" } ],
   # "be" and verbs of motion or staying take "there" as a place: "Is there water?", "lived there years".
-  [ { lemma = ["be", "go", "come", "get", "stay", "live", "work", "sit", "stand", "remain", "arrive", "move", "travel", "walk", "run", "drive", "fly", "head", "return", "seem", "appear", "exist", "happen", "lie", "wait", "sleep", "keep", "leave", "put", "out", "over", "in", "up", "down", "from", "near", "around", "by", "of"] }, { word = "there" } ],
-  [ { word = "there" }, { words = ["years", "days", "weeks", "months", "hours", "minutes", "times", "yesterday", "today", "tonight", "tomorrow", "now", "once", "twice", "all", "alone", "together"] } ],
+  [ { lemma = ["be", "go", "come", "get", "stay", "live", "work", "sit", "stand", "remain", "arrive", "move", "travel", "walk", "run", "drive", "fly", "head", "return", "seem", "appear", "exist", "happen", "lie", "wait", "sleep", "keep", "leave", "put", "out", "over", "in", "up", "down", "from", "near", "around", "by", "of"] }, { pos = "PRP", min = 0, max = 1 }, { word = "there" } ],
+  [ { word = "there" }, { words = ["years", "days", "weeks", "months", "hours", "minutes", "times", "yesterday", "today", "tonight", "tomorrow", "now", "once", "twice", "all", "alone", "together", "last", "next", "this", "every", "early", "late"] } ],
 ]
 examples = [
   { bad = "Please submit there ideas by Friday.", fix = "Please submit their ideas by Friday." },
@@ -261,6 +276,11 @@ examples = [
   { good = "We lived there years ago." },
   { good = "I left it in there yesterday." },
   { good = "Have there been problems?" },
+  { bad = "He gave me there number.", fix = "He gave me their number." },
+  { good = "I put it there yesterday." },
+  { good = "We met there last year." },
+  { good = "Take me there first." },
+  { good = "They there and we here." },
 ]
 
 [[rule]]
@@ -356,6 +376,8 @@ description = "\"Too\" means \"also\" or \"excessively\" (\"too tall\"); \"to\" 
 [[rule.variant]]
 pattern = [ { lemma = "be" }, { pos = "RB", min = 0, max = 1 }, { word = "to", mark = true }, { pos = "JJ|DT", pos_not = "NN.*|VB.*" }, { pos = "[.,:!?]|IN|TO|CC" } ]
 suggest = ["too"]
+# "up to" is a preposition: "It isn't up to much."
+antipatterns = [ [ { word = "up" }, { word = "to" } ] ]
 examples = [
   { bad = "He is to tall.", fix = "He is too tall." },
   { bad = "It was to much.", fix = "It was too much." },
@@ -377,6 +399,24 @@ examples = [
   { bad = "I was to shy to speak.", fix = "I was too shy to speak." },
   { good = "He was to free the slaves." },
   { good = "I was too shy to speak." },
+]
+
+# "I have to many books", "I ate to much."
+[[rule.variant]]
+patterns = [
+  [ { lemma = "have" }, { word = "to", mark = true }, { words = ["many", "much"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*" } ],
+  [ { word = "to", mark = true }, { words = ["many", "much"], sentence_end = true } ],
+]
+suggest = ["too"]
+# "It doesn't amount to much", "It isn't up to much".
+antipatterns = [ [ { lemma = ["amount", "come", "add", "count", "lead", "rise", "up", "mean", "matter"] }, { word = "to" }, { words = ["many", "much"] } ] ]
+examples = [
+  { bad = "I have to many books.", fix = "I have too many books." },
+  { bad = "I ate to much.", fix = "I ate too much." },
+  { good = "I spoke to many people." },
+  { good = "It doesn't amount to much." },
+  { good = "He isn't up to much." },
+  { good = "I have to go." },
 ]
 
 [[rule.variant]]
@@ -480,6 +520,17 @@ pattern = [
 ]
 suggest = ["anywhere"]
 examples = [ { bad = "We aren't going nowhere.", fix = "We aren't going anywhere." } ]
+
+# "can't hardly": "hardly" is already negative.
+[[rule.variant]]
+pattern = [
+  { words = ["not", "never", "cannot", "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't", "mustn't", "ain't"], mark = true },
+  { pos = "RB", min = 0, max = 1 },
+  { words = ["hardly", "scarcely", "barely"] },
+]
+message = "Double negative: \"{1}\" with \"{3}\". Drop the negative from \"{1}\"."
+suggest = []
+examples = [ { bad = "I can't hardly see." }, { good = "I can hardly see." } ]
 
 [[rule]]
 id = "irregardless"
@@ -612,3 +663,38 @@ suggest = ["start up"]
 [[rule.variant]]
 pattern = [ { word = "buildup", mark = true } ]
 suggest = ["build up"]
+
+[[rule]]
+id = "apostrophe-plural"
+category = "usage"
+severity = "warning"
+message = "An apostrophe doesn't make a plural: \"{2}\"."
+description = "A plural written with \"'s\": after a number (\"three apple's\"), or as a subject with \"are\" or \"were\" and a verb in -ing (\"The boy's are playing\"). A possessive standing for a noun (\"the boy's are blue\") isn't followed by an -ing verb, and names are left alone."
+
+[[rule.variant]]
+pattern = [
+  { pos = "CD" },
+  { regex = ".+'s", pos = "NN\\+POS", mark = true },
+  { pos = "NN.*|POS|JJ.*|CD|VBG", not = true },
+]
+antipatterns = [ [ { words = ["one", "1"] } ] ]
+examples = [
+  { bad = "I bought three apple's." },
+  { good = "I bought three apples." },
+  { good = "It was one apple's core." },
+  { good = "We saw two Smith's." },
+]
+
+[[rule.variant]]
+pattern = [
+  { words = ["the", "my", "your", "his", "her", "our", "their", "these", "those", "some", "many", "all", "both", "several"], clause_start = true },
+  { regex = ".+'s", pos = "NN\\+POS", mark = true },
+  { words = ["are", "were"] },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBG" },
+]
+examples = [
+  { bad = "The boy's are playing outside." },
+  { good = "The boys are playing outside." },
+  { good = "The girl's shoes are red; the boy's are blue." },
+]

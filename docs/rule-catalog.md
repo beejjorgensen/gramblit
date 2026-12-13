@@ -12,21 +12,22 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 
 | id | Category | Severity | Fixable | Matcher | Example → suggestion |
 |---|---|---|---|---|---|
-| `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university* |
+| `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university*; *a hour* → *an hour* |
 | `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
 | `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
 | `its-its` | usage | error | no | variants | *its raining*, *its gone* → *it's*; *it's tail* → *its* |
-| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.* → *you're* |
-| `their-there-theyre` | usage | error | no | variants | *their is* → *there is*; *there car* → *their car* |
+| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.* → *you're*; *You're car is* → *Your* |
+| `their-there-theyre` | usage | error | no | variants | *their is* → *there is*; *there car* → *their car*; *There going* → *They're* |
 | `then-than` | usage | error | no | pattern | *bigger then* → *bigger than* |
 | `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |
 | `whose-whos` | usage | error | yes | variants | *who's book* → *whose*; *whose going* → *who's* |
-| `to-too` | usage | error | yes | variants | *is to tall* → *too*; *went too the store* → *to* |
+| `to-too` | usage | error | yes | variants | *is to tall* → *too*; *went too the store* → *to*; *have to many* → *too* |
 | `supposed-to` | usage | error | yes | variants | *was suppose to* → *supposed*; *not use to it* → *used* |
-| `double-negative` | usage | warning | no | variants | *don't have no money* → *any* |
+| `double-negative` | usage | warning | no | variants | *don't have no money* → *any*; *can't hardly* (no suggestion) |
 | `irregardless` | usage | warning | yes | phrases | *irregardless* → *regardless* |
 | `despite-of` | usage | warning | yes | phrases | *despite of* → *despite*; *inspite of* → *in spite of* |
 | `compound-verb` | usage | warning | no | variants | *will payoff* → *pay off*; *to setup the server* → *set up* |
+| `apostrophe-plural` | usage | warning | no | variants | *three apple's*, *The boy's are playing* (no suggestion) |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
 | `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he* → *does* |
@@ -35,12 +36,12 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `if-would-have` | grammar | warning | yes | patterns | *If I would have known* → *had* |
 | `resumptive-pronoun` | grammar | warning | yes | pattern (`sentence_end`) | *dinner, which it was delicious* → drop *it* |
 | `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help*; *I am agree* → *I agree* |
-| `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest* |
+| `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest*; *the most easiest way* → *the easiest way* |
 | `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |
 | `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is*; *There's three* → *There are* |
 | `compound-subject-verb` | grammar | warning | no | variants | *the cat and the dog is* → *are*; *my brother and I goes* → *go* |
 | `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went*; *Us students need* → *We* |
-| `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me* |
+| `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me*; *invited my wife and I* → *me* |
 | `who-whom` | grammar | warning | yes | pattern | *the man whom lives here* → *who* |
 | `sentence-capital` | punctuation | warning | yes | pattern (`sentence_start`) | *the end. then…* → *Then* |
 | `unclosed-relative-clause` | punctuation | warning | no | pattern | *The talk, which was held in May was busy* → *May,* |
