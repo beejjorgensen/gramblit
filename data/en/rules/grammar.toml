@@ -18,14 +18,16 @@ pattern = [ { word = "a", mark = true }, { regex = "[aeiou].*" } ]
 suggest = ["an"]
 antipatterns = [
   [ { word = "a" }, { regex = "(uni|usa|use|usu|uti|eu|one|once|ure).*" } ],
-  # Initialisms are read letter by letter: "a URL" ("you-are-el").
-  [ { word = "a" }, { regex = "U[A-Z0-9]*", case_sensitive = true } ],
+  # Initialisms are read letter by letter: "a URL" ("you-are-el"). A word in capitals has its
+  # lowercase readings ("A UGLY DOG"), and an initialism has only a proper-noun one.
+  [ { word = "a" }, { regex = "U[A-Z0-9]*", case_sensitive = true, pos_not = "JJ.*|NN|NNS|VB.*|RB|IN|PRP.*|DT|CD|MD|CC" } ],
 ]
 examples = [
   { bad = "It was a apple.", fix = "It was an apple." },
   { good = "Paste a URL here." },
   { good = "It is a usage error." },
   { good = "It has a U shape." },
+  { bad = "It was a UGLY dog.", fix = "It was an UGLY dog." },
   { bad = "A owl hooted.", fix = "An owl hooted." },
   { good = "It was a university." },
   { good = "It was a one-off." },
@@ -38,11 +40,12 @@ suggest = ["a"]
 antipatterns = [
   [ { word = "an" }, { regex = "(hour|honest|honou?r|heir).*" } ],
   # Initialisms whose first letter's name starts with a vowel sound: "an LSP" ("el-ess-pee").
-  [ { word = "an" }, { regex = "[FHLMNRSX][A-Z0-9]+", case_sensitive = true } ],
+  [ { word = "an" }, { regex = "[FHLMNRSX][A-Z0-9]+", case_sensitive = true, pos_not = "JJ.*|NN|NNS|VB.*|RB|IN|PRP.*|DT|CD|MD|CC" } ],
 ]
 examples = [
   { bad = "We ate an banana.", fix = "We ate a banana." },
   { good = "It runs an LSP server." },
+  { bad = "It was AN FLOPPY disk.", fix = "It was A FLOPPY disk." },
   { good = "We waited an hour." },
   { good = "It was an honest mistake." },
   { good = "It was an apple." },
@@ -74,11 +77,16 @@ examples = [
 
 [[rule.variant]]
 # A consonant second letter means it's spelled out (FBI, HTML), not said as a word (NASA).
-pattern = [ { word = "a", mark = true }, { regex = "[FHLMNRSX][B-DF-HJ-NP-TV-Z][A-Z0-9]*", case_sensitive = true } ]
+# A word in capitals has its lowercase readings ("A FLOPPY DISK"); an initialism has only a
+# proper-noun one.
+pattern = [ { word = "a", mark = true }, { regex = "[FHLMNRSX][B-DF-HJ-NP-TV-Z][A-Z0-9]*", case_sensitive = true, pos = "NNP.*", pos_not = "JJ.*|NN|NNS|VB.*|RB|IN|PRP.*|DT|CD|MD|CC" } ]
 suggest = ["an"]
 examples = [
   { bad = "She joined a FBI task force.", fix = "She joined an FBI task force." },
   { good = "She joined a NASA team." },
+  { good = "There's a FLOPPY disk in the drive." },
+  { good = "It was a SMALL problem." },
+  { good = "A SHIP sailed." },
 ]
 
 [[rule]]
