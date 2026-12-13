@@ -51,6 +51,10 @@ his	his	PRP$
 its	its	PRP$
 our	our	PRP$
 their	their	PRP$
+hers	hers	PRP
+ours	ours	PRP
+yours	yours	PRP
+theirs	theirs	PRP
 who	who	WP
 whom	whom	WP
 what	what	WP

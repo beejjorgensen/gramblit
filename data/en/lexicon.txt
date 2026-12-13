@@ -151546,6 +151546,7 @@ herryinging	herrying	VBG
 herryings	herrying	VBZ
 herryment	herryment	NN
 herryments	herryment	NNS
+hers	hers	PRP
 herself	herself	PRP
 hertz	hertz	NN
 hertzes	hertz	NNS
@@ -212351,6 +212352,7 @@ ouphes	ouphe	NNS
 our	our	PRP$
 ourari	ourari	NN
 ouraris	ourari	NNS
+ours	ours	PRP
 ourselves	ourselves	PRP
 ousel	ousel	NN
 ousels	ousel	NNS
@@ -307073,6 +307075,7 @@ thegns	thegn	NNS
 theine	theine	NN
 theines	theine	NNS
 their	their	PRP$
+theirs	theirs	PRP
 theirselves	theirselves	NNS
 theism	theism	JJ,NN
 theismer	theism	JJR
@@ -345269,6 +345272,7 @@ youngsters	youngster	NNS
 younker	younker	NN
 younkers	younker	NNS
 your	your	PRP$
+yours	yours	PRP
 yourself	yourself	PRP
 yourselves	yourselves	PRP
 yous	you	NNS

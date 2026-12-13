@@ -563,6 +563,26 @@ suggest = ["were"]
 antipatterns = []
 examples = [ { bad = "They was late.", fix = "They were late." }, { good = "It was late." }, { bad = "You was right.", fix = "You were right." }, { good = "The book I lent you was great." }, { bad = "We went, and we was happy.", fix = "We went, and we were happy." }, { bad = "John and we was late.", fix = "John and we were late." } ]
 
+# "She were late": only outside the subjunctive ("I wish she were", "if it were").
+[[rule.variant]]
+message = "\"{2}\" doesn't agree with \"{1}\": use \"{suggestion}\"."
+pattern = [ { words = ["he", "she", "it"] }, { word = "were", mark = true } ]
+suggest = ["was"]
+antipatterns = [
+  [ { words = ["and", "or", "nor"] }, { words = ["i", "he", "she", "it", "we", "they", "you"] } ],
+  [ { words = ["if", "though", "unless", "wish", "wished", "suppose", "supposing", "imagine", "rather", "only"] }, { word = "were", skip = 3 } ],
+  [ { word = "as" }, { word = "it" }, { word = "were" } ],
+]
+examples = [
+  { bad = "She were late.", fix = "She was late." },
+  { bad = "I knew that it were wrong.", fix = "I knew that it was wrong." },
+  { good = "I wish she were here." },
+  { good = "If only it were true." },
+  { good = "As it were, we left." },
+  { good = "I'd rather he were here." },
+  { good = "John and he were late." },
+]
+
 # Questions, with the verb before its subject: "Is they coming?", "Why do he care?"
 [[rule.variant]]
 message = "\"{1}\" doesn't agree with \"{2}\": use \"{suggestion}\"."
@@ -649,6 +669,28 @@ examples = [
   { good = "Physics is hard." },
 ]
 
+# A plural noun with no determiner: "Arrays decays to pointers."
+[[rule.variant]]
+pattern = [ { pos = "NNS", pos_not = "NN|NNP.*", clause_start = true }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+suggest = ["{3:plural_verb}"]
+antipatterns = [
+  # After a relative pronoun, an -s word is the clause's verb: "The thing that matters is love."
+  [ { words = ["that", "who", "which"] }, { pos = "NNS" } ],
+  [ { words = ["news", "series", "species", "means", "data", "media", "politics", "physics", "mathematics", "economics", "athletics", "ethics", "police", "headquarters"] } ],
+  [ { pos = "NNS" }, { pos = "NNS", pos_not = "NN" }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]?|MD|(VB[DPZ]|MD)\\+RB" } ],
+]
+examples = [
+  { bad = "Arrays decays to pointers.", fix = "Arrays decay to pointers." },
+  { bad = "Because bugs costs money, we test.", fix = "Because bugs cost money, we test." },
+  { good = "Arrays decay to pointers." },
+  { good = "Fewer bugs means happier users." },
+  { good = "Two bytes is enough." },
+  { good = "Physics is hard." },
+  { good = "Savings accounts earn interest." },
+  { good = "The thing that matters is love." },
+  { good = "Hers is the red one." },
+]
+
 # "The dog go", "The cat are", "This car haven't"
 [[rule.variant]]
 pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
@@ -673,7 +715,7 @@ examples = [
 
 # A prepositional phrase after the head noun: "The keys to the car is", "The list of items are".
 [[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
 suggest = ["{9:plural_verb}"]
 examples = [
   { bad = "The keys to the car is missing.", fix = "The keys to the car are missing." },
@@ -681,10 +723,12 @@ examples = [
   { bad = "The boxes in the hall is heavy.", fix = "The boxes in the hall are heavy." },
   { good = "The keys to the car are missing." },
   { good = "The dogs in the yard bark." },
+  { bad = "The return values of this function is ignored.", fix = "The return values of this function are ignored." },
+  { good = "The return value of this function is ignored." },
 ]
 
 [[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
 suggest = ["{9:singular_verb}"]
 antipatterns = [
   # A quantity or group takes its number from what follows "of": "A number of people are".
@@ -755,7 +799,7 @@ examples = [
 
 # "One of the dogs are"
 [[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP|DT" }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
 suggest = ["{6:singular_verb}"]
 examples = [
   { bad = "One of the dogs are barking.", fix = "One of the dogs is barking." },
@@ -766,6 +810,7 @@ examples = [
   { bad = "One of the cars have sold.", fix = "One of the cars has sold." },
   { bad = "One of the cars haven't sold.", fix = "One of the cars hasn't sold." },
   { bad = "Each of the boys don't care.", fix = "Each of the boys doesn't care." },
+  { bad = "Neither of these are portable.", fix = "Neither of these is portable." },
   { good = "One of the dogs is barking." },
   { good = "Each of the boys is here." },
 ]
@@ -1155,6 +1200,32 @@ message = "\"{1}\" doesn't go with the plain verb \"{2}\": drop the \"be\" or us
 suggest = []
 antipatterns = [ [ { lemma = "do" }, { lemma = "be", skip = 10 } ] ]
 examples = [ { bad = "I'm agree." }, { good = "I'm agreeing." }, { good = "It's done." } ]
+
+# "Why does the loop runs forever?": a do-question with a noun subject.
+[[rule.variant]]
+patterns = [
+  [ { words = ["do", "does", "did", "don't", "doesn't", "didn't"], sentence_start = true }, { pos = "DT|PRP\\$" }, { pos = "JJ.*|NN", min = 0, max = 2 }, { pos = "NNS?", pos_not = "NNP.*" }, { pos = "RB", min = 0, max = 1 }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN", mark = true } ],
+]
+suggest = ["{6:base}"]
+message = "Use \"{suggestion}\" after \"{1}\"."
+# A compound noun: "Did the stock prices rise?"
+antipatterns = [ [ { pos = "NNS" }, { pos = "VB|VBP" } ] ]
+examples = [
+  { bad = "Does the loop runs forever?", fix = "Does the loop run forever?" },
+  { good = "Does the loop run forever?" },
+  { good = "Did the stock prices rise?" },
+]
+
+[[rule.variant]]
+pattern = [ { pos = "WRB", sentence_start = true }, { words = ["do", "does", "did", "don't", "doesn't", "didn't"] }, { pos = "DT|PRP\\$" }, { pos = "JJ.*|NN", min = 0, max = 2 }, { pos = "NNS?", pos_not = "NNP.*" }, { pos = "RB", min = 0, max = 1 }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN", mark = true } ]
+suggest = ["{7:base}"]
+message = "Use \"{suggestion}\" after \"{2}\"."
+antipatterns = [ [ { pos = "NNS" }, { pos = "VB|VBP" } ] ]
+examples = [
+  { bad = "Why does the loop runs forever?", fix = "Why does the loop run forever?" },
+  { good = "Why does the loop run forever?" },
+  { good = "Why did the stock prices rise?" },
+]
 
 # "to went": to + a past or -s form.
 [[rule.variant]]

@@ -30,12 +30,12 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `apostrophe-plural` | usage | warning | no | variants | *three apple's*, *The boy's are playing* (no suggestion) |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
 | `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
-| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he* → *does* |
-| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is*; *The list of items are* → *is*; *The man who live* → *lives*; *The news are* → *is* |
+| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he* → *does*; *She were late* → *was* |
+| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is*; *The list of items are* → *is*; *The man who live* → *lives*; *The news are* → *is*; *Arrays decays* → *decay* |
 | `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people*; *one of my friend* → *friends* |
 | `if-would-have` | grammar | warning | yes | patterns | *If I would have known* → *had* |
 | `resumptive-pronoun` | grammar | warning | yes | pattern (`sentence_end`) | *dinner, which it was delicious* → drop *it* |
-| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help*; *I am agree* → *I agree* |
+| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help*; *I am agree* → *I agree*; *Why does the loop runs* → *run* |
 | `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest*; *the most easiest way* → *the easiest way* |
 | `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |
 | `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is*; *There's three* → *There are* |
