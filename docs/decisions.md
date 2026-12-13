@@ -214,3 +214,11 @@ Docs: rule-patterns.md (token patterns).
 Decision: a `spelling` diagnostic on the same span as another rule's is dropped first, and only then are same-span, same-suggestion duplicates removed.
 Why: a rule with no suggestion (`apostrophe-plural` on *apple's*) and a misspelling with none counted as duplicates, so the more severe misspelling won and the rule that knew what was wrong vanished.
 Docs: output.md (ordering and deduplication).
+
+## 2026-12-13: Dialogue doesn't split before a lowercase word
+
+Decision: a `?` or `!` inside closing quotes doesn't end a sentence before a lowercase word (*"Where?" he asked*).
+This refines the 2026-12-10 entry on splitting before lowercase words, which still holds for `.` and for unquoted `?` and `!`.
+Why: every dialogue attribution after a quoted question or exclamation was flagged by `sentence-capital`.
+A `."` before a lowercase word still splits, because dialogue puts a comma there.
+Docs: text-model.md (sentences and tokens).

@@ -46,7 +46,8 @@ impl Abbreviations {
 /// whitespace follows and then an uppercase letter, a digit, an opening quote, or the end.
 /// A single `.` that ends an abbreviation doesn't end a sentence.
 /// A lowercase word also starts a new sentence, unless the terminator is an ellipsis or the
-/// word before a single `.` looks like an abbreviation (one letter, or periods inside it).
+/// word before a single `.` looks like an abbreviation (one letter, or periods inside it), or
+/// the terminator is a `?` or `!` inside closing quotes, as in dialogue (`"Stop!" she said`).
 pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
     let chars: Vec<(usize, char)> = text.char_indices().collect();
     let at = |i: usize| chars.get(i).map_or(text.len(), |&(pos, _)| pos);
@@ -65,9 +66,13 @@ pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
         }
         let single_period = c == '.' && j == i + 1;
         let ellipsis = chars[i..j].iter().any(|x| x.1 == '…') || (j - i >= 2 && c == '.');
+        let asks = chars[i..j].iter().any(|x| matches!(x.1, '?' | '!'));
+        let closers_from = j;
         while j < chars.len() && is_closer(chars[j].1) {
             j += 1;
         }
+        // Dialogue: `"Where?" he asked.` A quoted question or exclamation goes on.
+        let dialogue = asks && chars[closers_from..j].iter().any(|x| is_quote(x.1));
         let mut k = j;
         while k < chars.len() && chars[k].1.is_whitespace() {
             k += 1;
@@ -76,7 +81,7 @@ pub(super) fn split(text: &str, abbrevs: &Abbreviations) -> Vec<Range<usize>> {
             None => true,
             Some(_) if k == j => false,
             Some(&(_, next)) if next.is_lowercase() => {
-                !ellipsis && !(single_period && looks_abbreviated(&text[start..pos]))
+                !ellipsis && !dialogue && !(single_period && looks_abbreviated(&text[start..pos]))
             }
             Some(&(_, next)) => next.is_uppercase() || next.is_ascii_digit() || is_opener(next),
         };
@@ -104,6 +109,10 @@ fn is_terminator(c: char) -> bool {
 
 fn is_closer(c: char) -> bool {
     matches!(c, ')' | ']' | '}' | '"' | '\'' | '’' | '”' | '»')
+}
+
+fn is_quote(c: char) -> bool {
+    matches!(c, '"' | '\'' | '’' | '”' | '»')
 }
 
 fn is_opener(c: char) -> bool {
@@ -160,6 +169,21 @@ mod tests {
             ]
         );
         assert_eq!(sentences("Wait... no."), ["Wait... no."]);
+        assert_eq!(
+            sentences(
+                "\"Where?\" he asked. \u{201C}Stop!\u{201D} she said. \"Go.\" then it ended."
+            ),
+            [
+                "\"Where?\" he asked.",
+                "\u{201C}Stop!\u{201D} she said.",
+                "\"Go.\"",
+                "then it ended."
+            ]
+        );
+        assert_eq!(
+            sentences("We left (why?) then it rained."),
+            ["We left (why?)", "then it rained."]
+        );
     }
 
     #[test]
