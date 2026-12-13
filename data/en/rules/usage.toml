@@ -328,12 +328,15 @@ severity = "info"
 fixable = true
 message = "Use \"fewer\" with a plural noun."
 description = "\"Fewer\" is for things you count (fewer people), \"less\" for amounts (less water)."
-pattern = [ { word = "less", mark = true }, { pos = "JJ.*", min = 0, max = 1 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" } ]
+# After "less", an -s word that's also a verb is the noun: "less bugs".
+pattern = [ { word = "less", mark = true }, { pos = "JJ.*", min = 0, max = 1 }, { pos = "NNS", pos_not = "NN|NNP.*|VB|VBP|VBD|VBN|VBG" } ]
 suggest = ["fewer"]
 examples = [
   { bad = "I have less friends now.", fix = "I have fewer friends now." },
   { good = "I have less money now." },
   { good = "It costs less than ten dollars." },
+  { bad = "Less bugs means happier users.", fix = "Fewer bugs means happier users." },
+  { good = "It runs less often." },
 ]
 
 [[rule]]

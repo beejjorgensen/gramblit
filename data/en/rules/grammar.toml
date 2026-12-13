@@ -842,12 +842,14 @@ pattern = [
 ]
 suggest = ["{3:singular}"]
 antipatterns = [
-  [ { words = ["this", "a", "an", "each", "every", "another"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS" }, { pos = "NN.*|CD|JJ.*" } ],
+  # A plural noun as a modifier: "a sports car". Not before an -s verb ("every bytes counts").
+  [ { words = ["this", "a", "an", "each", "every", "another"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS" }, { pos = "NN.*|CD|JJ.*", pos_not = "VBZ" } ],
   [ { words = ["a", "an"] }, { words = ["lot", "few", "great", "good"] } ],
 ]
 examples = [
   { bad = "I want this apples.", fix = "I want this apple." },
   { bad = "She checks every days.", fix = "She checks every day." },
+  { bad = "Every bytes counts.", fix = "Every byte counts." },
   { good = "This apple is red." },
   { good = "He drives a sports car." },
   { good = "Since this computes the size, it works." },

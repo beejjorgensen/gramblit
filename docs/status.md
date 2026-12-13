@@ -47,6 +47,11 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] f. `verb-form`: *be* + plain verb (*I am agree*)
   - [x] g. Confusables: *a hour*, *an university*, *You're car*, *There going*, *to many*, *can't hardly*, *the most easiest*, *invited my wife and I*; new rule `apostrophe-plural`; spelling yields before duplicates are dropped
   - [x] h. Disambiguation: after *this/that/each*, a plural-noun/-s-verb word is the verb (*Since this computes*, *The dogs that barks*)
+- [x] 18. Rule coverage, round 4: technical prose
+  - [x] a. 50 new `errors.txt` lines and 160 new `clean.txt` sentences, mostly technical prose
+  - [x] b. False positives: noun compounds (*savings accounts earn*), *each … and each … has*, *this functions to work* regression
+  - [x] c. Agreement: bare plural subjects (*Arrays decays*), compounds before a prepositional phrase, *neither of these*, noun do-questions, *he/she/it were*; lexicon: *hers*, *ours*, *yours*, *theirs*
+  - [x] d. `less-fewer` with nouns that are also verbs (*less bugs*); *every bytes counts*
 
 ## Open to-dos
 
@@ -55,3 +60,6 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 * Agreement across an object relative clause (*The man that I met yesterday were*): needs clause structure.
 * Questions led by a wh-phrase longer than one word (*What time do the store open?*).
 * Mass versus count nouns (*There are a lot of problem*) and notional agreement (*These kind of things happens*, *Who are going*).
+* A word with plural-noun and *-s*-verb readings after *this* + a verb (*Does this functions return*) can't be told from a compound (*this savings account*) by tags.
+* *This mean that…*: *mean* is also a noun and adjective, so *this* + *mean* stays ambiguous.
+* A word mentioned as a word (*Pants is a funny word*) looks like a plural subject; quote or italicize it.
