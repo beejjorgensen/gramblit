@@ -20,6 +20,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WORD = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'-]*$")
 VOWELS = "aeiou"
 
+# Verbs whose past tense and participle are the same as the base form ("It cost a lot").
+# WordNet's exception list only has forms that differ from the base, so without this they'd
+# get no past reading at all. Any regular "-ed" form Moby or WordNet gives is kept.
+ZERO_PAST_VERBS = [
+    "bet", "bid", "broadcast", "burst", "cast", "cost", "fit", "forecast", "hurt", "knit",
+    "offset", "outbid", "overcast", "preset", "quit", "recast", "reset", "rid", "shed", "slit",
+    "split", "spread", "sublet", "thrust", "typeset", "undercut", "upset", "wed",
+]
+
 
 def read_curated():
     readings = {}
@@ -163,6 +172,12 @@ def main(moby_path, wn_dir, out_dir):
                     add(word, word, "UH")
                 elif c in "DI":
                     add(word, word, "DT")
+
+    for verb in ZERO_PAST_VERBS:
+        if verb not in curated_verbs:
+            add(verb, verb, "VB", "VBP", "VBD", "VBN")
+            add(third_person(verb), verb, "VBZ")
+            add(gerund(verb), verb, "VBG")
 
     for form, lemmas in verb_exc.items():
         for lemma in lemmas:

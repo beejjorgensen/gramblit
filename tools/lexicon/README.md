@@ -27,4 +27,5 @@ tools/check.sh
 ```
 
 To fix a word's tags, edit `curated.txt` (same format as the lexicon) and regenerate.
+A verb whose past tense and participle equal its base (*cost*, *hurt*) goes in `ZERO_PAST_VERBS` in `generate.py` instead: WordNet's `verb.exc` leaves those out, so they'd get no past reading.
 A curated word keeps exactly the readings listed there, and the generator doesn't add forms for a curated lemma.

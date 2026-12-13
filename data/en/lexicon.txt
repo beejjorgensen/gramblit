@@ -64961,7 +64961,7 @@ bestuddings	bestudding	VBZ
 bestuded	bestud	VBD,VBN
 bestuding	bestud	VBG
 bestuds	bestud	VBZ
-bet	bet	NN,VB,VBP
+bet	bet	NN,VB,VBD,VBN,VBP
 beta	beta	NN
 beta-eucaine	beta-eucaine	NN
 beta-eucaines	beta-eucaine	NNS
@@ -65475,7 +65475,7 @@ bicyclinging	bicycling	VBG
 bicyclings	bicycling	VBZ
 bicyclist	bicyclist	NN
 bicyclists	bicyclist	NNS
-bid	bid	NN,VB,VBP
+bid	bid	NN,VB,VBD,VBN,VBP
 bidarka	bidarka	NN
 bidarkas	bidarka	NNS
 biddabilities	biddability	NNS
@@ -71257,7 +71257,7 @@ broadbill	broadbill	NN
 broadbills	broadbill	NNS
 broadbrim	broadbrim	NN
 broadbrims	broadbrim	NNS
-broadcast	broadcast	JJ,NN,RB,VB,VBP
+broadcast	broadcast	JJ,NN,RB,VB,VBD,VBN,VBP
 broadcasted	broadcast	VBD,VBN
 broadcasted	broadcasted	VB,VBP
 broadcasteded	broadcasted	VBD,VBN
@@ -73178,7 +73178,7 @@ burses	burse	NNS
 bursiform	bursiform	JJ
 bursitis	bursitis	NN
 bursitises	bursitis	NNS
-burst	burst	NN,VB,VBP
+burst	burst	NN,VB,VBD,VBN,VBP
 bursted	burst	VBD,VBN
 burster	burster	JJR,NN
 bursters	burster	NNS
@@ -77463,7 +77463,7 @@ cassoulets	cassoulet	NNS
 cassowaries	cassowaries	NNS
 cassowaries	cassowary	NNS
 cassowary	cassowary	NN
-cast	cast	NN,VB,VBP
+cast	cast	NN,VB,VBD,VBN,VBP
 cast-iron	cast-iron	JJ
 cast-iron-plant	cast-iron-plant	NN
 cast-iron-plants	cast-iron-plant	NNS
@@ -93379,7 +93379,7 @@ cosseting	cosset	VBG
 cossets	cosset	NNS,VBZ
 cossie	cossie	NN
 cossies	cossie	NNS
-cost	cost	NN,VB,VBP
+cost	cost	NN,VB,VBD,VBN,VBP
 cost-account	cost-account	VB,VBP
 cost-accounted	cost-account	VBD,VBN
 cost-accounting	cost-account	VBG
@@ -131785,7 +131785,7 @@ fistulizinging	fistulizing	VBG
 fistulizings	fistulizing	VBZ
 fistulous	fistulous	JJ,NN
 fistulouses	fistulous	NNS
-fit	fit	NN
+fit	fit	NN,VB,VBD,VBN,VBP
 fitch	fitch	NN
 fitcher	fitcher	VB,VBP
 fitchered	fitcher	VBD,VBN
@@ -131806,7 +131806,7 @@ fitment	fitment	NN
 fitments	fitment	NNS
 fitness	fitness	NN
 fitnesses	fitness	NNS
-fits	fit	NNS
+fits	fit	NNS,VBZ
 fittable	fittable	JJ
 fitted	fit	VBD,VBN
 fitted	fitted	JJ
@@ -134543,7 +134543,7 @@ forebrain	forebrain	NN
 forebrains	forebrain	NNS
 forecaddie	forecaddie	NN
 forecaddies	forecaddie	NNS
-forecast	forecast	NN,VB,VBP
+forecast	forecast	NN,VB,VBD,VBN,VBP
 forecasted	forecast	VBD,VBN
 forecasted	forecasted	VB,VBP
 forecasteded	forecasted	VBD,VBN
@@ -155503,7 +155503,7 @@ hursinghar	hursinghar	NN
 hursinghars	hursinghar	NNS
 hurst	hurst	NN
 hursts	hurst	NNS
-hurt	hurt	NN,VB,VBP
+hurt	hurt	NN,VB,VBD,VBN,VBP
 hurtable	hurtable	JJ
 hurted	hurt	VBD,VBN
 hurter	hurter	NN
@@ -174586,7 +174586,7 @@ knights	knight	NNS,VBZ
 knights-errant	knights-errant	NNS
 knish	knish	NN
 knishes	knish	NNS
-knit	knit	NN,VB,VBP
+knit	knit	NN,VB,VBD,VBN,VBP
 knits	knit	NNS,VBZ
 knittable	knittable	JJ
 knitted	knit	VBD,VBN
@@ -210156,7 +210156,7 @@ offs	off	NNS
 offscouring	offscouring	NN
 offscourings	offscouring	NNS
 offscreen	offscreen	JJ
-offset	offset	NN,VB,VBP
+offset	offset	NN,VB,VBD,VBN,VBP
 offseting	offset	VBG
 offsets	offset	NNS,VBZ
 offsetting	offset	VBG
@@ -212563,7 +212563,7 @@ outbetter	outbetter	VB,VBP
 outbettered	outbetter	VBD,VBN
 outbettering	outbetter	VBG
 outbetters	outbetter	VBZ
-outbid	outbid	VB,VBP
+outbid	outbid	VB,VBD,VBN,VBP
 outbidden	outbid	VBD,VBN
 outbidden	outbidden	VB,VBP
 outbiddened	outbidden	VBD,VBN
@@ -216943,7 +216943,7 @@ overcarelessly	overcarelessly	RB
 overcarelessness	overcarelessness	NN
 overcarelessnesses	overcarelessness	NNS
 overcares	overcare	NNS
-overcast	overcast	JJ,NN,VB,VBP
+overcast	overcast	JJ,NN,VB,VBD,VBN,VBP
 overcasted	overcast	VBD,VBN
 overcasting	overcast	VBG
 overcasting	overcasting	NN
@@ -244032,7 +244032,7 @@ preservings	preserving	VBZ
 preses	pres	NNS
 presession	presession	NN
 presessions	presession	NNS
-preset	preset	VB,VBP
+preset	preset	VB,VBD,VBN,VBP
 preseted	preset	VBD,VBN
 preseting	preset	VBG
 presets	preset	VBZ
@@ -252867,7 +252867,7 @@ quisling	quisling	NN
 quislings	quisling	NNS
 quist	quist	NN
 quists	quist	NNS
-quit	quit	JJ,VB,VBP
+quit	quit	JJ,VB,VBD,VBN,VBP
 quitch	quitch	NN
 quitches	quitch	NNS
 quitclaim	quitclaim	NN,VB,VBP
@@ -256665,7 +256665,7 @@ recarving	recarving	VB,VBP
 recarvinged	recarving	VBD,VBN
 recarvinging	recarving	VBG
 recarvings	recarving	VBZ
-recast	recast	NN,VB,VBP
+recast	recast	NN,VB,VBD,VBN,VBP
 recasted	recast	VBD,VBN
 recaster	recaster	NN
 recasters	recaster	NNS
@@ -265954,7 +265954,7 @@ reservists	reservist	NNS
 reservoir	reservoir	NN
 reservoirs	reservoir	NNS
 reses	res	NNS
-reset	reset	NN,VB,VBP
+reset	reset	NN,VB,VBD,VBN,VBP
 reseting	reset	VBG
 resets	reset	NNS,VBZ
 resetter	resetter	NN
@@ -269503,7 +269503,7 @@ ricrac	ricrac	NN
 ricracs	ricrac	NNS
 rictus	rictus	NN
 rictuses	rictus	NNS
-rid	rid	VB,VBP
+rid	rid	VB,VBD,VBN,VBP
 ridabilities	ridability	NNS
 ridability	ridability	NN
 ridable	ridable	JJ
@@ -281274,7 +281274,7 @@ shebeenings	shebeening	NNS
 shebeens	shebeen	NNS
 shechitah	shechitah	NN
 shechitahs	shechitah	NNS
-shed	shed	NN,VBD,VBN
+shed	shed	NN,VB,VBD,VBN,VBP
 shedable	shedable	JJ
 sheddable	sheddable	JJ
 shedder	shedder	NN
@@ -281285,7 +281285,7 @@ sheddinged	shedding	VBD,VBN
 sheddinging	shedding	VBG
 sheddings	shedding	VBZ
 shedlike	shedlike	JJ
-sheds	shed	NNS
+sheds	shed	NNS,VBZ
 sheefish	sheefish	NN
 sheefishes	sheefish	NNS
 sheefishes	sheefishes	NNS
@@ -285328,7 +285328,7 @@ slipware	slipware	NN
 slipwares	slipware	NNS
 slipway	slipway	NN
 slipways	slipway	NNS
-slit	slit	NN,VB,VBP
+slit	slit	NN,VB,VBD,VBN,VBP
 slit-drum	slit-drum	NN
 slit-drums	slit-drum	NNS
 slither	slither	NN,VB,VBP
@@ -289938,7 +289938,7 @@ splinters	splinter	NNS,VBZ
 splintery	splintery	JJ
 splinting	splint	VBG
 splints	splint	NNS,VBZ
-split	split	NN,VB,VBP
+split	split	NN,VB,VBD,VBN,VBP
 split-face	split-face	JJ
 split-level	split-level	JJ
 split-off	split-off	NN
@@ -290426,7 +290426,7 @@ spraying	spray	VBG
 sprayless	sprayless	JJ
 spraylike	spraylike	JJ
 sprays	spray	NNS,VBZ
-spread	spread	JJ,NN,VB,VBP
+spread	spread	JJ,NN,VB,VBD,VBN,VBP
 spread-eagle	spread-eagle	JJ,VB,VBP
 spread-eagled	spread-eagle	VBD,VBN
 spread-eagled	spread-eagled	VB,VBP
@@ -296425,7 +296425,7 @@ sublessee	sublessee	NN
 sublessees	sublessee	NNS
 sublessor	sublessor	NN
 sublessors	sublessor	NNS
-sublet	sublet	NN,VB,VBP
+sublet	sublet	NN,VB,VBD,VBN,VBP
 sublethal	sublethal	JJ
 subleting	sublet	VBG
 sublets	sublet	NNS,VBZ
@@ -308252,7 +308252,7 @@ thruputs	thruput	NNS
 thrush	thrush	NN
 thrushes	thrush	NNS
 thrushlike	thrushlike	JJ
-thrust	thrust	NN,VB,VBP
+thrust	thrust	NN,VB,VBD,VBN,VBP
 thrusted	thrust	VBD,VBN
 thruster	thruster	NN
 thrusters	thruster	NNS
@@ -315300,7 +315300,7 @@ typeholders	typeholder	NNS
 types	type	NNS,VBZ
 typescript	typescript	NN
 typescripts	typescript	NNS
-typeset	typeset	VB,VBP
+typeset	typeset	VB,VBD,VBN,VBP
 typeseting	typeset	VBG
 typesets	typeset	VBZ
 typesetter	typesetter	NN
@@ -320080,7 +320080,7 @@ undercurving	undercurving	VB,VBP
 undercurvinged	undercurving	VBD,VBN
 undercurvinging	undercurving	VBG
 undercurvings	undercurving	VBZ
-undercut	undercut	NN,VB,VBP
+undercut	undercut	NN,VB,VBD,VBN,VBP
 undercuting	undercut	VBG
 undercuts	undercut	NNS,VBZ
 undercutting	undercut	VBG
@@ -334743,7 +334743,7 @@ uprush	uprush	NN
 uprushes	uprush	NNS
 ups	up	NNS,VBZ
 upsadaisy	upsadaisy	UH
-upset	upset	JJ,NN,VB,VBP
+upset	upset	JJ,NN,VB,VBD,VBN,VBP
 upseting	upset	VBG
 upsets	upset	NNS,VBZ
 upsetting	upset	VBG
@@ -340426,7 +340426,7 @@ webwheel	webwheel	NN
 webwheels	webwheel	NNS
 webworm	webworm	NN
 webworms	webworm	NNS
-wed	wed	VB,VBP
+wed	wed	VB,VBD,VBN,VBP
 wedded	wed	VBD,VBN
 wedded	wedded	JJ
 wedding	wed	VBG
