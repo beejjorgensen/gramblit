@@ -179,3 +179,54 @@ We was planning to go, but it rain.
 The man that I met yesterday were kind.
 What time do the store open?
 The dogs that barks all night are ours.
+This function take two arguments.
+The compiler warn you if you forget.
+Arrays decays to pointers.
+The program print the result and exit.
+Each of the threads have its own stack.
+Neither of these are portable.
+The value of the variables are printed.
+The bits that is set tell you the flags.
+A list of the options are below.
+The return value of these functions are ignored.
+The return values of this function is ignored.
+If the pointer are NULL, return early.
+It don't matter much.
+This mean that sizeof won't help.
+What do this code do?
+Why does the loop runs forever?
+Does this functions return a value?
+I want this functions to work.
+Should I uses a macro?
+I've wrote this code before.
+They was compiling it.
+We has finished the project.
+The code compile without errors.
+You needs to free the memory.
+There was many errors.
+Here is the files you asked for.
+It's value is undefined.
+The program run faster then before.
+An pointer is just an address.
+I wrote a algorithm for it.
+Him and I debugged it.
+The memory is free'd later.
+The affect of this change is large.
+Less bugs means happier users.
+These kind of errors is common.
+This type of errors are common.
+Compile it it with gcc.
+I will be explain it later.
+The functions returns a value.
+Many function return void.
+Several pointer were null.
+Every bytes counts.
+This bytes are wasted.
+He maked a mistake.
+She writed the code.
+They buyed a new laptop.
+I have three computer.
+Them are the rules.
+I knew that it were wrong.
+She can't hardly wait.
+It's a pointer to a int.

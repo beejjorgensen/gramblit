@@ -368,6 +368,8 @@ message = "A subject joined by \"and\" is plural: use \"{suggestion}\"."
 description = "Two noun phrases joined by \"and\" at the start of a sentence, each starting with a pronoun, determiner, or possessive, followed by a singular verb. Not fixable: set phrases and titles (\"The Fox and the Hound is a film\") are singular."
 antipatterns = [
   [ { words = ["each", "every"] }, { word = "and" } ],
+  # "each" or "every" makes the whole subject singular: "Each student and each teacher has".
+  [ { words = ["each", "every"], sentence_start = true } ],
   [ { words = ["this", "that"] }, { word = "and" }, { words = ["this", "that"] } ],
   # One person with two titles: "The president and CEO is speaking."
   [ { word = "and" }, { regex = "[A-Z]{2,}", case_sensitive = true } ],
@@ -390,6 +392,7 @@ examples = [
   { bad = "The cat and the dog is outside.", fix = "The cat and the dog are outside." },
   { good = "The cat and the dog are outside." },
   { good = "Each and every one is here." },
+  { good = "Each student and each teacher has a locker." },
   { good = "Bread and butter is my favorite." },
   { good = "This and that is fine." },
   { good = "The president and CEO is speaking today." },
@@ -626,6 +629,8 @@ suggest = ["{5:plural_verb}"]
 antipatterns = [
   [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ],
   [ { words = ["news", "series", "species", "means", "data", "media", "politics", "physics", "mathematics", "economics", "athletics", "ethics", "police", "headquarters"] } ],
+  # Two plural nouns and then a verb make a compound: "The savings accounts earn interest."
+  [ { pos = "NNS" }, { pos = "NNS", pos_not = "NN" }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]?|MD|(VB[DPZ]|MD)\\+RB" } ],
 ]
 examples = [
   { bad = "The dogs runs fast.", fix = "The dogs run fast." },
@@ -638,6 +643,7 @@ examples = [
   { bad = "My shoes doesn't fit.", fix = "My shoes don't fit." },
   { bad = "My shoes hasn't arrived.", fix = "My shoes haven't arrived." },
   { good = "The dogs run fast." },
+  { good = "The savings accounts earn interest." },
   { good = "The news is good." },
   { good = "The data shows a trend." },
   { good = "Physics is hard." },

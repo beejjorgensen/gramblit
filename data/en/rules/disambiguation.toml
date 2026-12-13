@@ -28,12 +28,14 @@ examples = [
 # barks". Not a word with a singular-noun reading. Runs before det-noun, which would make it a noun.
 [[disambiguate]]
 id = "pronoun-verb"
-pattern = [ { words = ["this", "that", "each"] }, { pos = "VBZ", pos_not = "NN|NNP.*", mark = true } ]
+# A verb or "to" after it shows it was a noun after all: "Does this functions return".
+pattern = [ { words = ["this", "that", "each"] }, { pos = "VBZ", pos_not = "NN|NNP.*", mark = true }, { pos = "VB|VBP|VBD|VBZ|MD|TO", not = true } ]
 keep = "VBZ"
 examples = [
   { text = "Since this computes the size, we know it.", token = "computes", tags = "VBZ" },
   { text = "That helps.", token = "helps", tags = "VBZ" },
   { text = "This apple is red.", token = "apple", tags = "NN" },
+  { text = "Does this functions return a value?", token = "functions", tags = "NNS" },
 ]
 
 # After a determiner or possessive, a word that can be a noun isn't a verb or modal.

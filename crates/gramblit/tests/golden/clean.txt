@@ -103,3 +103,35 @@ Each of the three proposals has its strengths. The first is cheap but slow; the 
 The children ran across the field, their shoes soaked with dew. One of them tripped, and the others stopped to help him up. None of them noticed the fox watching from the hedge.
 
 Since this computes the number of bytes needed to store a type, you know its size. That helps. Each costs a dollar. This works.
+
+Since this returns a pointer, you need to free it later. This function takes two arguments and returns their sum. That variable holds the address of the first element. Each element of the array is an int. The compiler warns you if you forget the return type. If the pointer is NULL, the function returns early. The size of an int varies from platform to platform. Arrays decay to pointers when you pass them to functions. This means that sizeof won't give you the array's length. The program prints the result and exits.
+
+The struct contains three fields, each of which is an int. You can cast the result to a double if you need more precision. Strings in C are just arrays of chars that end in a NUL character. What this does is copy the bytes from one buffer to another. The rest of the code is the same as before. Most of the time, you'll want to use size_t for sizes. None of the standard headers defines that macro. A number of functions in the library set errno. The data are stored in a contiguous block of memory. Let the compiler figure out the size for you.
+
+It's up to you whether to check the return value. That's what the static keyword is for. Both the header and the source file need the declaration. Neither the caller nor the callee frees the memory. Either the stack or the heap is fine for this. The bits that are set tell you which flags are on. Calling free twice on the same pointer is undefined behavior. Reading past the end of an array causes all kinds of trouble. Whoever calls this function owns the returned memory. The more you practice, the easier it gets.
+
+There are a few gotchas here, though. Here's an example that shows what I mean. Here are some examples. There's a catch, of course. What's more, the standard says nothing about it. Bear in mind that this behavior is implementation-defined. Note that the loop runs one fewer time than you might expect. This one's a little trickier. Those are the rules; let's see them in action. Few programmers remember all of these.
+
+Fewer bugs means happier users. Less memory is used this way. The number of bytes depends on the type. Two bytes is enough for a short. Ten seconds is a long time to wait. Neither of these is portable. One of the main reasons is speed. Each of the threads has its own stack. Who knows what will happen? Whom you ask matters less than what you ask.
+
+The man who wrote K&R also wrote other books. The function, which we wrote earlier, still works. I've been coding in C for years. She has written several compilers. They've already compiled it. We could have used a macro instead. You might've noticed the semicolon. The output looks like this. It compiles, but it doesn't run. Run the program and see what happens.
+
+Make sure you include stdio.h first. Don't forget the null terminator. Always initialize your variables. Compile it with warnings turned on. Set the flag before you call the function. Put the declaration in a header file. Read the man page for details. The savings accounts earn interest. Does this function return a value? I want this function to work.
+
+The return value of this function is ignored. The function (which returns an int) is declared in math.h. "That's wrong," she said, "but it works." In 1972, Dennis Ritchie created C at Bell Labs. The results, as you can see, are surprising. Not only does it compile, but it also runs fast. Rarely do we see such clean code. Only then did he realize the mistake. Had I known, I would have told you. So does the other one.
+
+Neither does she. Little did they know what was coming. The cat sat on the mat, and the dog lay by the fire. He gave his sister a book and his brother a pen. The faster the code runs, the better. She wants him to leave. I heard them sing. We had the car fixed. He got his hair cut. What she said surprised everyone.
+
+That he lied is obvious. Whether it works depends on the input. The question of whether it works remains open. How it works is a mystery. It's important that he be on time. I suggest that she take the bus. The children's books are on the left. The Joneses are coming to dinner. Its value changes every time. It's been a long day.
+
+There's no place like home. The police have arrested a suspect. Economics is my favorite subject. The scissors are on the table. A pair of scissors is on the table. The jury has reached a verdict. Ten percent of the students are absent. Half of the cake is gone. All of the water is gone. Some of the books are missing.
+
+Each student and each teacher has a locker. Every man, woman, and child was saved. The CEO and founder is speaking. Macaroni and cheese is my favorite dish. Running and swimming are good exercise. Who's afraid of the big bad wolf? Whose turn is it to do the dishes? They're going to put their coats over there. You're going to love your new car. I could hardly believe it.
+
+I couldn't care less. He's used to working late. She used to work late. I have a lot of work to do. There are lots of options. He did it all by himself. The book was written in 1990. The letter has been sent. The house is being painted. The car needs to be washed.
+
+The dog seems happy. They became friends. He remained silent. I feel bad about it. The soup tastes good. She looks tired. He ran quickly. I did well on the test. It's a well-known fact. The data set is large.
+
+The news was broadcast last night. Interest rates were cut yesterday. He quit his job last year. She bet on the wrong horse. The meeting was set for noon. It hurt a lot. I read the book last week. They let us in. He put on his coat. She cast a spell.
+
+I wish she were here. If only it were true. As it were, we left. I'd rather he were here. The sports cars are fast. Systems programs crash often. Fewer errors occurred.
