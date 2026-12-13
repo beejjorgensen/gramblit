@@ -1328,10 +1328,22 @@ examples = [
 [[rule.variant]]
 pattern = [ { word = "to" }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*|CD", mark = true } ]
 suggest = ["{2:base}"]
+antipatterns = [
+  # A relative clause with no "that" can end in a preposition, and the main verb follows:
+  # "The college I went to was", "what we looked forward to was", "the guy Sam talked to seems".
+  [ { pos = "NN.*|WP|WDT|CD", pos_not = "RB" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "PRP|NN.*" }, { pos = "RB|MD", min = 0, max = 2 }, { pos = "VB.*" }, { pos = "RB|RP|PRP|TO|VB", min = 0, max = 3 }, { word = "to" }, { pos = "VBD|VBZ" } ],
+]
 examples = [
   { bad = "I want to went home.", fix = "I want to go home." },
+  { bad = "Yesterday I wanted to went home.", fix = "Yesterday I wanted to go home." },
   { good = "I want to go home." },
   { good = "I went to bed." },
+  { good = "The first one I went to was DEF CON II." },
+  { good = "The first college I went to was Yuba College." },
+  { good = "What we really looked forward to was the break." },
+  { good = "The guy Sam talked to seems nice." },
+  { good = "The movie my brother took me to was long." },
+  { good = "The place we used to go to was closed." },
 ]
 
 # "I seen it": a subject + a participle with no auxiliary.
