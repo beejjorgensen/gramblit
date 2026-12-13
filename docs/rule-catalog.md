@@ -29,17 +29,17 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `compound-verb` | usage | warning | no | variants | *will payoff* → *pay off*; *to setup the server* → *set up* |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
 | `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
-| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't* |
-| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is* |
-| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people* |
+| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he* → *does* |
+| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is*; *The list of items are* → *is*; *The man who live* → *lives*; *The news are* → *is* |
+| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people*; *one of my friend* → *friends* |
 | `if-would-have` | grammar | warning | yes | patterns | *If I would have known* → *had* |
 | `resumptive-pronoun` | grammar | warning | yes | pattern (`sentence_end`) | *dinner, which it was delicious* → drop *it* |
-| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw* |
+| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help* |
 | `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest* |
 | `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |
-| `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is* |
+| `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is*; *There's three* → *There are* |
 | `compound-subject-verb` | grammar | warning | no | variants | *the cat and the dog is* → *are*; *my brother and I goes* → *go* |
-| `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went* |
+| `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went*; *Us students need* → *We* |
 | `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me* |
 | `who-whom` | grammar | warning | yes | pattern | *the man whom lives here* → *who* |
 | `sentence-capital` | punctuation | warning | yes | pattern (`sentence_start`) | *the end. then…* → *Then* |

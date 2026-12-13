@@ -149,6 +149,22 @@ examples = [
   { good = "Her brother and her sister are here." },
 ]
 
+# "Us students need help": "us" with a noun as the subject.
+[[rule.variant]]
+pattern = [
+  { word = "us", clause_start = true, mark = true },
+  { pos = "JJ.*", min = 0, max = 1 },
+  { pos = "NNS" },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB" },
+]
+suggest = ["we"]
+examples = [
+  { bad = "Us students need help.", fix = "We students need help." },
+  { good = "We students need help." },
+  { good = "Give us kids a break." },
+]
+
 # "Me and my brother went": the object pronoun first.
 [[rule.variant]]
 pattern = [
@@ -498,6 +514,52 @@ suggest = ["were"]
 antipatterns = []
 examples = [ { bad = "They was late.", fix = "They were late." }, { good = "It was late." }, { bad = "You was right.", fix = "You were right." }, { good = "The book I lent you was great." }, { bad = "We went, and we was happy.", fix = "We went, and we were happy." }, { bad = "John and we was late.", fix = "John and we were late." } ]
 
+# Questions, with the verb before its subject: "Is they coming?", "Why do he care?"
+[[rule.variant]]
+message = "\"{1}\" doesn't agree with \"{2}\": use \"{suggestion}\"."
+pattern = [ { lemma = ["be", "have", "do"], verb_number = "singular", sentence_start = true, mark = true }, { words = ["they", "we", "you"] } ]
+suggest = ["{1:plural_verb}"]
+examples = [
+  { bad = "Is they coming?", fix = "Are they coming?" },
+  { bad = "Was you there?", fix = "Were you there?" },
+  { bad = "Doesn't they care?", fix = "Don't they care?" },
+  { good = "Are they coming?" },
+  { good = "Is it true?" },
+]
+
+[[rule.variant]]
+message = "\"{2}\" doesn't agree with \"{3}\": use \"{suggestion}\"."
+pattern = [ { pos = "WRB", sentence_start = true }, { lemma = ["be", "have", "do"], verb_number = "singular", mark = true }, { words = ["they", "we", "you"] } ]
+suggest = ["{2:plural_verb}"]
+examples = [ { bad = "Why does they care?", fix = "Why do they care?" }, { good = "Why do they care?" } ]
+
+[[rule.variant]]
+message = "\"{1}\" doesn't agree with \"{2}\": use \"{suggestion}\"."
+pattern = [ { lemma = ["be", "have", "do"], verb_number = "plural", sentence_start = true, mark = true }, { words = ["he", "she", "it"] } ]
+suggest = ["{1:singular_verb}"]
+antipatterns = [
+  # The subjunctive: "Were he to go".
+  [ { words = ["were", "weren't"] }, { words = ["he", "she", "it"] } ],
+  # Commands: "Do it now", "Have it your way".
+  [ { words = ["do", "don't", "have"] }, { word = "it" } ],
+]
+examples = [
+  { bad = "Are he ready?", fix = "Is he ready?" },
+  { bad = "Do she know the way?", fix = "Does she know the way?" },
+  { bad = "Have she finished?", fix = "Has she finished?" },
+  { good = "Is he ready?" },
+  { good = "Were he to go, we would follow." },
+  { good = "Do it now." },
+  { good = "Have it your way." },
+]
+
+[[rule.variant]]
+message = "\"{2}\" doesn't agree with \"{3}\": use \"{suggestion}\"."
+pattern = [ { pos = "WRB", sentence_start = true }, { lemma = ["be", "have", "do"], verb_number = "plural", mark = true }, { words = ["he", "she", "it"] } ]
+suggest = ["{2:singular_verb}"]
+antipatterns = [ [ { words = ["were", "weren't"] }, { words = ["he", "she", "it"] } ] ]
+examples = [ { bad = "How do she know?", fix = "How does she know?" }, { good = "How does she know?" } ]
+
 [[rule]]
 id = "noun-verb-agreement"
 category = "grammar"
@@ -555,6 +617,70 @@ examples = [
   { good = "The rest are here." },
   { good = "The fish are biting." },
   { good = "If the cat were here, it would be fine." },
+]
+
+# A prepositional phrase after the head noun: "The keys to the car is", "The list of items are".
+[[rule.variant]]
+pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+suggest = ["{9:plural_verb}"]
+examples = [
+  { bad = "The keys to the car is missing.", fix = "The keys to the car are missing." },
+  { bad = "The results of the test was surprising.", fix = "The results of the test were surprising." },
+  { bad = "The boxes in the hall is heavy.", fix = "The boxes in the hall are heavy." },
+  { good = "The keys to the car are missing." },
+  { good = "The dogs in the yard bark." },
+]
+
+[[rule.variant]]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{9:singular_verb}"]
+antipatterns = [
+  # A quantity or group takes its number from what follows "of": "A number of people are".
+  [ { words = ["number", "lot", "lots", "majority", "minority", "rest", "remainder", "bulk", "plenty", "half", "part", "percent", "percentage", "proportion", "portion", "fraction", "third", "quarter", "variety", "range", "array", "assortment", "host", "bunch", "couple", "handful", "dozen", "score", "group", "kind", "sort", "type", "total", "series", "pair", "set", "selection", "mix", "plethora", "multitude", "team", "family", "staff", "crew", "committee", "band", "audience", "class", "board", "council", "jury", "army", "crowd", "panel"] }, { word = "of" } ],
+  [ { words = ["aircraft", "athletics", "bison", "cattle", "data", "deer", "economics", "ethics", "fish", "headquarters", "mathematics", "means", "media", "moose", "news", "offspring", "physics", "police", "politics", "salmon", "series", "sheep", "species", "swine", "trout"] } ],
+  [ { words = ["if", "though", "unless"] }, { word = "were", skip = 9 } ],
+]
+examples = [
+  { bad = "The list of items are on the table.", fix = "The list of items is on the table." },
+  { bad = "The price of the tickets have gone up.", fix = "The price of the tickets has gone up." },
+  { bad = "The book on the shelves are mine.", fix = "The book on the shelves is mine." },
+  { good = "The list of items is on the table." },
+  { good = "A number of people are here." },
+  { good = "The rest of the books are here." },
+  { good = "A variety of options are available." },
+  { good = "The majority of voters are angry." },
+]
+
+# A subject relative clause takes the number of its noun: "The man who live next door".
+[[rule.variant]]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["who", "that", "which"] }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{6:singular_verb}"]
+examples = [
+  { bad = "The man who live next door is nice.", fix = "The man who lives next door is nice." },
+  { good = "The man who lives next door is nice." },
+  { good = "The man that I met was kind." },
+  { good = "The idea that dogs bark is old." },
+]
+
+[[rule.variant]]
+pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["who", "that", "which"] }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+suggest = ["{6:plural_verb}"]
+antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
+examples = [
+  { bad = "The dogs who barks all night are ours.", fix = "The dogs who bark all night are ours." },
+  { good = "The dogs that bark all night are ours." },
+]
+
+# Plural in form, never in meaning: "The news are bad."
+[[rule.variant]]
+pattern = [ { words = ["news", "mathematics", "physics", "measles"] }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{3:singular_verb}"]
+antipatterns = []
+examples = [
+  { bad = "The news are bad.", fix = "The news is bad." },
+  { bad = "Mathematics are hard.", fix = "Mathematics is hard." },
+  { good = "The news is bad." },
+  { good = "Physics students are smart." },
 ]
 
 # "Everyone have"
@@ -676,6 +802,30 @@ examples = [
   { bad = "It drew over a thousand peoples.", fix = "It drew over a thousand people." },
   { good = "The two peoples share a border." },
   { good = "Many peoples live in the region." },
+]
+
+# "One of my friend is here": "one of" picks from a plural.
+[[rule.variant]]
+pattern = [
+  { words = ["one", "each", "either", "neither"] },
+  { word = "of" },
+  { words = ["the", "my", "your", "his", "her", "its", "our", "their", "these", "those"] },
+  { pos = "JJ.*", min = 0, max = 2 },
+  { pos = "NN", pos_not = "NNS|VB.*|JJ.*|NNP.*|CD|DT|RB", mark = true },
+  { pos = "NN.*|POS", not = true },
+]
+message = "\"{1} of\" picks from a plural: \"{suggestion}\"?"
+suggest = ["{5:plural}"]
+antipatterns = [
+  [ { words = ["team", "family", "staff", "crew", "class", "group", "couple", "pair", "band", "committee", "public", "faculty", "clergy", "police", "jury", "army", "party", "crowd", "rest", "dozen", "hundred", "thousand", "million", "same", "sheep", "fish", "deer", "series", "species"] } ],
+]
+examples = [
+  { bad = "One of my friend is here.", fix = "One of my friends is here." },
+  { bad = "Each of the student has a book.", fix = "Each of the students has a book." },
+  { good = "One of my friends is here." },
+  { good = "One of the family is here." },
+  { good = "One of a kind." },
+  { good = "One of the water bottles leaked." },
 ]
 
 [[rule]]
@@ -869,6 +1019,51 @@ examples = [
   { good = "Did you guys see that?" },
   { good = "Does he like it?" },
 ]
+
+[[rule.variant]]
+pattern = [
+  { pos = "WRB", sentence_start = true },
+  { words = ["do", "does", "did", "don't", "doesn't", "didn't"] },
+  { words = ["i", "you", "he", "she", "it", "we", "they"] },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN", mark = true },
+]
+suggest = ["{5:base}"]
+message = "Use \"{suggestion}\" after \"{2} {3}\"."
+examples = [ { bad = "Where does she lives?", fix = "Where does she live?" }, { good = "Where does she live?" } ]
+
+# "Can you helps me?", "Has he ate?": an inverted modal or "have".
+[[rule.variant]]
+pattern = [
+  { pos = "MD|MD\\+RB", sentence_start = true },
+  { words = ["i", "you", "he", "she", "it", "we", "they"] },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN|NNP.*|JJ.*", mark = true },
+]
+suggest = ["{4:base}"]
+message = "Use \"{suggestion}\" after \"{1} {2}\"."
+examples = [ { bad = "Can you helps me?", fix = "Can you help me?" }, { good = "Can you help me?" }, { good = "Will they come?" } ]
+
+[[rule.variant]]
+pattern = [
+  { lemma = "have", sentence_start = true },
+  { words = ["i", "you", "he", "she", "it", "we", "they"] },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBD", pos_not = "VBN", mark = true },
+]
+suggest = ["{4:past_participle}"]
+message = "Use \"{suggestion}\" after \"{1} {2}\"."
+examples = [ { bad = "Has he ate yet?", fix = "Has he eaten yet?" }, { good = "Has he eaten yet?" }, { good = "Had he known, he would have come." } ]
+
+# "can't swims": a modal that can't be a noun, then an -s form that can also be a plural noun.
+[[rule.variant]]
+pattern = [
+  { words = ["can't", "cannot", "won't", "wouldn't", "shouldn't", "couldn't", "mustn't", "could", "would", "should", "might", "shall"] },
+  { pos = "RB", min = 0, max = 2 },
+  { pos = "VBZ", pos_not = "VB|VBP|VBN|NN|NNP.*|JJ.*", mark = true },
+]
+suggest = ["{3:base}"]
+examples = [ { bad = "She can't swims.", fix = "She can't swim." }, { good = "She can't swim." }, { good = "The garbage can smells bad." } ]
 
 # "to went": to + a past or -s form.
 [[rule.variant]]
