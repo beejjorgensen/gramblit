@@ -32,3 +32,20 @@ examples = [
   { text = "The can is empty.", token = "can", tags = "NN" },
   { text = "Their run ended.", token = "run", tags = "NN" },
 ]
+
+# After a subject pronoun that starts a clause, a present-tense verb that can also be a singular
+# noun is the verb: "Everybody love the show", "it rain". Not when it can also be an adverb,
+# adjective, or preposition ("Everyone present voted").
+[[disambiguate]]
+id = "subject-verb"
+pattern = [
+  { words = ["i", "he", "she", "it", "we", "they", "you", "everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBP", pos_not = "RB|JJ.*|IN", mark = true },
+]
+remove = "NN"
+examples = [
+  { text = "Everybody love the show.", token = "love", tags = "VB,VBP" },
+  { text = "We fish on Sundays.", token = "fish", tags = "VB,VBP" },
+  { text = "Everyone present voted.", token = "present", tags = "JJ,NN,VB,VBP" },
+]
