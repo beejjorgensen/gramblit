@@ -23,6 +23,19 @@ examples = [
   { text = "I want to can peaches.", token = "can", tags = "VB" },
 ]
 
+# A singular "this", "that", or "each" can't take a plural noun, so a following word that's a
+# plural noun or an -s verb is the verb: "Since this computes", "That helps", "The dogs that
+# barks". Not a word with a singular-noun reading. Runs before det-noun, which would make it a noun.
+[[disambiguate]]
+id = "pronoun-verb"
+pattern = [ { words = ["this", "that", "each"] }, { pos = "VBZ", pos_not = "NN|NNP.*", mark = true } ]
+keep = "VBZ"
+examples = [
+  { text = "Since this computes the size, we know it.", token = "computes", tags = "VBZ" },
+  { text = "That helps.", token = "helps", tags = "VBZ" },
+  { text = "This apple is red.", token = "apple", tags = "NN" },
+]
+
 # After a determiner or possessive, a word that can be a noun isn't a verb or modal.
 [[disambiguate]]
 id = "det-noun"

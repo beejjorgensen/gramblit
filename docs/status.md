@@ -46,6 +46,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] e. Disambiguation: a verb after a clause-initial subject pronoun; lexicon past readings for zero-past and prefixed verbs (*cost*, *overcome*)
   - [x] f. `verb-form`: *be* + plain verb (*I am agree*)
   - [x] g. Confusables: *a hour*, *an university*, *You're car*, *There going*, *to many*, *can't hardly*, *the most easiest*, *invited my wife and I*; new rule `apostrophe-plural`; spelling yields before duplicates are dropped
+  - [x] h. Disambiguation: after *this/that/each*, a plural-noun/-s-verb word is the verb (*Since this computes*, *The dogs that barks*)
 
 ## Open to-dos
 
@@ -53,5 +54,4 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 * Compound noun subjects without a second determiner (*My brother and sister is*): *my friend and colleague is* names one person, so number can't be told from tags.
 * Agreement across an object relative clause (*The man that I met yesterday were*): needs clause structure.
 * Questions led by a wh-phrase longer than one word (*What time do the store open?*).
-* *that* as a relative pronoun is tagged `DT`, so the `det-noun` disambiguation makes the next verb a noun (*The dogs that barks*).
 * Mass versus count nouns (*There are a lot of problem*) and notional agreement (*These kind of things happens*, *Who are going*).

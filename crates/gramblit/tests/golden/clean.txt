@@ -101,3 +101,5 @@ She asked me where I had been. I told her the truth: I had been at the library, 
 Each of the three proposals has its strengths. The first is cheap but slow; the second is fast but risky; the third, which the board seems to favor, costs more than either of the others. Whichever we choose, we should decide soon.
 
 The children ran across the field, their shoes soaked with dew. One of them tripped, and the others stopped to help him up. None of them noticed the fox watching from the hedge.
+
+Since this computes the number of bytes needed to store a type, you know its size. That helps. Each costs a dollar. This works.
