@@ -321,111 +321,20 @@ pattern = [
   { pos = "DT|PRP\\$|CD|PRP|NNP" },
   { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
   { pos = "RB", min = 0, max = 1 },
-  { word = "is", mark = true },
+  { verb_number = "singular", mark = true },
 ]
-suggest = ["are"]
-examples = [ { bad = "The cat and the dog is outside.", fix = "The cat and the dog are outside." }, { good = "The cat and the dog are outside." }, { good = "Each and every one is here." }, { good = "Bread and butter is my favorite." }, { good = "This and that is fine." }, { good = "The president and CEO is speaking today." }, { good = "My mother and father's house is big." } ]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "was", mark = true },
-]
-suggest = ["were"]
-examples = [ { bad = "He and his sister was late.", fix = "He and his sister were late." } ]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "has", mark = true },
-]
-suggest = ["have"]
-examples = [ { bad = "My aunt and my uncle has a farm.", fix = "My aunt and my uncle have a farm." } ]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "does", mark = true },
-]
-suggest = ["do"]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "doesn't", mark = true },
-]
-suggest = ["don't"]
-examples = [ { bad = "She and I doesn't agree.", fix = "She and I don't agree." } ]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "isn't", mark = true },
-]
-suggest = ["aren't"]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "wasn't", mark = true },
-]
-suggest = ["weren't"]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "hasn't", mark = true },
-]
-suggest = ["haven't"]
-
-[[rule.variant]]
-pattern = [
-  { pos = "DT|PRP\\$|CD|PRP", sentence_start = true },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { word = "and" },
-  { pos = "DT|PRP\\$|CD|PRP|NNP" },
-  { pos = "JJ|NNS?|NNPS?", min = 0, max = 3 },
-  { pos = "RB", min = 0, max = 1 },
-  { pos = "VBZ", mark = true },
-]
-antipatterns = [ [ { lemma = ["be", "have", "do"], pos = "VBZ" } ] ]
-suggest = ["{7:base}"]
+suggest = ["{7:plural_verb}"]
 examples = [
+  { bad = "The cat and the dog is outside.", fix = "The cat and the dog are outside." },
+  { good = "The cat and the dog are outside." },
+  { good = "Each and every one is here." },
+  { good = "Bread and butter is my favorite." },
+  { good = "This and that is fine." },
+  { good = "The president and CEO is speaking today." },
+  { good = "My mother and father's house is big." },
+  { bad = "He and his sister was late.", fix = "He and his sister were late." },
+  { bad = "My aunt and my uncle has a farm.", fix = "My aunt and my uncle have a farm." },
+  { bad = "She and I doesn't agree.", fix = "She and I don't agree." },
   { bad = "My brother and I goes to the park every Saturday.", fix = "My brother and I go to the park every Saturday." },
   { good = "My brother and I go to the park every Saturday." },
   { good = "My friend and colleague runs the lab." },
@@ -598,197 +507,101 @@ description = "A noun-phrase subject at the start of a sentence or clause whose 
 antipatterns = [
   [ { words = ["aircraft", "athletics", "bison", "cattle", "data", "deer", "economics", "ethics", "fish", "headquarters", "mathematics", "means", "media", "moose", "news", "offspring", "physics", "police", "politics", "salmon", "series", "sheep", "species", "swine", "trout"] } ],
   [ { words = ["team", "government", "family", "staff", "police", "crew", "committee", "band", "audience", "group", "couple", "majority", "public", "company", "class", "board", "council", "jury", "army", "club", "party", "crowd", "rest", "remainder", "bulk"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBP|VBD|VBP\\+RB|VBD\\+RB" } ],
+  # The subjunctive: "If the cat were here".
+  [ { words = ["if", "though", "unless"] }, { word = "were", skip = 5 } ],
 ]
 
-# "The dogs runs"
+# "The dogs runs", "The apples is", "My shoes doesn't"
 [[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { pos = "VBZ", mark = true } ]
-suggest = ["{5:base}"]
-antipatterns = [ [ { lemma = ["be"], pos = "VBZ" } ], [ { words = ["news", "series", "species", "means", "data", "media", "politics", "physics", "mathematics", "economics", "athletics", "ethics", "police", "headquarters"] } ], [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
+pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+suggest = ["{5:plural_verb}"]
+antipatterns = [
+  [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ],
+  [ { words = ["news", "series", "species", "means", "data", "media", "politics", "physics", "mathematics", "economics", "athletics", "ethics", "police", "headquarters"] } ],
+]
 examples = [
   { bad = "The dogs runs fast.", fix = "The dogs run fast." },
   { bad = "My kids loves pizza.", fix = "My kids love pizza." },
   { bad = "The new rules has changed.", fix = "The new rules have changed." },
+  { bad = "The apples is red.", fix = "The apples are red." },
+  { bad = "The apples was red.", fix = "The apples were red." },
+  { bad = "The apples isn't ripe.", fix = "The apples aren't ripe." },
+  { bad = "The apples wasn't ripe.", fix = "The apples weren't ripe." },
+  { bad = "My shoes doesn't fit.", fix = "My shoes don't fit." },
+  { bad = "My shoes hasn't arrived.", fix = "My shoes haven't arrived." },
   { good = "The dogs run fast." },
   { good = "The news is good." },
   { good = "The data shows a trend." },
+  { good = "Physics is hard." },
 ]
 
+# "The dog go", "The cat are", "This car haven't"
 [[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { word = "is", mark = true } ]
-suggest = ["are"]
-antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
-examples = [ { bad = "The apples is red.", fix = "The apples are red." }, { good = "Physics is hard." } ]
-
-[[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { word = "was", mark = true } ]
-suggest = ["were"]
-antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
-examples = [ { bad = "The apples was red.", fix = "The apples were red." } ]
-
-[[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { word = "isn't", mark = true } ]
-suggest = ["aren't"]
-antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
-examples = [ { bad = "The apples isn't ripe.", fix = "The apples aren't ripe." } ]
-
-[[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { word = "wasn't", mark = true } ]
-suggest = ["weren't"]
-antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
-examples = [ { bad = "The apples wasn't ripe.", fix = "The apples weren't ripe." } ]
-
-[[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { word = "doesn't", mark = true } ]
-suggest = ["don't"]
-antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
-examples = [ { bad = "My shoes doesn't fit.", fix = "My shoes don't fit." } ]
-
-[[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { word = "hasn't", mark = true } ]
-suggest = ["haven't"]
-antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
-
-# "The dog go"
-examples = [ { bad = "My shoes hasn't arrived.", fix = "My shoes haven't arrived." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { pos = "VBP", pos_not = "NN.*|JJ.*|VBD|VBN|VBZ", mark = true } ]
-suggest = ["{5:present_3s}"]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{5:singular_verb}"]
 examples = [
   { bad = "The dog go outside.", fix = "The dog goes outside." },
   { bad = "This car have a dent.", fix = "This car has a dent." },
+  { bad = "The cat are asleep.", fix = "The cat is asleep." },
+  { bad = "The cat were asleep.", fix = "The cat was asleep." },
+  { bad = "The cat aren't hungry.", fix = "The cat isn't hungry." },
+  { bad = "The cat weren't hungry.", fix = "The cat wasn't hungry." },
+  { bad = "The cat don’t care.", fix = "The cat doesn't care." },
+  { bad = "This car haven't moved.", fix = "This car hasn't moved." },
   { good = "The dog goes outside." },
   { good = "The dog house is red." },
   { good = "The team are winning." },
+  { good = "The government are divided." },
+  { good = "The rest are here." },
+  { good = "The fish are biting." },
+  { good = "If the cat were here, it would be fine." },
 ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "are", mark = true } ]
-suggest = ["is"]
-examples = [ { bad = "The cat are asleep.", fix = "The cat is asleep." }, { good = "The government are divided." }, { good = "The rest are here." }, { good = "The fish are biting." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "were", mark = true } ]
-suggest = ["was"]
-# The subjunctive: "If the cat were here".
-antipatterns = [ [ { words = ["if", "though", "unless"] }, { word = "were", skip = 5 } ] ]
-examples = [ { bad = "The cat were asleep.", fix = "The cat was asleep." }, { good = "If the cat were here, it would be fine." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "aren't", mark = true } ]
-suggest = ["isn't"]
-examples = [ { bad = "The cat aren't hungry.", fix = "The cat isn't hungry." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "weren't", mark = true } ]
-suggest = ["wasn't"]
-examples = [ { bad = "The cat weren't hungry.", fix = "The cat wasn't hungry." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "don't", mark = true } ]
-suggest = ["doesn't"]
-examples = [ { bad = "The cat don’t care.", fix = "The cat doesn't care." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { word = "haven't", mark = true } ]
-suggest = ["hasn't"]
 
 # "Everyone have"
-examples = [ { bad = "This car haven't moved.", fix = "This car hasn't moved." } ]
-
 [[rule.variant]]
-patterns = [
-  [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { pos = "VBP", pos_not = "NN.*|JJ.*|VBD|VBN|VBZ", mark = true } ],
-]
-suggest = ["{3:present_3s}"]
+pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{3:singular_verb}"]
 examples = [
   { bad = "Everyone have a book.", fix = "Everyone has a book." },
   { bad = "Nobody know the answer.", fix = "Nobody knows the answer." },
+  { bad = "Everybody are here.", fix = "Everybody is here." },
+  { bad = "Everybody were here.", fix = "Everybody was here." },
+  { bad = "Everyone aren't happy.", fix = "Everyone isn't happy." },
+  { bad = "Everyone weren't happy.", fix = "Everyone wasn't happy." },
+  { bad = "Everyone don't agree.", fix = "Everyone doesn't agree." },
+  { bad = "Everyone haven't voted.", fix = "Everyone hasn't voted." },
   { good = "Everyone has a book." },
   { good = "We made everyone laugh." },
 ]
 
+# "One of the dogs are"
 [[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { word = "are", mark = true } ]
-suggest = ["is"]
-examples = [ { bad = "Everybody are here.", fix = "Everybody is here." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { word = "were", mark = true } ]
-suggest = ["was"]
-examples = [ { bad = "Everybody were here.", fix = "Everybody was here." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { word = "aren't", mark = true } ]
-suggest = ["isn't"]
-examples = [ { bad = "Everyone aren't happy.", fix = "Everyone isn't happy." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { word = "weren't", mark = true } ]
-suggest = ["wasn't"]
-examples = [ { bad = "Everyone weren't happy.", fix = "Everyone wasn't happy." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { word = "don't", mark = true } ]
-suggest = ["doesn't"]
-examples = [ { bad = "Everyone don't agree.", fix = "Everyone doesn't agree." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { pos = "RB", min = 0, max = 1 }, { word = "haven't", mark = true } ]
-suggest = ["hasn't"]
-examples = [ { bad = "Everyone haven't voted.", fix = "Everyone hasn't voted." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "are", mark = true } ]
-suggest = ["is"]
-examples = [ { bad = "One of the dogs are barking.", fix = "One of the dogs is barking." }, { bad = "Each of them have a key.", fix = "Each of them has a key." }, { good = "One of the dogs is barking." }, { good = "Each of the boys is here." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "were", mark = true } ]
-suggest = ["was"]
-examples = [ { bad = "One of the dogs were barking.", fix = "One of the dogs was barking." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "aren't", mark = true } ]
-suggest = ["isn't"]
-examples = [ { bad = "One of the dogs aren't here.", fix = "One of the dogs isn't here." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "weren't", mark = true } ]
-suggest = ["wasn't"]
-examples = [ { bad = "One of the dogs weren't here.", fix = "One of the dogs wasn't here." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "have", mark = true } ]
-suggest = ["has"]
-examples = [ { bad = "One of the cars have sold.", fix = "One of the cars has sold." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "haven't", mark = true } ]
-suggest = ["hasn't"]
-examples = [ { bad = "One of the cars haven't sold.", fix = "One of the cars hasn't sold." } ]
-
-[[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { word = "don't", mark = true } ]
-suggest = ["doesn't"]
-examples = [ { bad = "Each of the boys don't care.", fix = "Each of the boys doesn't care." } ]
+pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP" }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{6:singular_verb}"]
+examples = [
+  { bad = "One of the dogs are barking.", fix = "One of the dogs is barking." },
+  { bad = "Each of them have a key.", fix = "Each of them has a key." },
+  { bad = "One of the dogs were barking.", fix = "One of the dogs was barking." },
+  { bad = "One of the dogs aren't here.", fix = "One of the dogs isn't here." },
+  { bad = "One of the dogs weren't here.", fix = "One of the dogs wasn't here." },
+  { bad = "One of the cars have sold.", fix = "One of the cars has sold." },
+  { bad = "One of the cars haven't sold.", fix = "One of the cars hasn't sold." },
+  { bad = "Each of the boys don't care.", fix = "Each of the boys doesn't care." },
+  { good = "One of the dogs is barking." },
+  { good = "Each of the boys is here." },
+]
 
 # A gerund phrase as the subject is singular: "Learning a new language are hard."
 # Only with a singular object noun, so "Flying planes are" (either reading) is left alone.
 [[rule.variant]]
-pattern = [ { pos = "VBG", clause_start = true }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*" }, { word = "are", mark = true } ]
-suggest = ["is"]
+pattern = [ { pos = "VBG", clause_start = true }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*" }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{5:singular_verb}"]
 examples = [
   { bad = "Learning a new language are difficult.", fix = "Learning a new language is difficult." },
+  { bad = "Fixing the old car were hard.", fix = "Fixing the old car was hard." },
   { good = "Learning a new language is difficult." },
   { good = "Flying planes are dangerous." },
 ]
-
-[[rule.variant]]
-pattern = [ { pos = "VBG", clause_start = true }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*" }, { word = "were", mark = true } ]
-suggest = ["was"]
-examples = [ { bad = "Fixing the old car were hard.", fix = "Fixing the old car was hard." } ]
 
 [[rule]]
 id = "determiner-noun-agreement"
@@ -874,16 +687,17 @@ description = "In \"there is\" and \"there are\" the verb agrees with the noun t
 
 [[rule.variant]]
 patterns = [
-  [ { word = "there" }, { word = "is", mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
-  [ { word = "here", sentence_start = true }, { word = "is", mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
-  [ { word = "there" }, { word = "is", mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
-  [ { word = "here", sentence_start = true }, { word = "is", mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
+  [ { word = "there" }, { words = ["is", "was"], mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
+  [ { word = "here", sentence_start = true }, { words = ["is", "was"], mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
+  [ { word = "there" }, { words = ["is", "was"], mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
+  [ { word = "here", sentence_start = true }, { words = ["is", "was"], mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
 ]
-suggest = ["are"]
+suggest = ["{2:plural_verb}"]
 antipatterns = [ [ { words = ["lots", "plenty", "loads", "tons"] } ] ]
 examples = [
   { bad = "There is many people here.", fix = "There are many people here." },
   { bad = "Here is the results.", fix = "Here are the results." },
+  { bad = "There was two cars.", fix = "There were two cars." },
   { good = "There are many people here." },
   { good = "There is news from home." },
   { good = "There is lots of time." },
@@ -891,16 +705,21 @@ examples = [
   { good = "The problem here is many people forget." },
 ]
 
+# "There's three cats": the contraction with a plural.
 [[rule.variant]]
 patterns = [
-  [ { word = "there" }, { word = "was", mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
-  [ { word = "here", sentence_start = true }, { word = "was", mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
-  [ { word = "there" }, { word = "was", mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
-  [ { word = "here", sentence_start = true }, { word = "was", mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
+  [ { word = "there's", mark = true }, { words = ["many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] } ],
+  [ { word = "there's", mark = true }, { words = ["the", "some", "no", "these", "those", "my", "your", "his", "her", "our", "their"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|NNP.*" }, { pos = "NN.*", not = true } ],
 ]
-suggest = ["were"]
+message = "The noun after \"{1}\" is the subject: use \"{suggestion}\"."
+suggest = ["there are"]
 antipatterns = [ [ { words = ["lots", "plenty", "loads", "tons"] } ] ]
-examples = [ { bad = "There was two cars.", fix = "There were two cars." } ]
+examples = [
+  { bad = "There's three cats outside.", fix = "There are three cats outside." },
+  { bad = "I think there's two left.", fix = "I think there are two left." },
+  { good = "There's a cat outside." },
+  { good = "There's lots of time." },
+]
 
 [[rule.variant]]
 pattern = [ { words = ["there", "here"] }, { word = "are", mark = true }, { words = ["a", "an", "another", "one"] } ]

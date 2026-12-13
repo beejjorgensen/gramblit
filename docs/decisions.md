@@ -191,3 +191,13 @@ Decision: a misspelling's suggestions start with regular-inflection repairs of t
 Why: backends rank by edit distance, so *technologys* got *technology* first; the repair is almost always what the writer meant.
 Generating every wrong *-ys* plural into `irregular-forms` was the alternative, at over 6,000 entries.
 Docs: spelling.md (diagnostics).
+
+## 2026-12-13: `verb_number` pattern key and verb-number transforms
+
+Decision: an element key `verb_number` (`singular` or `plural`) matches a finite verb by the number its form shows, and the transforms `singular_verb` and `plural_verb` turn it into the other number.
+*be*, *have*, and *do* use a fixed table (*were* → *was*, *haven't* → *hasn't*); other verbs inflect through the lexicon.
+A `VBP` word that can also be a past tense or participle (*put*, *come*) shows no number, which keeps the old rules' `pos_not = "VBD|VBN"` behavior.
+Why: agreement rules repeated each variant once per verb form (*is, was, isn't, wasn't, doesn't, hasn't, VBZ*, and the plural set), 25 variants in `noun-verb-agreement` alone.
+Every new subject shape, such as a noun followed by a prepositional phrase, would have had to be copied that many times.
+The rewrite left the golden output unchanged.
+Docs: rule-patterns.md (token patterns, transforms).

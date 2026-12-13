@@ -35,12 +35,42 @@ pub(crate) struct Element {
     pub(crate) sentence_start: Option<bool>,
     pub(crate) clause_start: Option<bool>,
     pub(crate) sentence_end: Option<bool>,
+    pub(crate) verb_number: Option<Number>,
     pub(crate) case_sensitive: bool,
     pub(crate) not: bool,
     pub(crate) min: usize,
     pub(crate) max: usize,
     pub(crate) skip: usize,
     pub(crate) mark: bool,
+}
+
+/// The grammatical number a finite verb form shows, for `verb_number`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Number {
+    Singular,
+    Plural,
+}
+
+impl Number {
+    /// The number `t` shows for certain as a finite verb, if any: *is, was, has, goes,
+    /// doesn't* are singular; *are, were, have, go, don't* are plural. A form that could
+    /// also be a past tense or participle (*put, come*) shows no number, nor does *am*.
+    pub(crate) fn of(t: &TokenView) -> Option<Number> {
+        match t.lower.as_str() {
+            "was" | "wasn't" => return Some(Number::Singular),
+            "were" | "weren't" => return Some(Number::Plural),
+            "am" => return None,
+            _ => {}
+        }
+        let has = |tag: &str| t.tags.iter().any(|t| t == tag);
+        if has("VBZ") || has("VBZ+RB") {
+            Some(Number::Singular)
+        } else if (has("VBP") || has("VBP+RB")) && !has("VBD") && !has("VBN") {
+            Some(Number::Plural)
+        } else {
+            None
+        }
+    }
 }
 
 /// A sentence's tokens as patterns see them.

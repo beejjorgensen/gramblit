@@ -24,6 +24,9 @@ enum Op {
     Inflect(&'static str),
     /// Personal pronoun case: `true` for subject (`me` → `I`), `false` for object.
     Case(bool),
+    /// A finite verb in the other number: `true` for singular (`are` → `is`), `false`
+    /// for plural (`goes` → `go`).
+    VerbNumber(bool),
 }
 
 /// Subject and object forms of the personal pronouns, for the `subject` and `object`
@@ -37,6 +40,20 @@ const PRONOUN_CASES: &[(&str, &str)] = &[
     ("who", "whom"),
     ("you", "you"),
     ("it", "it"),
+];
+
+/// Singular and plural finite forms of *be*, *have*, and *do* that `inflect` can't pair up
+/// (the plural ones share a tag with the base form or the past), for `singular_verb` and
+/// `plural_verb`.
+const VERB_NUMBERS: &[(&str, &str)] = &[
+    ("is", "are"),
+    ("was", "were"),
+    ("isn't", "aren't"),
+    ("wasn't", "weren't"),
+    ("has", "have"),
+    ("hasn't", "haven't"),
+    ("does", "do"),
+    ("doesn't", "don't"),
 ];
 
 /// What a placeholder can refer to, for checking a template when its rule loads.
@@ -157,6 +174,8 @@ fn parse_op(op: &str) -> Result<Op, String> {
         "gerund" => Op::Inflect("VBG"),
         "subject" => Op::Case(true),
         "object" => Op::Case(false),
+        "singular_verb" => Op::VerbNumber(true),
+        "plural_verb" => Op::VerbNumber(false),
         _ => return Err(format!("unknown transform \"{op}\"")),
     })
 }
@@ -177,7 +196,34 @@ fn apply(op: Option<Op>, text: &str, lex: &Lexicon, strict: bool) -> Option<Stri
             None if strict => return None,
             None => text.to_owned(),
         },
+        Some(Op::VerbNumber(singular)) => match verb_number(lex, text, singular) {
+            Some(w) => w,
+            None if strict => return None,
+            None => text.to_owned(),
+        },
     })
+}
+
+/// The finite verb `text` in the singular (`true`) or plural: from [`VERB_NUMBERS`] for
+/// *be*, *have*, and *do*, otherwise by inflection (`go` ↔ `goes`). Curly apostrophes count
+/// as straight ones.
+fn verb_number(lex: &Lexicon, text: &str, singular: bool) -> Option<String> {
+    let straight = text.replace('’', "'");
+    let fixed = VERB_NUMBERS.iter().find_map(|&(sg, pl)| {
+        let (from, to) = if singular { (pl, sg) } else { (sg, pl) };
+        from.eq_ignore_ascii_case(&straight).then_some(to)
+    });
+    if let Some(w) = fixed {
+        return Some(w.to_owned());
+    }
+    if VERB_NUMBERS
+        .iter()
+        .any(|&(sg, pl)| [sg, pl].iter().any(|w| w.eq_ignore_ascii_case(&straight)))
+    {
+        // Already in the number asked for.
+        return Some(text.to_owned());
+    }
+    inflect(lex, text, if singular { "VBZ" } else { "VB" })
 }
 
 /// `text` (a personal pronoun in either case, any letter case) in the subject or object case.
@@ -318,6 +364,22 @@ mod tests {
             "any letter case is recognized; case is restored for the whole suggestion later"
         );
         assert_eq!(render("{1:subject}", &g, &[], true), None, "not a pronoun");
+        let v = ["", "are", "goes", "don’t", "were", "have"];
+        assert_eq!(
+            render(
+                "{1:singular_verb} {2:plural_verb} {3:singular_verb} {4:singular_verb} {5:singular_verb}",
+                &v,
+                &[],
+                true
+            )
+            .unwrap(),
+            "is go doesn't was has"
+        );
+        assert_eq!(
+            render("{1:plural_verb} {2:singular_verb}", &v, &[], true).unwrap(),
+            "are goes",
+            "a verb already in that number stays"
+        );
         assert_eq!(
             render("{2:past}", &g, &[], false).unwrap(),
             "child",

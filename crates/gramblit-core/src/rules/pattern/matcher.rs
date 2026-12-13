@@ -2,7 +2,7 @@
 
 use std::ops::Range;
 
-use super::{Element, Pattern, TokenView, Tokens};
+use super::{Element, Number, Pattern, TokenView, Tokens};
 
 /// Search effort per start position before giving up, so a pathological pattern can't hang.
 const STEP_LIMIT: usize = 20_000;
@@ -166,7 +166,8 @@ fn element_matches(e: &Element, t: &TokenView, same: impl Fn(usize) -> bool) -> 
         && e.pos_not
             .as_ref()
             .is_none_or(|p| !t.tags.iter().any(|tag| p.is_match(tag)))
-        && e.same_as.is_none_or(same);
+        && e.same_as.is_none_or(same)
+        && e.verb_number.is_none_or(|n| Number::of(t) == Some(n));
     ok != e.not
 }
 
@@ -249,6 +250,19 @@ mod tests {
             spans(&pattern(r#"[{ regex = "at" }]"#), &t),
             [] as [Range<usize>; 0],
             "regex is anchored"
+        );
+    }
+
+    #[test]
+    fn verb_number() {
+        let t = toks("is/VBZ were/VBD don't/VBP+RB go/VB,VBP put/VBD,VBN,VBP am/VBP runs/NNS,VBZ");
+        let sg = pattern(r#"[{ verb_number = "singular" }]"#);
+        let pl = pattern(r#"[{ verb_number = "plural" }]"#);
+        assert_eq!(spans(&sg, &t), [0..1, 6..7]);
+        assert_eq!(
+            spans(&pl, &t),
+            [1..2, 2..3, 3..4],
+            "a form that's also a past (put) shows no number, nor does am"
         );
     }
 

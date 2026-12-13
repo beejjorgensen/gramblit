@@ -2,7 +2,7 @@
 
 use regex::{Regex, RegexBuilder};
 
-use super::{Element, Pattern, normalize_quotes};
+use super::{Element, Number, Pattern, normalize_quotes};
 use crate::rules::schema::ElementDef;
 
 /// Compiles and checks one pattern. Errors are messages without a location.
@@ -41,6 +41,16 @@ fn element(index: usize, d: &ElementDef) -> Result<Element, String> {
         Some(n) => Some(n - 1),
         None => None,
     };
+    let verb_number = match d.verb_number.as_deref() {
+        None => None,
+        Some("singular") => Some(Number::Singular),
+        Some("plural") => Some(Number::Plural),
+        Some(other) => {
+            return Err(format!(
+                "verb_number must be \"singular\" or \"plural\", not \"{other}\""
+            ));
+        }
+    };
     Ok(Element {
         word: d.word.as_deref().map(fold),
         words: d
@@ -66,6 +76,7 @@ fn element(index: usize, d: &ElementDef) -> Result<Element, String> {
         sentence_start: d.sentence_start,
         clause_start: d.clause_start,
         sentence_end: d.sentence_end,
+        verb_number,
         case_sensitive: d.case_sensitive,
         not: d.not,
         min,

@@ -24,6 +24,7 @@ Every condition in an element must hold for the element to match (they're ANDed)
 | `sentence_start` | bool | The token is (or isn't) the first word of its sentence |
 | `clause_start` | bool | The token is (or isn't) the first word of a clause: of its sentence, or after `;` or `:`, after *because, although, though, when, whenever, while, whereas, if, unless,* or *that*, or after a comma and *but*, *yet*, or *so*. Not after *, and* (it may end a list) nor after words that are also prepositions (*since, after, before, until, as*). |
 | `sentence_end` | bool | The token is (or isn't) the last word of its sentence, not counting punctuation after it |
+| `verb_number` | string | The token is a finite verb whose form shows this number, `singular` or `plural`. Singular: an `VBZ` or `VBZ+RB` tag (*is, has, goes, doesn't*), or *was*/*wasn't*. Plural: *were*/*weren't*, or a `VBP` or `VBP+RB` tag on a word that can't also be a past tense or participle (*are, have, go, don't*, but not *put* or *come*). *Am* has neither. |
 | `case_sensitive` | bool | Turns off case folding for `word`, `words`, and `regex` (default `false`) |
 | `not` | bool | Negates the whole element. It then matches any single token that *fails* the conditions. |
 
@@ -65,6 +66,7 @@ Transforms:
 | `lower`, `upper`, `capitalize` | Change the letter case |
 | `plural`, `singular` | Noun inflection, using the [lexicon](text-model.md#lexicon) |
 | `base`, `past`, `past_participle`, `present_3s`, `gerund` | Verb inflection, using the lexicon |
+| `singular_verb`, `plural_verb` | A finite verb in that number: *are* → *is*, *don't* → *doesn't*, *goes* → *go*. A verb already in that number stays as it is. |
 | `subject`, `object` | Personal pronoun case: *me* → *I*, *him* → *he*, *whom* → *who*, and back (*you* and *it* stay as they are) |
 
 An inflection uses the word's readings of the same part of speech first, so the verb *saw* inflects as *see* and the noun as *saw*.

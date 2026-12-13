@@ -103,6 +103,7 @@ pub(crate) struct ElementDef {
     pub(crate) sentence_start: Option<bool>,
     pub(crate) clause_start: Option<bool>,
     pub(crate) sentence_end: Option<bool>,
+    pub(crate) verb_number: Option<String>,
     #[serde(default)]
     pub(crate) case_sensitive: bool,
     #[serde(default)]
