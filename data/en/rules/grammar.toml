@@ -467,7 +467,7 @@ antipatterns = [
   [ { regex = ",", not = true }, { words = ["and", "or", "nor"] }, { words = ["i", "we", "they", "you"] } ],
   [ { words = ["i", "we", "they", "you"] }, { pos = "RB", min = 0, max = 1 }, { lemma = "be" } ],
   # "We kids loved it", "You guys are": the pronoun goes with a noun.
-  [ { words = ["we", "you"] }, { pos = "NNS" }, { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB" } ],
+  [ { words = ["we", "you"] }, { pos = "NNS" }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]|MD|(VB[DPZ]|MD)\\+RB", pos_not = "RB" } ],
   # A Roman numeral: "World War I ends the chapter."
   [ { regex = "[A-Z].*", case_sensitive = true, pos = "NN.*" }, { word = "I", case_sensitive = true } ],
 ]
@@ -480,6 +480,9 @@ examples = [
   { good = "World War I ends the chapter." },
   { good = "You kids are noisy." },
   { good = "We kids loved it." },
+  { good = "We kids love it." },
+  { good = "We guys always lose." },
+  { bad = "We looks forward to working with you.", fix = "We look forward to working with you." },
   { bad = "It rained, and they goes home.", fix = "It rained, and they go home." },
 ]
 
@@ -691,6 +694,21 @@ examples = [
   { good = "Hers is the red one." },
 ]
 
+# The same with adjectives: "Previous studies has shown".
+[[rule.variant]]
+pattern = [ { pos = "JJ.*", pos_not = "NN.*|DT|RB|VB.*|PRP.*|CD|IN", clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+suggest = ["{5:plural_verb}"]
+antipatterns = [
+  [ { words = ["that", "who", "which"] }, { pos = "NNS" } ],
+  [ { words = ["news", "series", "species", "means", "data", "media", "politics", "physics", "mathematics", "economics", "athletics", "ethics", "police", "headquarters"] } ],
+  [ { pos = "NNS" }, { pos = "NNS", pos_not = "NN" }, { pos = "RB", min = 0, max = 1 }, { pos = "VB[DPZ]?|MD|(VB[DPZ]|MD)\\+RB" } ],
+]
+examples = [
+  { bad = "Previous studies has shown mixed results.", fix = "Previous studies have shown mixed results." },
+  { good = "Previous studies have shown mixed results." },
+  { good = "Theoretical physics is hard." },
+]
+
 # "The dog go", "The cat are", "This car haven't"
 [[rule.variant]]
 pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
@@ -732,7 +750,8 @@ pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "t
 suggest = ["{9:singular_verb}"]
 antipatterns = [
   # A quantity or group takes its number from what follows "of": "A number of people are".
-  [ { words = ["number", "lot", "lots", "majority", "minority", "rest", "remainder", "bulk", "plenty", "half", "part", "percent", "percentage", "proportion", "portion", "fraction", "third", "quarter", "variety", "range", "array", "assortment", "host", "bunch", "couple", "handful", "dozen", "score", "group", "kind", "sort", "type", "total", "series", "pair", "set", "selection", "mix", "plethora", "multitude", "team", "family", "staff", "crew", "committee", "band", "audience", "class", "board", "council", "jury", "army", "crowd", "panel"] }, { word = "of" } ],
+  [ { words = ["a", "an"] }, { pos = "JJ.*", min = 0, max = 1 }, { word = "number" } ],
+  [ { words = ["lot", "lots", "majority", "minority", "rest", "remainder", "bulk", "plenty", "half", "part", "percent", "percentage", "proportion", "portion", "fraction", "third", "quarter", "variety", "range", "array", "assortment", "host", "bunch", "couple", "handful", "dozen", "score", "group", "kind", "sort", "type", "total", "series", "pair", "set", "selection", "mix", "plethora", "multitude", "team", "family", "staff", "crew", "committee", "band", "audience", "class", "board", "council", "jury", "army", "crowd", "panel"] }, { word = "of" } ],
   [ { words = ["aircraft", "athletics", "bison", "cattle", "data", "deer", "economics", "ethics", "fish", "headquarters", "mathematics", "means", "media", "moose", "news", "offspring", "physics", "police", "politics", "salmon", "series", "sheep", "species", "swine", "trout"] } ],
   [ { words = ["if", "though", "unless"] }, { word = "were", skip = 9 } ],
 ]
@@ -742,6 +761,8 @@ examples = [
   { bad = "The book on the shelves are mine.", fix = "The book on the shelves is mine." },
   { good = "The list of items is on the table." },
   { good = "A number of people are here." },
+  { good = "A large number of people are here." },
+  { bad = "The number of complaints have dropped.", fix = "The number of complaints has dropped." },
   { good = "The rest of the books are here." },
   { good = "A variety of options are available." },
   { good = "The majority of voters are angry." },
@@ -799,7 +820,7 @@ examples = [
 
 # "One of the dogs are"
 [[rule.variant]]
-pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP|DT" }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+pattern = [ { words = ["one", "each", "either", "neither"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS|PRP|DT" }, { verb_number = "plural", pos_not = "NNS|JJ.*", mark = true } ]
 suggest = ["{6:singular_verb}"]
 examples = [
   { bad = "One of the dogs are barking.", fix = "One of the dogs is barking." },
@@ -811,8 +832,74 @@ examples = [
   { bad = "One of the cars haven't sold.", fix = "One of the cars hasn't sold." },
   { bad = "Each of the boys don't care.", fix = "Each of the boys doesn't care." },
   { bad = "Neither of these are portable.", fix = "Neither of these is portable." },
+  { bad = "Each of the students need a pencil.", fix = "Each of the students needs a pencil." },
+  { good = "Each of the students needs a pencil." },
   { good = "One of the dogs is barking." },
   { good = "Each of the boys is here." },
+]
+
+# "Everyone in the office were"
+[[rule.variant]]
+pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{7:singular_verb}"]
+examples = [
+  { bad = "Everyone in the office were surprised.", fix = "Everyone in the office was surprised." },
+  { good = "Everyone in the office was surprised." },
+  { good = "Everyone at the parties was happy." },
+]
+
+# A quantity of something uncountable is singular: "A lot of time were wasted", "None of the cake were left".
+[[rule.variant]]
+pattern = [ { words = ["a", "the"], clause_start = true }, { words = ["lot", "rest", "bulk", "remainder"] }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{8:singular_verb}"]
+antipatterns = [
+  [ { words = ["team", "family", "staff", "crew", "committee", "band", "audience", "class", "board", "council", "jury", "army", "crowd", "panel", "government", "public", "company", "group", "majority", "minority"] } ],
+  [ { words = ["aircraft", "athletics", "bison", "cattle", "data", "deer", "economics", "ethics", "fish", "headquarters", "mathematics", "means", "media", "moose", "news", "offspring", "physics", "police", "politics", "salmon", "series", "sheep", "species", "swine", "trout"] } ],
+]
+examples = [
+  { bad = "A lot of time were wasted.", fix = "A lot of time was wasted." },
+  { good = "A lot of time was wasted." },
+  { good = "A lot of people were there." },
+  { good = "The rest of the staff were tired." },
+]
+
+[[rule.variant]]
+pattern = [ { words = ["none", "all", "most", "some", "half", "lots", "plenty"], clause_start = true }, { word = "of" }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+suggest = ["{7:singular_verb}"]
+antipatterns = [
+  [ { words = ["team", "family", "staff", "crew", "committee", "band", "audience", "class", "board", "council", "jury", "army", "crowd", "panel", "government", "public", "company", "group", "majority", "minority"] } ],
+  [ { words = ["aircraft", "athletics", "bison", "cattle", "data", "deer", "economics", "ethics", "fish", "headquarters", "mathematics", "means", "media", "moose", "news", "offspring", "physics", "police", "politics", "salmon", "series", "sheep", "species", "swine", "trout"] } ],
+]
+examples = [
+  { bad = "None of the cake were left.", fix = "None of the cake was left." },
+  { bad = "Most of the money have gone.", fix = "Most of the money has gone." },
+  { good = "None of the cake is left." },
+  { good = "Most of the cakes are gone." },
+  { good = "Some of the staff were unhappy." },
+  { good = "None of the data are lost." },
+  { good = "All of them are here." },
+]
+
+# With "either … or" and "neither … nor", the verb agrees with the nearer subject.
+[[rule.variant]]
+pattern = [ { words = ["either", "neither"], clause_start = true }, { words = ["or", "nor"], skip = 6 }, { pos = "DT|PRP\\$", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+suggest = ["{7:plural_verb}"]
+examples = [
+  { bad = "Neither the teacher nor the students was ready.", fix = "Neither the teacher nor the students were ready." },
+  { good = "Neither the teacher nor the students were ready." },
+  { good = "Either the cars or the bike is red." },
+  { good = "Either my parents or my sister knows." },
+]
+
+# A name with a relative clause: "Sarah, who handle billing".
+[[rule.variant]]
+pattern = [ { pos = "NNP", pos_not = "NNPS|NNS" }, { regex = "," }, { word = "who" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NNS|JJ.*", mark = true } ]
+suggest = ["{5:singular_verb}"]
+antipatterns = [ [ { words = ["and", "or", "&"] }, { pos = "NNP" } ] ]
+examples = [
+  { bad = "I've copied Sarah, who handle billing.", fix = "I've copied Sarah, who handles billing." },
+  { good = "I've copied Sarah, who handles billing." },
+  { good = "Sarah and Tom, who handle billing, are out." },
 ]
 
 # A gerund phrase as the subject is singular: "Learning a new language are hard."

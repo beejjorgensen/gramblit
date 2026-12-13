@@ -52,6 +52,10 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] b. False positives: noun compounds (*savings accounts earn*), *each … and each … has*, *this functions to work* regression
   - [x] c. Agreement: bare plural subjects (*Arrays decays*), compounds before a prepositional phrase, *neither of these*, noun do-questions, *he/she/it were*; lexicon: *hers*, *ours*, *yours*, *theirs*
   - [x] d. `less-fewer` with nouns that are also verbs (*less bugs*); *every bytes counts*
+- [x] 19. Rule coverage, round 5: fiction, business, academic, casual
+  - [x] a. 59 new `errors.txt` lines and 66 new `clean.txt` sentences; dialogue (*"Stop!" she said*) no longer splits before the lowercase word
+  - [x] b. `clause_start` after *which*, *who*, *whom*
+  - [x] c. Agreement: *everyone in the office*, *the number of*, quantity + *of* + mass noun, *each of … need*, *either/neither … or/nor*, name + *, who*, adjective + bare plural subject, *we looks forward*
 
 ## Open to-dos
 
@@ -63,3 +67,5 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 * A word with plural-noun and *-s*-verb readings after *this* + a verb (*Does this functions return*) can't be told from a compound (*this savings account*) by tags.
 * *This mean that…*: *mean* is also a noun and adjective, so *this* + *mean* stays ambiguous.
 * A word mentioned as a word (*Pants is a funny word*) looks like a plural subject; quote or italicize it.
+* A noun subject whose verb is also a noun (*a dog bark*, *The analysis reveal*) or whose head is also an adjective (*This paper argue*) isn't checked.
+* Tense agreement across coordinated verbs (*He paused, looked back, and keep walking*).
