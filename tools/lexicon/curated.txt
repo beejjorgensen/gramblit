@@ -200,7 +200,12 @@ tomorrow	tomorrow	RB
 yesterday	yesterday	RB
 again	again	RB
 away	away	RB
-back	back	RB
+back	back	NN,JJ,RB,VB,VBP
+backs	back	NNS,VBZ
+backed	back	VBD,VBN
+backed	backed	JJ
+backing	back	VBG
+backing	backing	NN
 ever	ever	RB
 really	really	RB
 rather	rather	RB

@@ -15392,7 +15392,13 @@ bacillus	NN	bacillus
 bacillus	NNS	bacilluses
 bacitracin	NN	bacitracin
 bacitracin	NNS	bacitracins
+back	NN	back
 back	NNS	backs
+back	VB	back
+back	VBD	backed
+back	VBG	backing
+back	VBN	backed
+back	VBZ	backs
 back-check	VB	back-check
 back-check	VBD	back-checked
 back-check	VBG	back-checking

@@ -37,6 +37,25 @@ examples = [
   { good = "The idea's time has come, and its time is now." },
 ]
 
+# "its back" as "returned": "I hope its back soon", "Glad its back!". Without a cue it's the
+# noun ("behind its back"), and "I see its back." is ambiguous, so it's left alone.
+[[rule.variant]]
+patterns = [
+  [ { word = "its", mark = true }, { word = "back" }, { words = ["soon", "again", "home", "now", "already", "yet", "from", "early", "late", "today", "tonight", "tomorrow", "safe", "safely"] } ],
+  [ { lemma = ["glad", "happy", "good", "great", "nice", "relieved", "pleased", "thrilled", "excited", "delighted", "hope", "hear"] }, { word = "its", mark = true }, { word = "back" }, { pos = "[.!?]" } ],
+]
+suggest = ["it's"]
+antipatterns = [
+  [ { words = ["behind", "on", "off", "at", "to", "across", "down", "up", "over", "of", "with", "in", "into", "onto", "from", "against", "along", "by", "for", "around", "under"] }, { word = "its" }, { word = "back" } ],
+  [ { lemma = ["watch", "scratch", "turn", "arch", "hurt", "break", "rub", "stab", "cover", "injure", "strain", "pat", "straighten", "show", "wash", "massage", "bend", "rest"] }, { word = "its" }, { word = "back" } ],
+]
+examples = [
+  { bad = "It broke, but its back again.", fix = "It broke, but it's back again." },
+  { good = "They talked behind its back." },
+  { good = "The cat arched its back again." },
+  { good = "The beetle landed on its back again." },
+]
+
 # "it's" before a noun that's followed by a verb: "it's tail is".
 [[rule.variant]]
 pattern = [ { word = "it's", mark = true }, { pos = "NNS?" }, { pos = "VB[DZ]|MD" } ]
@@ -199,6 +218,29 @@ examples = [
   { good = "That's your right, of course." },
 ]
 
+# "your back" as "returned": "I hope your back soon", "Glad your back!". Without a cue it's the
+# noun ("behind your back"), and "I see your back." is ambiguous, so it's left alone.
+[[rule.variant]]
+patterns = [
+  [ { word = "your", mark = true }, { word = "back" }, { words = ["soon", "again", "home", "now", "already", "yet", "from", "early", "late", "today", "tonight", "tomorrow", "safe", "safely"] } ],
+  [ { lemma = ["glad", "happy", "good", "great", "nice", "relieved", "pleased", "thrilled", "excited", "delighted", "hope", "hear"] }, { word = "your", mark = true }, { word = "back" }, { pos = "[.!?]" } ],
+]
+suggest = ["you're"]
+antipatterns = [
+  [ { words = ["behind", "on", "off", "at", "to", "across", "down", "up", "over", "of", "with", "in", "into", "onto", "from", "against", "along", "by", "for", "around", "under"] }, { word = "your" }, { word = "back" } ],
+  [ { lemma = ["watch", "scratch", "turn", "arch", "hurt", "break", "rub", "stab", "cover", "injure", "strain", "pat", "straighten", "show", "wash", "massage", "bend", "rest"] }, { word = "your" }, { word = "back" } ],
+]
+examples = [
+  { bad = "I hope your back soon.", fix = "I hope you're back soon." },
+  { bad = "Your back again?", fix = "You're back again?" },
+  { bad = "So glad your back!", fix = "So glad you're back!" },
+  { good = "They talked behind your back." },
+  { good = "Watch your back!" },
+  { good = "Don't turn your back on them again." },
+  { good = "I see your back." },
+  { good = "Your back hurts." },
+]
+
 # "You're car is red": "you're" before a noun and its verb.
 [[rule.variant]]
 pattern = [ { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "VB.*|JJ.*|RB|IN|DT|PRP.*" }, { pos = "VB[DPZ]|MD" } ]
@@ -257,6 +299,25 @@ examples = [
   { good = "The upper bits have their remaining high bits set." },
   { good = "It maps values into their corresponding real indices." },
   { good = "It uses knowledge of their underlying layout." },
+]
+
+# "their back" as "returned": "I hope their back soon", "Glad their back!". Without a cue it's the
+# noun ("behind their back"), and "I see their back." is ambiguous, so it's left alone.
+[[rule.variant]]
+patterns = [
+  [ { word = "their", mark = true }, { word = "back" }, { words = ["soon", "again", "home", "now", "already", "yet", "from", "early", "late", "today", "tonight", "tomorrow", "safe", "safely"] } ],
+  [ { lemma = ["glad", "happy", "good", "great", "nice", "relieved", "pleased", "thrilled", "excited", "delighted", "hope", "hear"] }, { word = "their", mark = true }, { word = "back" }, { pos = "[.!?]" } ],
+]
+suggest = ["they're"]
+antipatterns = [
+  [ { words = ["behind", "on", "off", "at", "to", "across", "down", "up", "over", "of", "with", "in", "into", "onto", "from", "against", "along", "by", "for", "around", "under"] }, { word = "their" }, { word = "back" } ],
+  [ { lemma = ["watch", "scratch", "turn", "arch", "hurt", "break", "rub", "stab", "cover", "injure", "strain", "pat", "straighten", "show", "wash", "massage", "bend", "rest"] }, { word = "their" }, { word = "back" } ],
+]
+examples = [
+  { bad = "I heard their back from the trip.", fix = "I heard they're back from the trip." },
+  { good = "They talked behind their back." },
+  { good = "The cats arched their backs." },
+  { good = "Rest their back now and then." },
 ]
 
 # "their" ending a sentence: "I left it over their."

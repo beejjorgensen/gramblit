@@ -60067,7 +60067,7 @@ bacillus	bacillus	NN
 bacilluses	bacillus	NNS
 bacitracin	bacitracin	NN
 bacitracins	bacitracin	NNS
-back	back	RB
+back	back	JJ,NN,RB,VB,VBP
 back-alley	back-alley	JJ
 back-and-forth	back-and-forth	JJ
 back-check	back-check	VB,VBP
@@ -60182,6 +60182,7 @@ backdown	backdown	NN
 backdowns	backdown	NNS
 backdrop	backdrop	NN
 backdrops	backdrop	NNS
+backed	back	VBD,VBN
 backed	backed	JJ
 backer	backer	JJR,NN
 backer-up	backer-up	NN
@@ -60230,6 +60231,7 @@ backhauls	backhaul	NNS
 backhouse	backhouse	NN
 backhouses	backhouse	NNS
 backhouses	backhouses	NNS
+backing	back	VBG
 backing	backing	NN
 backings	backing	NNS
 backlash	backlash	NN
@@ -60261,7 +60263,7 @@ backrest	backrest	NN
 backrests	backrest	NNS
 backrope	backrope	NN
 backropes	backrope	NNS
-backs	back	NNS
+backs	back	NNS,VBZ
 backsaw	backsaw	NN
 backsaws	backsaw	NNS
 backscatter	backscatter	NN

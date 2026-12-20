@@ -255,3 +255,13 @@ Decision: a word the backend reports as misspelled isn't sent again in the same 
 Why: hunspell spends about 20 ms finding suggestions for each unknown word, which was nearly all of a run's time, and the same unknown words (names, jargon) repeat.
 On a 4,200-word changelog the time went from 4.2 s to 1.9 s, with identical output.
 Docs: spelling.md (backend protocol), architecture.md (crate layout), status.md.
+
+## 2026-12-20: "your back" is the noun unless a cue says "returned"
+
+Decision: *back* has noun, adjective, and verb readings as well as the adverb, so the possessive + adverb variants of `its-its`, `your-youre`, and `their-there-theyre` no longer fire on it.
+A narrower variant flags *your/their/its back* only before a cue such as *soon*, *again*, or *from* (*I hope your back soon*), or at a sentence end after *glad*, *hope*, or *hear* (*So glad your back!*).
+It never fires after a preposition or a verb like *watch* or *turn*.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings": here the correct reading (*behind your back*, *arched its back*) is the common one, so it wins.
+"I see your back." is ambiguous and is left alone.
+Why: *back* was curated as an adverb only, so "He talked behind your back" was flagged as *you're*.
+Docs: rule-catalog.md (on by default).

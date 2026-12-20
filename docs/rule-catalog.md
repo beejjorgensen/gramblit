@@ -16,7 +16,7 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
 | `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
 | `its-its` | usage | error | no | variants | *its raining*, *its gone*, *Its time to* → *it's*; *it's tail*, *all of it's leaves* → *its* |
-| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right* → *you're*; *You're car is* → *Your* |
+| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right*, *I hope your back soon* → *you're*; *You're car is* → *Your* |
 | `their-there-theyre` | usage | error | no | variants | *their is*, *over their.* → *there*; *there car* → *their car*; *There going*, *Their coming over* → *They're* |
 | `then-than` | usage | error | no | patterns | *bigger then*, *more expensive then* → *than* |
 | `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |
