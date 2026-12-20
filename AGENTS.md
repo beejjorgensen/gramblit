@@ -22,6 +22,8 @@ Step-by-step procedures live in `.agents/skills/` (also at `.claude/skills/`).
 If your tool doesn't load skills, open the `SKILL.md` and follow it.
 
 * [add-rule](.agents/skills/add-rule/SKILL.md): add or change a bundled rule.
+* [auto-fix](.agents/skills/auto-fix/SKILL.md): generate 100 bad sentences, check them, and fix the misses and false positives, favoring the more common error.
+  Run it only when the user asks.
 * [full-review](.agents/skills/full-review/SKILL.md): code, test, and doc review.
   Run it only when the user asks.
 
