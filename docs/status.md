@@ -56,10 +56,15 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] a. 59 new `errors.txt` lines and 66 new `clean.txt` sentences; dialogue (*"Stop!" she said*) no longer splits before the lowercase word
   - [x] b. `clause_start` after *which*, *who*, *whom*
   - [x] c. Agreement: *everyone in the office*, *the number of*, quantity + *of* + mass noun, *each of … need*, *either/neither … or/nor*, name + *, who*, adjective + bare plural subject, *we looks forward*
+- [x] 20. Rule coverage, round 6: the first `auto-fix` run
+  - [x] a. 100 new `errors.txt` lines, 61 caught before and 85 after; 30 new `clean.txt` sentences
+  - [x] b. Lexicon: regular plurals for WordNet exception nouns (*brothers*, *cameras*), no plural for uncountable nouns (*informations* is now an `irregular-forms` error), 33 more curated irregular verbs (*could have swore*)
+  - [x] c. New rules: `noun-and-verb`, `lets-lets`, `affect-effect`, `weather-whether`, `discuss-about`
+  - [x] d. Broader rules: *Its time to*, *all of it's leaves*, *your right*, *Their coming over*, *over their.*, *more expensive then*, *Don't loose hope*, *didn't saw*, *Did they finished*, *She will calls*, *My sister always forget*, *these information*
 
 ## Open to-dos
 
-* *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so there's no rule yet.
+* *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so `affect-effect` only checks clear frames (*the affect of*, *will effect everyone*).
 * Compound noun subjects without a second determiner (*My brother and sister is*): *my friend and colleague is* names one person, so number can't be told from tags.
 * Agreement across an object relative clause (*The man that I met yesterday were*): needs clause structure.
 * Questions led by a wh-phrase longer than one word (*What time do the store open?*).

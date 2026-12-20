@@ -15,10 +15,10 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university*; *a hour* → *an hour* |
 | `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
 | `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
-| `its-its` | usage | error | no | variants | *its raining*, *its gone* → *it's*; *it's tail* → *its* |
-| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.* → *you're*; *You're car is* → *Your* |
-| `their-there-theyre` | usage | error | no | variants | *their is* → *there is*; *there car* → *their car*; *There going* → *They're* |
-| `then-than` | usage | error | no | pattern | *bigger then* → *bigger than* |
+| `its-its` | usage | error | no | variants | *its raining*, *its gone*, *Its time to* → *it's*; *it's tail*, *all of it's leaves* → *its* |
+| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right* → *you're*; *You're car is* → *Your* |
+| `their-there-theyre` | usage | error | no | variants | *their is*, *over their.* → *there*; *there car* → *their car*; *There going*, *Their coming over* → *They're* |
+| `then-than` | usage | error | no | patterns | *bigger then*, *more expensive then* → *than* |
 | `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |
 | `whose-whos` | usage | error | yes | variants | *who's book* → *whose*; *whose going* → *who's* |
 | `to-too` | usage | error | yes | variants | *is to tall* → *too*; *went too the store* → *to*; *have to many* → *too* |
@@ -29,11 +29,16 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `compound-verb` | usage | warning | no | variants | *will payoff* → *pay off*; *to setup the server* → *set up* |
 | `apostrophe-plural` | usage | warning | no | variants | *three apple's*, *The boy's are playing* (no suggestion) |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
-| `lose-loose` | usage | warning | no | variants | *loose the game* → *lose* |
+| `lose-loose` | usage | warning | no | variants | *loose the game*, *Don't loose hope* → *lose* |
+| `lets-lets` | usage | error | yes | pattern (`sentence_start`) | *Lets go* → *Let's* |
+| `affect-effect` | usage | warning | no | variants | *the affect of* → *effect*; *will effect everyone* → *affect* |
+| `weather-whether` | usage | error | yes | patterns | *weather or not*, *know weather to* → *whether* |
+| `discuss-about` | usage | warning | yes | phrases | *discussed about* → *discussed* |
 | `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he* → *does*; *She were late* → *was* |
 | `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs* → *run*; *The dog go* → *goes*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is*; *The list of items are* → *is*; *The man who live* → *lives*; *The news are* → *is*; *Arrays decays* → *decay*; *A lot of time were* → *was*; *Neither the teacher nor the students was* → *were* |
-| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people*; *one of my friend* → *friends* |
+| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people*; *one of my friend* → *friends*; *these information* → *this* |
 | `if-would-have` | grammar | warning | yes | patterns | *If I would have known* → *had* |
+| `noun-and-verb` | grammar | warning | no | patterns (`clause_start`) | *The dog and went shopping* (no suggestion) |
 | `resumptive-pronoun` | grammar | warning | yes | pattern (`sentence_end`) | *dinner, which it was delicious* → drop *it* |
 | `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help*; *I am agree* → *I agree*; *Why does the loop runs* → *run* |
 | `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest*; *the most easiest way* → *the easiest way* |

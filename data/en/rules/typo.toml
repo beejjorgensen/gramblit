@@ -20,6 +20,7 @@ antipatterns = [
 examples = [
   { bad = "It was the the best.", fix = "It was the best." },
   { bad = "The the end.", fix = "The end." },
+  { bad = "Send me a a copy.", fix = "Send me a copy." },
   { good = "He said that that was fine." },
   { good = "It was the best." },
 ]

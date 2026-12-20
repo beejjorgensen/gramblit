@@ -20,6 +20,8 @@ antipatterns = [
   [ { word = "a" }, { regex = "(uni|usa|use|usu|uti|eu|one|once|ure).*" } ],
   # A letter before a hyphen is read by its name: "a U-turn" ("you-turn").
   [ { word = "a" }, { regex = "u-.*" } ],
+  # A doubled article is repeated-word's to fix: "a a copy".
+  [ { word = "a" }, { word = "a" } ],
   # Initialisms are read letter by letter: "a URL" ("you-are-el"). A word in capitals has its
   # lowercase readings ("A UGLY DOG"), and an initialism has only a proper-noun one.
   [ { word = "a" }, { regex = "U[A-Z0-9]*", case_sensitive = true, pos_not = "JJ.*|NN|NNS|VB.*|RB|IN|PRP.*|DT|CD|MD|CC" } ],
@@ -733,7 +735,7 @@ examples = [
 
 # "The dog go", "The cat are", "This car haven't"
 [[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the", "my", "your", "his", "her", "its", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
 suggest = ["{5:singular_verb}"]
 examples = [
   { bad = "The dog go outside.", fix = "The dog goes outside." },
@@ -744,7 +746,10 @@ examples = [
   { bad = "The cat weren't hungry.", fix = "The cat wasn't hungry." },
   { bad = "The cat don’t care.", fix = "The cat doesn't care." },
   { bad = "This car haven't moved.", fix = "This car hasn't moved." },
+  { bad = "My sister always forget her keys.", fix = "My sister always forgets her keys." },
   { good = "The dog goes outside." },
+  { good = "My sister always forgets her keys." },
+  { good = "Our team are winning." },
   { good = "The dog house is red." },
   { good = "The team are winning." },
   { good = "The government are divided." },
@@ -975,6 +980,8 @@ patterns = [
 suggest = ["{3:plural}"]
 antipatterns = [
   [ { words = ["sheep", "fish", "deer", "moose", "aircraft", "offspring", "salmon", "trout", "swine", "bison", "series", "species", "means", "headquarters", "police", "cattle"] } ],
+  # Uncountable nouns have no plural to suggest; the variant below changes the determiner.
+  [ { words = ["these", "those", "many", "several", "few"] }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["information", "advice", "furniture", "equipment", "luggage", "baggage", "homework", "knowledge", "software", "hardware", "feedback", "research", "evidence"] } ],
   [ { words = ["these", "those"] }, { words = ["kind", "sort", "type"] }, { word = "of" } ],
   [ { word = "both" }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN" }, { words = ["and", "or"] } ],
   [ { words = ["dozen", "hundred", "thousand", "million", "billion", "percent", "foot", "o'clock", "score"] } ],
@@ -991,6 +998,25 @@ examples = [
   { good = "Two dozen eggs broke." },
   { good = "We took a two week trip." },
 ]
+
+# A plural determiner with an uncountable noun: "these information", "many advice".
+[[rule.variant]]
+pattern = [ { word = "these", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["information", "advice", "furniture", "equipment", "luggage", "baggage", "homework", "knowledge", "software", "hardware", "feedback", "research", "evidence"] }, { pos = "NN.*", not = true } ]
+message = "\"{3}\" has no plural: use \"{suggestion}\"."
+suggest = ["this"]
+examples = [ { bad = "These information is useful.", fix = "This information is useful." }, { good = "This information is useful." } ]
+
+[[rule.variant]]
+pattern = [ { word = "those", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["information", "advice", "furniture", "equipment", "luggage", "baggage", "homework", "knowledge", "software", "hardware", "feedback", "research", "evidence"] }, { pos = "NN.*", not = true } ]
+message = "\"{3}\" has no plural: use \"{suggestion}\"."
+suggest = ["that"]
+examples = [ { bad = "Those equipment is old.", fix = "That equipment is old." }, { good = "That equipment is old." } ]
+
+[[rule.variant]]
+pattern = [ { word = "many", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["information", "advice", "furniture", "equipment", "luggage", "baggage", "homework", "knowledge", "software", "hardware", "feedback", "research", "evidence"] }, { pos = "NN.*", not = true } ]
+message = "\"{3}\" has no plural: use \"{suggestion}\"."
+suggest = ["much"]
+examples = [ { bad = "He gave many advice.", fix = "He gave much advice." }, { good = "He gave much advice." }, { good = "Many research papers agree." } ]
 
 [[rule.variant]]
 pattern = [ { word = "much", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB.*|JJ.*|NNP.*" } ]
@@ -1183,6 +1209,24 @@ examples = [
   { good = "The fair in May was busy." },
 ]
 
+# "She will calls": after a subject pronoun and a modal, an -s word that's also a plural
+# noun ("calls") is still a verb.
+[[rule.variant]]
+pattern = [
+  { words = ["i", "you", "he", "she", "it", "we", "they"] },
+  { pos = "MD|MD\\+RB" },
+  { pos = "RB", min = 0, max = 2 },
+  { pos = "VBZ", pos_not = "VB|VBP|VBN|VBD|JJ.*", mark = true },
+]
+suggest = ["{4:base}"]
+message = "Use \"{suggestion}\" after \"{2}\"."
+examples = [
+  { bad = "She will calls you tomorrow.", fix = "She will call you tomorrow." },
+  { bad = "They can't plays today.", fix = "They can't play today." },
+  { good = "She will call you tomorrow." },
+  { good = "His will calls for a trust." },
+]
+
 # "could been": a modal + a participle, missing "have".
 [[rule.variant]]
 pattern = [
@@ -1201,6 +1245,9 @@ examples = [
 [[rule.variant]]
 patterns = [
   [ { words = ["didn't", "doesn't", "don't", "did", "does"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN|NN.*|JJ.*", mark = true } ],
+  # After a negative contraction a noun can't follow, so a word that's also a noun or a
+  # participle is still the wrong verb form: "didn't saw", "didn't finished".
+  [ { words = ["didn't", "doesn't", "don't"] }, { pos = "RB", min = 0, max = 1 }, { pos = "VBD|VBZ|VBN", pos_not = "VB|VBP|JJ.*", mark = true } ],
 ]
 suggest = ["{3:base}"]
 # A main-verb "do" ending a clause: "All he did was complain."
@@ -1208,7 +1255,10 @@ antipatterns = [ [ { words = ["did", "does"] }, { lemma = "be" } ] ]
 examples = [
   { bad = "He didn't went.", fix = "He didn't go." },
   { bad = "She did not went home.", fix = "She did not go home." },
+  { bad = "I didn't saw anything.", fix = "I didn't see anything." },
+  { bad = "We didn't finished it.", fix = "We didn't finish it." },
   { good = "He didn't go." },
+  { good = "Don't saws need oil?" },
   { good = "Did plants grow there?" },
   { good = "All he did was complain." },
 ]
@@ -1219,7 +1269,7 @@ pattern = [
   { words = ["do", "does", "did", "don't", "doesn't", "didn't"], sentence_start = true },
   { words = ["i", "you", "he", "she", "it", "we", "they"] },
   { pos = "RB", min = 0, max = 1 },
-  { pos = "VBD|VBZ", pos_not = "VB|VBP|VBN", mark = true },
+  { pos = "VBD|VBZ|VBN", pos_not = "VB|VBP|JJ.*", mark = true },
 ]
 suggest = ["{4:base}"]
 message = "Use \"{suggestion}\" after \"{1} {2}\"."
@@ -1227,6 +1277,7 @@ antipatterns = [ [ { words = ["we", "you"] }, { pos = "NNS" }, { pos = "VB" } ] 
 examples = [
   { bad = "Does he likes it?", fix = "Does he like it?" },
   { bad = "Did you saw that?", fix = "Did you see that?" },
+  { bad = "Did they finished on time?", fix = "Did they finish on time?" },
   { good = "Did you guys see that?" },
   { good = "Does he like it?" },
 ]
@@ -1464,4 +1515,27 @@ examples = [
   { good = "We went to dinner, which was delicious." },
   { good = "Look at the state, which it was in." },
   { good = "It was a test, which it was important to pass." },
+]
+
+[[rule]]
+id = "noun-and-verb"
+category = "grammar"
+severity = "warning"
+message = "\"and\" joins the subject to a verb: is a word missing, or is \"and\" extra?"
+description = "A clause that opens with a noun phrase and then \"and\" plus a past-tense verb, with no verb of its own: \"The dog and went shopping\". Usually a word was dropped (\"The dog and I went\") or \"and\" is left over from an edit."
+patterns = [
+  # A past tense that can't be a participle: "went", "ran".
+  [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "VB.*|JJ.*|RB|IN|PRP.*" }, { word = "and", mark = true }, { pos = "VBD", pos_not = "VBN|NN.*|JJ.*|VB|VBP" } ],
+  # A regular past with an object after it: "The dog and chased the cat".
+  [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "VB.*|JJ.*|RB|IN|PRP.*" }, { word = "and", mark = true }, { pos = "VBD", pos_not = "NN.*|JJ.*|VB|VBP" }, { words = ["the", "a", "an", "my", "your", "his", "her", "its", "our", "their", "me", "him", "us", "them"] } ],
+]
+examples = [
+  { bad = "The dog and went shopping." },
+  { bad = "My brother and ran to the store." },
+  { bad = "The kids and watched a movie." },
+  { good = "The dog and I went shopping." },
+  { good = "I fed the dog and went shopping." },
+  { good = "The dog and cat went outside." },
+  { good = "The old and wounded soldiers rested." },
+  { good = "The bread and baked beans were cold." },
 ]

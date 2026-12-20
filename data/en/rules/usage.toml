@@ -27,6 +27,16 @@ examples = [
   { good = "It's raining again." },
 ]
 
+# "Its time to go": "it's time" before "to" or "for".
+[[rule.variant]]
+pattern = [ { word = "its", mark = true }, { word = "time" }, { words = ["to", "for"] } ]
+suggest = ["it's"]
+examples = [
+  { bad = "Its time to go home.", fix = "It's time to go home." },
+  { bad = "I think its time for bed.", fix = "I think it's time for bed." },
+  { good = "The idea's time has come, and its time is now." },
+]
+
 # "it's" before a noun that's followed by a verb: "it's tail is".
 [[rule.variant]]
 pattern = [ { word = "it's", mark = true }, { pos = "NNS?" }, { pos = "VB[DZ]|MD" } ]
@@ -54,7 +64,7 @@ examples = [
 
 # "its" + an adverb that can't start a noun phrase: "Learning is hard, but its also rewarding."
 [[rule.variant]]
-pattern = [ { word = "its", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
+pattern = [ { word = "its", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|VBG|RB|DT|IN|TO|MD|[.,:;!?]" } ]
 suggest = ["it's"]
 antipatterns = [
   # A noun follows: "its very nature", "their badly damaged roof".
@@ -65,6 +75,8 @@ antipatterns = [
 ]
 examples = [
   { bad = "Learning is hard, but its also rewarding.", fix = "Learning is hard, but it's also rewarding." },
+  { bad = "The firm lost its way, and its now struggling.", fix = "The firm lost its way, and it's now struggling." },
+  { good = "Its rapidly growing population needs homes." },
   { good = "The dog wagged its tail." },
   { good = "Its very nature is odd." },
   { good = "Its badly damaged roof leaks." },
@@ -85,6 +97,25 @@ examples = [
   { good = "It's dogs that bark." },
   { good = "It's years since we met." },
   { good = "It's thanks to you." },
+]
+
+# "it's" right after a preposition, before a noun phrase: "all of it's leaves", "in it's place".
+[[rule.variant]]
+pattern = [
+  { words = ["of", "in", "on", "at", "with", "from", "into", "onto", "upon", "about", "without", "through", "toward", "towards", "by", "under", "over", "to"] },
+  { word = "it's", mark = true },
+  { pos = "JJ.*|NN.*", pos_not = "DT|PRP.*|IN|RB|VBG|VBN" },
+]
+suggest = ["its"]
+antipatterns = [
+  # Words that follow "it is" rather than a possessive: "think about it, it's time".
+  [ { word = "it's" }, { words = ["time", "kind", "sort", "okay", "ok", "fine", "true", "late", "early", "over", "done", "all"] } ],
+]
+examples = [
+  { bad = "The tree lost all of it's leaves.", fix = "The tree lost all of its leaves." },
+  { bad = "Put the lid back in it's place.", fix = "Put the lid back in its place." },
+  { good = "The tree lost all of its leaves." },
+  { good = "Think about it, it's fine." },
 ]
 
 # "it's own" is always "its own".
@@ -150,6 +181,24 @@ examples = [
   { good = "Is that your own?" },
 ]
 
+# "your right about that", "Your wrong!": "right" and "wrong" as adjectives.
+[[rule.variant]]
+patterns = [
+  [ { word = "your", mark = true, sentence_start = true }, { words = ["right", "wrong"] }, { pos = "[.!?,]|IN|RB" } ],
+  [ { lemma = ["think", "know", "guess", "hope", "believe", "say", "agree", "suppose", "bet", "admit", "feel", "maybe", "sure", "if", "because", "but", "and"] }, { word = "your", mark = true }, { words = ["right", "wrong"] }, { pos = "[.!?,]|RB" } ],
+  [ { word = "your", mark = true }, { words = ["right", "wrong"] }, { words = ["about", "again"] } ],
+]
+antipatterns = [ [ { lemma = "be" }, { word = "your" } ] ]
+examples = [
+  { bad = "I think your right about that.", fix = "I think you're right about that." },
+  { bad = "Your wrong!", fix = "You're wrong!" },
+  { bad = "Maybe your right.", fix = "Maybe you're right." },
+  { good = "It is your right." },
+  { good = "Your right to vote matters." },
+  { good = "Know your rights." },
+  { good = "That's your right, of course." },
+]
+
 # "You're car is red": "you're" before a noun and its verb.
 [[rule.variant]]
 pattern = [ { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "VB.*|JJ.*|RB|IN|DT|PRP.*" }, { pos = "VB[DPZ]|MD" } ]
@@ -158,7 +207,7 @@ examples = [ { bad = "You're car is red.", fix = "Your car is red." }, { good = 
 
 # "your" + an adverb that can't start a noun phrase: "I hope your also happy."
 [[rule.variant]]
-pattern = [ { word = "your", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
+pattern = [ { word = "your", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|VBG|RB|DT|IN|TO|MD|[.,:;!?]" } ]
 suggest = ["you're"]
 antipatterns = [
   # A noun follows: "its very nature", "their badly damaged roof".
@@ -190,12 +239,31 @@ examples = [
 ]
 
 [[rule.variant]]
-pattern = [ { word = "their", mark = true }, { words = ["going", "not"] } ]
+patterns = [
+  [ { word = "their", mark = true }, { words = ["going", "not"] } ],
+  # An -ing verb that isn't also a noun, followed by a particle, preposition, or object rather
+  # than a noun it describes: "Their coming over", not "their remaining bits".
+  [ { word = "their", mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" }, { pos = "IN|RP|RB|TO|DT|PRP|PRP\\$", pos_not = "JJ.*|NN.*" } ],
+]
 suggest = ["they're"]
+# After a preposition "their" is the possessive: "knowledge of their underlying layout".
+antipatterns = [ [ { words = ["of", "in", "on", "at", "with", "from", "by", "for", "to", "about", "into", "without", "through", "despite"] }, { word = "their" } ] ]
 examples = [
   { bad = "I think their going home.", fix = "I think they're going home." },
+  { bad = "Their coming over for dinner tonight.", fix = "They're coming over for dinner tonight." },
   { good = "I think they're going home." },
+  { good = "Their coming was a surprise." },
+  { good = "We enjoyed their cooking." },
+  { good = "The upper bits have their remaining high bits set." },
+  { good = "It maps values into their corresponding real indices." },
+  { good = "It uses knowledge of their underlying layout." },
 ]
+
+# "their" ending a sentence: "I left it over their."
+[[rule.variant]]
+pattern = [ { word = "their", mark = true }, { pos = "[.!?]" } ]
+suggest = ["there"]
+examples = [ { bad = "I left my book over their.", fix = "I left my book over there." }, { good = "I left my book over there." }, { good = "It was theirs." } ]
 
 # "their done", "Their happy."
 [[rule.variant]]
@@ -235,7 +303,7 @@ examples = [
 
 # "their" + an adverb that can't start a noun phrase: "I think their also happy."
 [[rule.variant]]
-pattern = [ { word = "their", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|RB|DT|IN|TO|MD|[.,:;!?]" } ]
+pattern = [ { word = "their", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|VBG|RB|DT|IN|TO|MD|[.,:;!?]" } ]
 suggest = ["they're"]
 antipatterns = [
   # A noun follows: "its very nature", "their badly damaged roof".
@@ -291,11 +359,13 @@ message = "Use \"than\" for comparisons."
 patterns = [
   [ { pos = "JJR|RBR" }, { word = "then", mark = true } ],
   [ { words = ["rather", "other"] }, { word = "then", mark = true, skip = 3 } ],
+  [ { words = ["more", "less"] }, { pos = "JJ|RB", pos_not = "NN.*" }, { word = "then", mark = true } ],
 ]
 suggest = ["than"]
 examples = [
   { bad = "It is bigger then a car.", fix = "It is bigger than a car." },
   { bad = "I would rather walk then drive.", fix = "I would rather walk than drive." },
+  { bad = "It's more expensive then I thought.", fix = "It's more expensive than I thought." },
   { good = "We ate, then left." },
   { good = "It is bigger than a car." },
 ]
@@ -314,6 +384,21 @@ examples = [
   { bad = "Don't loose the game.", fix = "Don't lose the game." },
   { good = "Don't lose the game." },
   { good = "The knot is loose." },
+]
+
+# After a modal, "to", or "don't": "Don't loose hope", "You will loose weight".
+[[rule.variant]]
+pattern = [
+  { words = ["don't", "didn't", "doesn't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", "will", "would", "could", "should", "might", "may", "must", "can", "to"] },
+  { word = "loose", mark = true },
+  { pos = "NN.*|PRP" },
+]
+suggest = ["lose"]
+examples = [
+  { bad = "Don't loose hope.", fix = "Don't lose hope." },
+  { bad = "You will loose weight.", fix = "You will lose weight." },
+  { good = "Don't lose hope." },
+  { good = "The dog broke loose yesterday." },
 ]
 
 [[rule.variant]]
@@ -700,4 +785,112 @@ examples = [
   { bad = "The boy's are playing outside." },
   { good = "The boys are playing outside." },
   { good = "The girl's shoes are red; the boy's are blue." },
+]
+
+[[rule]]
+id = "lets-lets"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Did you mean \"Let's\"?"
+description = "\"Let's\" (let us) makes a suggestion; \"lets\" means \"allows\" and needs a subject."
+# A sentence can't start with "lets" + a plain verb unless it's "let's".
+pattern = [ { word = "lets", sentence_start = true, mark = true }, { pos = "VB", pos_not = "VBZ|VBD|VBN|NN.*|PRP.*" } ]
+suggest = ["Let's"]
+examples = [
+  { bad = "Lets go to the park.", fix = "Let's go to the park." },
+  { bad = "Lets see what happens.", fix = "Let's see what happens." },
+  { good = "Let's go to the park." },
+  { good = "She lets go of the rope." },
+  { good = "Lets us know if it rains." },
+]
+
+[[rule]]
+id = "affect-effect"
+category = "usage"
+severity = "warning"
+message = "Did you mean \"{suggestion}\"?"
+description = "\"Affect\" is usually the verb (\"it affects me\"), \"effect\" the noun (\"the effect\"). \"Effect\" as a verb means \"bring about\" (\"effect a change\")."
+
+# "the affect of", "a big affect on", "The affect was": a noun.
+[[rule.variant]]
+pattern = [
+  { pos = "DT|PRP\\$" },
+  { pos = "JJ.*|NN", min = 0, max = 2 },
+  { word = "affect", mark = true },
+  { words = ["of", "on", "was", "is", "will", "that"] },
+]
+suggest = ["effect"]
+examples = [
+  { bad = "The affect of the drug was strong.", fix = "The effect of the drug was strong." },
+  { bad = "It had a big affect on me.", fix = "It had a big effect on me." },
+  { good = "The effect of the drug was strong." },
+  { good = "Does this affect you?" },
+]
+
+[[rule.variant]]
+pattern = [ { pos = "DT|PRP\\$" }, { pos = "JJ.*|NN", min = 0, max = 2 }, { word = "affects", mark = true }, { words = ["of", "on", "were", "are", "will", "that"] } ]
+suggest = ["effects"]
+examples = [ { bad = "The side affects were mild.", fix = "The side effects were mild." }, { good = "The side effects were mild." }, { good = "This affects everyone." } ]
+
+# "will effect everyone": a verb after a modal.
+[[rule.variant]]
+pattern = [
+  { pos = "MD|MD\\+RB" },
+  { pos = "RB", min = 0, max = 1 },
+  { word = "effect", mark = true },
+  { pos = "DT|PRP\\$|PRP|NN|NNS" },
+]
+suggest = ["affect"]
+antipatterns = [
+  # "effect a change", "effect reforms": bring about.
+  [ { word = "effect" }, { words = ["a", "an"] } ],
+  [ { word = "effect" }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["change", "changes", "reform", "reforms", "repairs", "improvement", "improvements", "transformation", "cure", "escape", "settlement", "compromise"] } ],
+  [ { words = ["into", "in", "of", "the", "an", "no", "any", "side"] }, { pos = "RB", min = 0, max = 1 }, { word = "effect" } ],
+]
+examples = [
+  { bad = "The new rules will effect everyone.", fix = "The new rules will affect everyone." },
+  { bad = "It won't effect the result.", fix = "It won't affect the result." },
+  { good = "The new rules will affect everyone." },
+  { good = "We hope to effect a change." },
+  { good = "They will effect lasting reforms." },
+]
+
+[[rule]]
+id = "weather-whether"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Did you mean \"whether\"?"
+description = "\"Whether\" introduces a choice (\"whether to go\"); \"weather\" is rain and sun."
+patterns = [
+  [ { word = "weather", mark = true }, { word = "or" }, { word = "not" } ],
+  [ { lemma = ["know", "wonder", "decide", "ask", "sure", "unsure", "doubt", "determine", "question", "matter", "care"] }, { word = "weather", mark = true }, { words = ["to", "or", "it", "he", "she", "they", "we", "i", "you", "this", "that", "there", "the"] } ],
+]
+suggest = ["whether"]
+examples = [
+  { bad = "I don't know weather to go.", fix = "I don't know whether to go." },
+  { bad = "Tell me weather or not you agree.", fix = "Tell me whether or not you agree." },
+  { good = "I don't know whether to go." },
+  { good = "We checked the weather or the news." },
+  { good = "I know weather patterns well." },
+]
+
+[[rule]]
+id = "discuss-about"
+category = "usage"
+severity = "warning"
+fixable = true
+message = "Use \"{suggestion}\": \"discuss\" takes no \"about\"."
+description = "\"Discuss\" takes a direct object (\"discuss the plan\"); \"a discussion about\" and \"talk about\" are fine."
+phrases = [
+  ["discuss about", "discuss"],
+  ["discussed about", "discussed"],
+  ["discusses about", "discusses"],
+  ["discussing about", "discussing"],
+]
+examples = [
+  { bad = "We discussed about the plan.", fix = "We discussed the plan." },
+  { good = "We discussed the plan." },
+  { good = "We had a discussion about the plan." },
 ]

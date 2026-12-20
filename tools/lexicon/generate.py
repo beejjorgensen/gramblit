@@ -33,6 +33,21 @@ ZERO_PAST_VERBS = [
 # their root's past readings.
 VERB_PREFIXES = {"be", "cross", "fore", "in", "inter", "mis", "out", "over", "re", "under", "up"}
 
+# Nouns with no plural: uncountable ones ("information") and ones whose plural is the same
+# word ("sheep"). They get no generated plural, and their regular plural ("informations",
+# "sheeps") goes in the irregular-forms rule.
+NO_PLURAL_NOUNS = [
+    "advice", "aircraft", "baggage", "clothing", "cutlery", "deer", "equipment", "feedback",
+    "furniture", "garbage", "hardware", "homework", "housework", "information", "jewellery",
+    "jewelry", "knowledge", "luggage", "machinery", "merchandise", "moose", "offspring",
+    "rubbish", "scenery", "sheep", "software", "spacecraft", "wildlife",
+]
+
+# A WordNet noun.exc plural matching one of these is the noun's only plural, so the noun gets
+# no regular one ("calves", not "calfs"). Other exception plurals are mostly Latin or Greek
+# ones whose regular forms are also right ("cactuses", "formulas", "brothers").
+NATIVE_IRREGULAR_PLURAL = re.compile(r"(ves|men|[^s]ses|xes|oes|eet|eeth|eese|ice|children|oxen)$")
+
 
 def read_curated():
     readings = {}
@@ -124,7 +139,9 @@ def main(moby_path, wn_dir, out_dir):
     noun_exc = read_exc(os.path.join(wn_dir, "noun.exc"))
     adj_exc = read_exc(os.path.join(wn_dir, "adj.exc"))
     irregular_verbs = {lemma for lemmas in verb_exc.values() for lemma in lemmas}
-    irregular_nouns = {lemma for lemmas in noun_exc.values() for lemma in lemmas}
+    # Nouns whose exception plural is their only one; the rest also get a regular plural.
+    irregular_nouns = {lemma for form, lemmas in noun_exc.items() for lemma in lemmas
+                       if form == lemma or NATIVE_IRREGULAR_PLURAL.search(form)}
     # Lemmas whose forms the curated list already gives: don't generate more.
     curated_tags = {}
     for readings in curated.values():
@@ -132,6 +149,8 @@ def main(moby_path, wn_dir, out_dir):
             curated_tags.setdefault(lemma, set()).update(t for tag in tags for t in tag.split("+"))
     curated_verbs = {l for l, t in curated_tags.items() if t & {"VBD", "VBN", "VBZ", "VBG"}}
     curated_nouns = {l for l, t in curated_tags.items() if "NNS" in t}
+    # Curated plurals ("women"): Moby lists some as nouns, but they take no further plural.
+    curated_plurals = {w for w, rs in curated.items() if any("NNS" in tags for _, tags in rs)}
 
     # word -> lemma -> set of tags
     out = {}
@@ -154,7 +173,8 @@ def main(moby_path, wn_dir, out_dir):
                     add(word, word, "NNP" if cap else "NN")
                     # Not for a word that's already an irregular plural ("men", "children").
                     if (not cap and word not in irregular_nouns and word not in curated_nouns
-                            and word not in noun_exc):
+                            and word not in noun_exc and word not in curated_plurals
+                            and word not in NO_PLURAL_NOUNS):
                         add(plural(word), word, "NNS")
                 elif c == "p":
                     add(word, word, "NNPS" if cap else "NNS")
@@ -271,7 +291,7 @@ IRREGULAR_NOUNS = ["man", "woman", "child", "foot", "tooth", "goose", "mouse", "
 # ("thunk" is a real word, and "snuck" is standard in American English.)
 EXTRA_WRONG = {"brang": "bring", "brung": "bring"}
 # Real words that the generated forms would hit but that the lexicon lacks.
-REAL_WORDS = {"leaded", "mens"}
+REAL_WORDS = {"leaded", "mens", "teared"}
 
 
 def irregular_verbs_curated():
@@ -313,6 +333,10 @@ def write_irregular_rule(w, out):
         right = forms(lemma, "VBD") + [f for f in forms(lemma, "VBN") if f not in forms(lemma, "VBD")]
         if wrong not in out:
             entries[wrong] = right
+    for noun in NO_PLURAL_NOUNS:
+        wrong = plural(noun)
+        if wrong not in out and wrong not in REAL_WORDS:
+            entries.setdefault(wrong, [noun])
     for noun in IRREGULAR_NOUNS:
         right = forms(noun, "NNS")
         for wrong in [plural(noun)] + [plural(r) for r in right]:
@@ -368,13 +392,18 @@ def write_lexicon(w, out):
 
 
 def write_inflections(w, out):
-    """(lowercase lemma, tag) -> the first word, in lexicon order, with that reading."""
+    """(lowercase lemma, tag) -> the first word, in lexicon order, with that reading; for a
+    plural, the regular one when the noun has it ("brothers", not "brethren")."""
     first = {}
     for word in sorted(out, key=by_bytes):
         for lemma, tags in out[word].items():
             for tag in tags:
                 if tag in INFLECTION_TAGS:
                     first.setdefault((lemma.lower(), tag), word)
+    for (lemma, tag), word in first.items():
+        regular = plural(lemma)
+        if tag == "NNS" and word != regular and "NNS" in out.get(regular, {}).get(lemma, ()):
+            first[(lemma, tag)] = regular
     w.write("# Gramblit inflection index: lemma<TAB>TAG<TAB>word, for {N:plural} and friends.\n")
     w.write(HEADER)
     for lemma, tag in sorted(first, key=lambda k: (by_bytes(k[0]), by_bytes(k[1]))):

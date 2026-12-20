@@ -230,3 +230,21 @@ This adds to the 2026-12-12 openers list; prepositions such as *since* and *afte
 Why: *The old house, which nobody have lived in* went unchecked, because the relative clause's subject wasn't a clause start.
 A verb right after the pronoun (*who runs*) is guarded by antipatterns in the rules that look for bare subjects.
 Docs: rule-patterns.md (token patterns).
+
+## 2026-12-20: Regular plurals for WordNet exception nouns, and no plural for uncountable ones
+
+Decision: a noun in WordNet's `noun.exc` also gets its regular plural, unless its exception plural is a native irregular one (*calves*, *men*, *analyses*, *feet*, *children*).
+Uncountable and zero-plural nouns (*information*, *sheep*) get no plural, and their regular plural goes in `irregular-forms`.
+Inflection transforms prefer a noun's regular plural over its other ones.
+This refines the 2026-12-10 entry on searching the lexicon in place, whose first-in-byte-order choice still holds for every other form.
+Why: 1,726 nouns had only their exception plural, so *brothers*, *cameras*, and *antennas* weren't plural nouns at all, and "two brother" suggested *brethren*.
+Meanwhile Moby's nouns gave *informations*, *sheeps*, and *womens* readings, which hid those common learner errors.
+Docs: text-model.md (lexicon), tools/lexicon/README.md.
+
+## 2026-12-20: Common errors win over rare correct readings in confusable rules
+
+Decision: `then-than` flags *more expensive then*, `their-there-theyre` flags *Their coming over* and a sentence-final *their*, and `noun-and-verb` flags a clause that opens with a noun phrase, then *and* and a past-tense verb (*The dog and went shopping*).
+Why: each pattern has a rare correct reading (*it was more expensive then*, the possessive gerund *their coming over was a surprise*), but the error is far more common in real writing.
+Where the correct reading is cheap to spot, an antipattern keeps it: a verb after the *-ing* word (*Their coming was*), a noun after it (*their remaining bits*), or a preposition before *their*.
+*These kind of things* stays a `good` example of `determiner-noun-agreement`, as before.
+Docs: rule-catalog.md (on by default).

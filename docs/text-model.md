@@ -78,7 +78,7 @@ don't	do	VBP+RB
   That drops what earlier files said about the word; the file's own later lines for it still add.
 * An unknown tag is an error, reported with its file, line, and column.
 * Inflection transforms (`{N:past}` and so on) work by searching for a word with the same lemma and the target tag.
-  The bundled lexicon wins over added files, and among bundled words the first in byte order wins (`dreamed` before `dreamt`).
+  The bundled lexicon wins over added files, and among bundled words the first in byte order wins (`dreamed` before `dreamt`), except that a noun's regular plural wins over its other ones (`brothers` before `brethren`).
 
 **Data provenance:** the bundled lexicon (`data/en/lexicon.txt`) is generated ahead of time by a script in the repo (`tools/`) and committed, so builds never need the network.
 Its sources:
