@@ -8,8 +8,19 @@ Maybe it will be better one day. Need to keep working on it.
 
 Development directed by Brian "Beej" Hall <beej@beej.us>; coded by Claude. See `LICENSE.md` for indemnification details.
 
-This README is for humans.
-The authoritative specification lives in [docs/](docs/README.md); if this file and the docs disagree, the docs win.
+This README is for humans. The authoritative specification lives in [docs/](docs/README.md); if this file and the docs disagree, the docs win.
+
+## Accuracy
+
+For each fix-up pass, I have it generate 100 bad grammar examples, run against them, and try to efficiently fix the code. Since there are so few each pass and they're random, this data is pretty noisy.
+
+| Run | False negatives | False Positives |
+|:---:|----------------:|----------------:|
+|  1  |             39% |              1% |
+|  2  |             23% |              0% |
+|  3  |             37% |              1% |
+
+I'll keep running them to see if we're realizing any general gain in accuracy.
 
 ## Contents
 
