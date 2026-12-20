@@ -274,3 +274,14 @@ Why: *there's a lot of* + plural is common in speech, but in writing it's one of
 After *left*, *there* + a plural noun is almost always *their*; the place reading is followed by a time word (*left there early*, *left there years ago*), a preposition, or a name (*left there on Tuesday*), which the existing antipatterns and `pos_not` keep clean.
 This refines the 2026-12-20 entry "Common errors win over rare correct readings in confusable rules".
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: Classical-only plurals, and narrower confusable frames
+
+Decision: nouns in `CLASSICAL_ONLY_PLURAL` (*criterion*, *phenomenon*, *stimulus*, *matrix*) get no regular plural, and their regular one (*criterions*) is an `irregular-forms` error.
+This refines the 2026-12-20 entry on regular plurals for WordNet exception nouns, which assumed the regular forms were also right; for these nouns they aren't.
+Nouns whose regular plural is also standard (*formulas*, *cactuses*, *indexes*) still get it.
+`their-there-theyre` reads *their* + an *-ing* word as *they're* only at a clause start or after a verb like *think* or *hope*, so the possessive gerund after other verbs (*I enjoyed their singing*) stays clean.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings", which covered only the clause start.
+`lose-loose` reads *to loose* + a noun as *lose* only after a verb like *want* or *try*, because *switch to loose clothing* is common.
+Why: a review found "two criterion" suggesting *criterions*, and false positives on common correct frames (*took its time to load*, *affect that decision*, *discussed about twenty proposals*).
+Docs: tools/lexicon/README.md, status.md.

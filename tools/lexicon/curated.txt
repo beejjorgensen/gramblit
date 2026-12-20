@@ -1360,6 +1360,8 @@ binding	binding	JJ,NN
 run	run	NN
 runs	run	NNS
 leaves	leaf	NNS
+algae	alga	NNS
+bacteria	bacterium	NNS
 apple	apple	NN
 apples	apple	NNS
 banana	banana	NN

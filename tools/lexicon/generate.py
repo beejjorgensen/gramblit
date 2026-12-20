@@ -48,6 +48,15 @@ NO_PLURAL_NOUNS = [
 # ones whose regular forms are also right ("cactuses", "formulas", "brothers").
 NATIVE_IRREGULAR_PLURAL = re.compile(r"(ves|men|[^s]ses|xes|oes|eet|eeth|eese|ice|children|oxen)$")
 
+# Latin and Greek nouns whose classical plural is their only right one ("criteria", not
+# "criterions"). They get no regular plural, and it goes in the irregular-forms rule.
+# Nouns whose regular plural is also right ("formulas", "cactuses", "indexes") stay off.
+CLASSICAL_ONLY_PLURAL = [
+    "addendum", "alga", "alumna", "alumnus", "bacillus", "bacterium", "corpus", "criterion",
+    "datum", "erratum", "genus", "larva", "locus", "matrix", "nucleus", "ovum", "phenomenon",
+    "phylum", "quantum", "stimulus", "stratum", "vertebra", "vertex",
+]
+
 
 def read_curated():
     readings = {}
@@ -142,6 +151,7 @@ def main(moby_path, wn_dir, out_dir):
     # Nouns whose exception plural is their only one; the rest also get a regular plural.
     irregular_nouns = {lemma for form, lemmas in noun_exc.items() for lemma in lemmas
                        if form == lemma or NATIVE_IRREGULAR_PLURAL.search(form)}
+    irregular_nouns.update(CLASSICAL_ONLY_PLURAL)
     # Lemmas whose forms the curated list already gives: don't generate more.
     curated_tags = {}
     for readings in curated.values():
@@ -337,6 +347,12 @@ def write_irregular_rule(w, out):
         wrong = plural(noun)
         if wrong not in out and wrong not in REAL_WORDS:
             entries.setdefault(wrong, [noun])
+    for noun in CLASSICAL_ONLY_PLURAL:
+        right = forms(noun, "NNS")
+        # "criterions", and an -s on a plural in -a or -i ("criterias", "stimulis").
+        for wrong in [plural(noun)] + [r + "s" for r in right if r[-1] in "ai"]:
+            if wrong not in out and wrong not in REAL_WORDS and wrong not in right:
+                entries.setdefault(wrong, right)
     for noun in IRREGULAR_NOUNS:
         right = forms(noun, "NNS")
         for wrong in [plural(noun)] + [plural(r) for r in right]:
@@ -345,7 +361,7 @@ def write_irregular_rule(w, out):
 
     single = {k: v for k, v in entries.items() if len(v) == 1}
     several = {k: v for k, v in entries.items() if len(v) > 1}
-    for must in ["runned", "catched", "childs", "brang"]:
+    for must in ["runned", "catched", "childs", "brang", "criterions"]:
         assert must in entries, must
 
     def phrases(d):

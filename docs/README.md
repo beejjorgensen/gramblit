@@ -38,7 +38,7 @@ Module paths are from [architecture.md](architecture.md#crate-layout).
 | `text/`, `lexicon/`, `data/en/{lexicon.txt,inflections.txt,abbreviations.txt,guess.toml}`, `tools/lexicon/` | [text-model.md](text-model.md) |
 | `rules/` | [rules.md](rules.md), [rule-patterns.md](rule-patterns.md) |
 | `data/en/rules/` | [rules.md](rules.md), [rule-patterns.md](rule-patterns.md), [rule-catalog.md](rule-catalog.md) |
-| `spell.rs`, `spell_process.rs` | [spelling.md](spelling.md) |
+| `spell.rs`, `spell_process.rs`, `spell_cache.rs` | [spelling.md](spelling.md) |
 | `config.rs`, `config_discovery.rs` | [config.md](config.md) |
 | `cli.rs`, `run.rs`, `main.rs`, `input.rs`, `fixing.rs`, `introspect.rs`, `stats.rs`, `print_config.rs`, `setup.rs` | [cli.md](cli.md) |
 | `diagnostic.rs`, `fix.rs`, `lines.rs`, `output/` | [output.md](output.md) |

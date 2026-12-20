@@ -45644,7 +45644,6 @@ addend	addend	NN
 addenda	addendum	NNS
 addends	addend	NNS
 addendum	addendum	NN
-addendums	addendum	NNS
 adder	adder	NN
 adder's-meat	adder's-meat	NN
 adder's-meats	adder's-meat	NNS
@@ -48575,11 +48574,10 @@ alforjas	alforjas	NNS
 alfresco	alfresco	JJ,RB
 alg	alg	NN
 alga	alga	NN
-algae	algae	NNS
+algae	alga	NNS
 algal	algal	JJ
 algarroba	algarroba	NN
 algarrobas	algarroba	NNS
-algas	alga	NNS
 algebra	algebra	NN
 algebraic	algebraic	JJ
 algebraically	algebraically	RB
@@ -49714,11 +49712,9 @@ aluminums	aluminum	NNS
 alumna	alumna	NN
 alumnae	alumna	NNS
 alumnae	alumnae	NNS
-alumnas	alumna	NNS
 alumni	alumni	NNS
 alumni	alumnus	NNS
 alumnus	alumnus	NN
-alumnuses	alumnus	NNS
 alumroot	alumroot	NN
 alumroots	alumroot	NNS
 alums	alum	NNS
@@ -60064,7 +60060,6 @@ bacillemia	bacillemia	NN
 bacillemias	bacillemia	NNS
 bacilli	bacillus	NNS
 bacillus	bacillus	NN
-bacilluses	bacillus	NNS
 bacitracin	bacitracin	NN
 bacitracins	bacitracin	NNS
 back	back	JJ,NN,RB,VB,VBP
@@ -60444,7 +60439,7 @@ bacteraemia	bacteraemia	NN
 bacteraemias	bacteraemia	NNS
 bacteremia	bacteremia	NN
 bacteremias	bacteremia	NNS
-bacteria	bacteria	NNS
+bacteria	bacterium	NNS
 bacterial	bacterial	JJ
 bacterially	bacterially	RB
 bactericidal	bactericidal	JJ
@@ -60486,7 +60481,6 @@ bacteriostatic	bacteriostatic	JJ
 bacteriostatically	bacteriostatically	RB
 bacteriostats	bacteriostat	NNS
 bacterium	bacterium	NN
-bacteriums	bacterium	NNS
 bacterization	bacterization	NN
 bacterizations	bacterization	NNS
 bacterize	bacterize	VB,VBP
@@ -93170,7 +93164,6 @@ corpuscular	corpuscular	JJ
 corpuscularities	corpuscularity	NNS
 corpuscularity	corpuscularity	NN
 corpusculous	corpusculous	JJ
-corpuses	corpus	NNS
 corr	corr	NN
 corrade	corrade	VB,VBP
 corraded	corrade	VBD,VBN
@@ -96137,7 +96130,6 @@ crit	crit	NN
 criteria	criterion	NNS
 criterion	criterion	NN
 criterional	criterional	JJ
-criterions	criterion	NNS
 critic	critic	NN
 critical	critical	JJ
 critically	critically	RB
@@ -99899,7 +99891,6 @@ datto	datto	NN
 dattos	datto	NNS
 dattos	dattos	NNS
 datum	datum	NN
-datums	datum	NNS
 datura	datura	NN
 daturas	datura	NNS
 daturic	daturic	JJ
@@ -123763,7 +123754,6 @@ erraticism	erraticism	NN
 erraticisms	erraticism	NNS
 erratics	erratic	NNS
 erratum	erratum	NN
-erratums	erratum	NNS
 erratuta	erratuta	NNS
 erred	err	VBD,VBN
 errhine	errhine	JJ,NN
@@ -177275,7 +177265,6 @@ larva	larva	NN
 larvae	larva	NNS
 larvae	larvae	NNS
 larval	larval	JJ
-larvas	larva	NNS
 larvicidal	larvicidal	JJ
 larvicide	larvicide	NN
 larvicides	larvicide	NNS
@@ -181389,7 +181378,6 @@ locum-tenency	locum-tenency	NN
 locums	locum	NNS
 locus	locus	NN
 locusca	locusca	NNS
-locuses	locus	NNS
 locust	locust	NN
 locusta	locusta	NN
 locustae	locustae	NNS
@@ -186264,7 +186252,6 @@ matrimonies	matrimony	NNS
 matrimony	matrimony	NN
 matripotestal	matripotestal	JJ
 matrix	matrix	NN
-matrixes	matrix	NNS
 matroclinous	matroclinous	JJ
 matron	matron	NN
 matronage	matronage	NN
@@ -209404,7 +209391,6 @@ nucleotidases	nucleotidase	NNS
 nucleotide	nucleotide	NN
 nucleotides	nucleotide	NNS
 nucleus	nucleus	NN
-nucleuses	nucleus	NNS
 nuclide	nuclide	NN
 nuclides	nuclide	NNS
 nuddies	nuddy	NNS
@@ -223227,7 +223213,6 @@ ovulating	ovulate	VBG
 ovule	ovule	NN
 ovules	ovule	NNS
 ovum	ovum	NN
-ovums	ovum	NNS
 ow	ow	UH
 owe	owe	VB,VBP
 owed	owe	VBD,VBN
@@ -230306,7 +230291,6 @@ phenomenologies	phenomenology	NNS
 phenomenology	phenomenology	NN
 phenomenon	phenomenon	NN
 phenomenona	phenomenona	NNS
-phenomenons	phenomenon	NNS
 phenoplast	phenoplast	NN
 phenoplasts	phenoplast	NNS
 phenosafranine	phenosafranine	NN
@@ -231404,7 +231388,6 @@ phylogenies	phylogeny	NNS
 phylogeny	phylogeny	NN
 phylum	phylum	NN
 phylumla	phylumla	NNS
-phylums	phylum	NNS
 phyma	phyma	NN
 phymas	phyma	NNS
 phymas	phymas	NNS
@@ -252187,7 +252170,6 @@ quantongs	quantong	NNS
 quants	quant	NNS,VBZ
 quantum	quantum	NN
 quantummechanical	quantummechanical	JJ
-quantums	quantum	NNS
 quaquaversal	quaquaversal	JJ
 quarantinable	quarantinable	JJ
 quarantine	quarantine	NN,VB,VBP
@@ -294139,7 +294121,6 @@ stimulators	stimulator	NNS
 stimuli	stimuli	NN
 stimuli	stimulus	NNS
 stimulus	stimulus	NN
-stimuluses	stimulus	NNS
 stimy	stimy	NN
 stimying	stimying	NNS
 sting	sting	NN,VB,VBP
@@ -295113,7 +295094,6 @@ stratous	stratous	JJ
 stratovision	stratovision	NN
 stratovisions	stratovision	NNS
 stratum	stratum	NN
-stratums	stratum	NNS
 stratus	stratus	NN
 stratuses	stratus	NNS
 straucht	straucht	JJ
@@ -338272,14 +338252,12 @@ vertebra	vertebra	NN
 vertebrae	vertebra	NNS
 vertebral	vertebral	JJ
 vertebrally	vertebrally	RB
-vertebras	vertebra	NNS
 vertebrate	vertebrate	JJ,NN
 vertebrated	vertebrated	JJ
 vertebrates	vertebrate	NNS
 vertebration	vertebration	NN
 vertebrations	vertebration	NNS
 vertex	vertex	NN
-vertexes	vertex	NNS
 vertexes	vertexes	NNS
 vertical	vertical	JJ,NN
 vertically	vertically	RB

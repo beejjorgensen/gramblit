@@ -2601,7 +2601,7 @@ addda	NNS	addda
 addend	NN	addend
 addend	NNS	addends
 addendum	NN	addendum
-addendum	NNS	addendums
+addendum	NNS	addenda
 adder	NN	adder
 adder	NNS	adders
 adder's-meat	NN	adder's-meat
@@ -5332,8 +5332,7 @@ alforjas	NNS	alforjas
 alg	NN	alg
 alg	NNS	algs
 alga	NN	alga
-alga	NNS	algas
-algae	NNS	algae
+alga	NNS	algae
 algarroba	NN	algarroba
 algarroba	NNS	algarrobas
 algebra	NN	algebra
@@ -6383,11 +6382,11 @@ aluminothermy	NNS	aluminothermies
 aluminum	NN	aluminum
 aluminum	NNS	aluminums
 alumna	NN	alumna
-alumna	NNS	alumnas
+alumna	NNS	alumnae
 alumnae	NNS	alumnae
 alumni	NNS	alumni
 alumnus	NN	alumnus
-alumnus	NNS	alumnuses
+alumnus	NNS	alumni
 alumroot	NN	alumroot
 alumroot	NNS	alumroots
 alunite	NN	alunite
@@ -15389,7 +15388,7 @@ bachelors-at-arms	NNS	bachelors-at-arms
 bacillemia	NN	bacillemia
 bacillemia	NNS	bacillemias
 bacillus	NN	bacillus
-bacillus	NNS	bacilluses
+bacillus	NNS	bacilli
 bacitracin	NN	bacitracin
 bacitracin	NNS	bacitracins
 back	NN	back
@@ -15827,7 +15826,6 @@ bacteraemia	NN	bacteraemia
 bacteraemia	NNS	bacteraemias
 bacteremia	NN	bacteremia
 bacteremia	NNS	bacteremias
-bacteria	NNS	bacteria
 bactericide	NN	bactericide
 bactericide	NNS	bactericides
 bacterin	NN	bacterin
@@ -15857,7 +15855,7 @@ bacteriostasis	NNS	bacteriostases
 bacteriostat	NN	bacteriostat
 bacteriostat	NNS	bacteriostats
 bacterium	NN	bacterium
-bacterium	NNS	bacteriums
+bacterium	NNS	bacteria
 bacterization	NN	bacterization
 bacterization	NNS	bacterizations
 bacterize	VB	bacterize
@@ -48320,7 +48318,7 @@ corpsmen	NNS	corpsmen
 corpulence	NN	corpulence
 corpulence	NNS	corpulences
 corpus	NN	corpus
-corpus	NNS	corpuses
+corpus	NNS	corpora
 corpuscle	NN	corpuscle
 corpuscle	NNS	corpuscles
 corpuscularity	NN	corpuscularity
@@ -51324,7 +51322,7 @@ cristobalite	NNS	cristobalites
 crit	NN	crit
 crit	NNS	crits
 criterion	NN	criterion
-criterion	NNS	criterions
+criterion	NNS	criteria
 critic	NN	critic
 critic	NNS	critics
 criticalness	NN	criticalness
@@ -55009,7 +55007,7 @@ datto	NN	datto
 datto	NNS	dattos
 dattos	NNS	dattos
 datum	NN	datum
-datum	NNS	datums
+datum	NNS	data
 datura	NN	datura
 datura	NNS	daturas
 dau	NN	dau
@@ -79272,7 +79270,7 @@ erratic	NNS	erratics
 erraticism	NN	erraticism
 erraticism	NNS	erraticisms
 erratum	NN	erratum
-erratum	NNS	erratums
+erratum	NNS	errata
 erratuta	NNS	erratuta
 errhine	NN	errhine
 errhine	NNS	errhines
@@ -130211,7 +130209,7 @@ larry	NNS	larries
 larum	NN	larum
 larum	NNS	larums
 larva	NN	larva
-larva	NNS	larvas
+larva	NNS	larvae
 larvae	NNS	larvae
 larvicide	NN	larvicide
 larvicide	NNS	larvicides
@@ -134095,7 +134093,7 @@ locum	NNS	locums
 locum-tenency	NN	locum-tenency
 locum-tenency	NNS	locum-tenencies
 locus	NN	locus
-locus	NNS	locuses
+locus	NNS	loci
 locusca	NNS	locusca
 locust	NN	locust
 locust	NNS	locusts
@@ -138730,7 +138728,7 @@ matrimonies	NNS	matrimonies
 matrimony	NN	matrimony
 matrimony	NNS	matrimonies
 matrix	NN	matrix
-matrix	NNS	matrixes
+matrix	NNS	matrices
 matron	NN	matron
 matron	NNS	matrons
 matronage	NN	matronage
@@ -157158,7 +157156,7 @@ nucleotidase	NNS	nucleotidases
 nucleotide	NN	nucleotide
 nucleotide	NNS	nucleotides
 nucleus	NN	nucleus
-nucleus	NNS	nucleuses
+nucleus	NNS	nuclei
 nuclide	NN	nuclide
 nuclide	NNS	nuclides
 nuddy	NN	nuddy
@@ -171611,7 +171609,7 @@ ovulate	VBZ	ovulates
 ovule	NN	ovule
 ovule	NNS	ovules
 ovum	NN	ovum
-ovum	NNS	ovums
+ovum	NNS	ova
 owe	VB	owe
 owe	VBD	owed
 owe	VBG	owing
@@ -178269,7 +178267,7 @@ phenomenize	VBZ	phenomenizes
 phenomenology	NN	phenomenology
 phenomenology	NNS	phenomenologies
 phenomenon	NN	phenomenon
-phenomenon	NNS	phenomenons
+phenomenon	NNS	phenomena
 phenomenona	NNS	phenomenona
 phenoplast	NN	phenoplast
 phenoplast	NNS	phenoplasts
@@ -179270,7 +179268,7 @@ phylogenesis	NNS	phylogeneses
 phylogeny	NN	phylogeny
 phylogeny	NNS	phylogenies
 phylum	NN	phylum
-phylum	NNS	phylums
+phylum	NNS	phyla
 phylumla	NNS	phylumla
 phyma	NN	phyma
 phyma	NNS	phymas
@@ -199597,7 +199595,7 @@ quantizing	VBZ	quantizings
 quantong	NN	quantong
 quantong	NNS	quantongs
 quantum	NN	quantum
-quantum	NNS	quantums
+quantum	NNS	quanta
 quarantine	NN	quarantine
 quarantine	NNS	quarantines
 quarantine	VB	quarantine
@@ -241882,7 +241880,7 @@ stimulator	NN	stimulator
 stimulator	NNS	stimulators
 stimuli	NN	stimuli
 stimulus	NN	stimulus
-stimulus	NNS	stimuluses
+stimulus	NNS	stimuli
 stimy	NN	stimy
 stimy	NNS	stimies
 stimying	NNS	stimying
@@ -242819,7 +242817,7 @@ stratosphere	NNS	stratospheres
 stratovision	NN	stratovision
 stratovision	NNS	stratovisions
 stratum	NN	stratum
-stratum	NNS	stratums
+stratum	NNS	strata
 stratus	NN	stratus
 stratus	NNS	stratuses
 stravaig	VB	stravaig
@@ -274126,13 +274124,13 @@ verst	NNS	versts
 vert	NN	vert
 vert	NNS	verts
 vertebra	NN	vertebra
-vertebra	NNS	vertebras
+vertebra	NNS	vertebrae
 vertebrate	NN	vertebrate
 vertebrate	NNS	vertebrates
 vertebration	NN	vertebration
 vertebration	NNS	vertebrations
 vertex	NN	vertex
-vertex	NNS	vertexes
+vertex	NNS	vertices
 vertexes	NNS	vertexes
 vertical	NN	vertical
 vertical	NNS	verticals

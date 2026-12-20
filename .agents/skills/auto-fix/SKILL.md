@@ -18,8 +18,7 @@ The guiding judgment: fix what real writers get wrong most often.
 * Branch from `main` as `auto-fix-<date>`.
 * Read [decisions.md](../../../docs/decisions.md) in full, and skim [rule-catalog.md](../../../docs/rule-catalog.md).
   Refine an earlier decision with a new entry; never silently reverse one.
-* Build once, then save the all-rules output for `crates/gramblit/tests/golden/errors.txt` and `clean.txt` to a scratch directory as a regression baseline.
-  Run with spelling off (`--no-spell`), as the golden tests do.
+* The committed `errors.jsonl` and `clean.jsonl` in `crates/gramblit/tests/golden/` are the regression baseline: `cargo test --test golden` fails on any change to them.
 
 ## 2. Generate 100 bad sentences
 
@@ -59,9 +58,7 @@ Leave rare errors as known misses unless the fix is trivial and safe.
 
 * Use the [add-rule](../add-rule/SKILL.md) skill for every rule change.
   Lexicon, inflection, and disambiguation changes go in their usual files under `data/en/`.
-* Prefer extending an existing rule to adding a new one.
 * Keep every existing `good` example.
-* If the pattern language can't express a fix cleanly, stop and propose a spec change instead of working around it.
 
 ## 6. Resolve conflicts by frequency
 

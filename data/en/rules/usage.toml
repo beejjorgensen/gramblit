@@ -31,10 +31,16 @@ examples = [
 [[rule.variant]]
 pattern = [ { word = "its", mark = true }, { word = "time" }, { words = ["to", "for"] } ]
 suggest = ["it's"]
+# "took its time to load", "bided its time", "has its time for planting": the possessive idiom.
+antipatterns = [
+  [ { lemma = ["take", "have", "bide", "spend", "find", "get", "need", "want", "know"] }, { word = "its" }, { word = "time" } ],
+]
 examples = [
   { bad = "Its time to go home.", fix = "It's time to go home." },
   { bad = "I think its time for bed.", fix = "I think it's time for bed." },
   { good = "The idea's time has come, and its time is now." },
+  { good = "The page took its time to load." },
+  { good = "Each season has its time for planting." },
 ]
 
 # "its back" as "returned": "I hope its back soon", "Glad its back!". Without a cue it's the
@@ -317,8 +323,11 @@ examples = [
 patterns = [
   [ { word = "their", mark = true }, { words = ["going", "not"] } ],
   # An -ing verb that isn't also a noun, followed by a particle, preposition, or object rather
-  # than a noun it describes: "Their coming over", not "their remaining bits".
-  [ { word = "their", mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" }, { pos = "IN|RP|RB|TO|DT|PRP|PRP\\$", pos_not = "JJ.*|NN.*" } ],
+  # than a noun it describes: "Their coming over", not "their remaining bits". Only at a clause
+  # start or after a verb that takes a clause: after other verbs it's the possessive gerund
+  # ("I enjoyed their singing at the party").
+  [ { word = "their", clause_start = true, mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" }, { pos = "IN|RP|RB|TO|DT|PRP|PRP\\$", pos_not = "JJ.*|NN.*" } ],
+  [ { lemma = ["think", "hope", "guess", "know", "believe", "suppose", "bet", "hear", "say", "sure", "maybe"] }, { word = "their", mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" }, { pos = "IN|RP|RB|TO|DT|PRP|PRP\\$", pos_not = "JJ.*|NN.*" } ],
 ]
 suggest = ["they're"]
 # After a preposition "their" is the possessive: "knowledge of their underlying layout".
@@ -329,6 +338,9 @@ examples = [
   { good = "I think they're going home." },
   { good = "Their coming was a surprise." },
   { good = "We enjoyed their cooking." },
+  { good = "I enjoyed their singing at the party." },
+  { good = "She resented their taking the money." },
+  { bad = "I hope their coming over soon.", fix = "I hope they're coming over soon." },
   { good = "The upper bits have their remaining high bits set." },
   { good = "It maps values into their corresponding real indices." },
   { good = "It uses knowledge of their underlying layout." },
@@ -494,6 +506,8 @@ patterns = [
   [ { word = "and" }, { word = "than", mark = true }, { pos = "VBD|VBZ|VBP|PRP|DT|RB" } ],
   [ { word = "than", mark = true, sentence_start = true }, { pos = "VBD|VBZ|VBP|PRP|DT|RB|," } ],
 ]
+# A repeated comparison: "faster than him and than the others".
+antipatterns = [ [ { word = "than" }, { word = "and", skip = 6 }, { word = "than" } ] ]
 message = "Use \"then\" for time or sequence."
 suggest = ["then"]
 examples = [
@@ -501,6 +515,7 @@ examples = [
   { bad = "Than we went home.", fix = "Then we went home." },
   { good = "She finished her homework and then went to bed." },
   { good = "It is more and more than we need." },
+  { good = "She runs faster than him and than the others." },
 ]
 
 [[rule]]
@@ -519,18 +534,30 @@ examples = [
   { good = "The knot is loose." },
 ]
 
-# After a modal, "to", or "don't": "Don't loose hope", "You will loose weight".
+# After a modal or "don't": "Don't loose hope", "You will loose weight". After "to" only when
+# a verb like "want" comes first ("trying to loose weight"): "switch to loose clothing" is fine.
 [[rule.variant]]
-pattern = [
-  { words = ["don't", "didn't", "doesn't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", "will", "would", "could", "should", "might", "may", "must", "can", "to"] },
-  { word = "loose", mark = true },
-  { pos = "NN.*|PRP" },
+patterns = [
+  [
+    { words = ["don't", "didn't", "doesn't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", "will", "would", "could", "should", "might", "may", "must", "can"] },
+    { word = "loose", mark = true },
+    { pos = "NN.*|PRP" },
+  ],
+  [
+    { lemma = ["want", "need", "try", "go", "hate", "afraid", "start", "begin", "plan", "hope", "have"] },
+    { word = "to" },
+    { word = "loose", mark = true },
+    { pos = "NN.*|PRP" },
+  ],
 ]
 suggest = ["lose"]
 examples = [
   { bad = "Don't loose hope.", fix = "Don't lose hope." },
   { bad = "You will loose weight.", fix = "You will lose weight." },
+  { bad = "I'm trying to loose weight.", fix = "I'm trying to lose weight." },
   { good = "Don't lose hope." },
+  { good = "Switch to loose clothing in summer." },
+  { good = "I'm down to loose change." },
   { good = "The dog broke loose yesterday." },
 ]
 
@@ -954,7 +981,7 @@ pattern = [
   { pos = "DT|PRP\\$" },
   { pos = "JJ.*|NN", min = 0, max = 2 },
   { word = "affect", mark = true },
-  { words = ["of", "on", "was", "is", "will", "that"] },
+  { words = ["of", "on", "was", "is", "will"] },
 ]
 suggest = ["effect"]
 examples = [
@@ -962,12 +989,13 @@ examples = [
   { bad = "It had a big affect on me.", fix = "It had a big effect on me." },
   { good = "The effect of the drug was strong." },
   { good = "Does this affect you?" },
+  { good = "Does this affect that decision?" },
 ]
 
 [[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$" }, { pos = "JJ.*|NN", min = 0, max = 2 }, { word = "affects", mark = true }, { words = ["of", "on", "were", "are", "will", "that"] } ]
+pattern = [ { pos = "DT|PRP\\$" }, { pos = "JJ.*|NN", min = 0, max = 2 }, { word = "affects", mark = true }, { words = ["of", "on", "were", "are", "will"] } ]
 suggest = ["effects"]
-examples = [ { bad = "The side affects were mild.", fix = "The side effects were mild." }, { good = "The side effects were mild." }, { good = "This affects everyone." } ]
+examples = [ { bad = "The side affects were mild.", fix = "The side effects were mild." }, { good = "The side effects were mild." }, { good = "This affects everyone." }, { good = "This change affects that team." } ]
 
 # "will effect everyone": a verb after a modal.
 [[rule.variant]]
@@ -1031,8 +1059,17 @@ phrases = [
   ["discusses about", "discusses"],
   ["discussing about", "discussing"],
 ]
+# "about" meaning "roughly": "We discussed about twenty proposals."
+antipatterns = [
+  [ { lemma = ["discuss"] }, { word = "about" }, { pos = "CD" } ],
+  [ { lemma = ["discuss"] }, { word = "about" }, { words = ["a", "an"] }, { words = ["dozen", "few", "couple", "hundred", "thousand", "million", "third", "quarter"] } ],
+  [ { lemma = ["discuss"] }, { word = "about" }, { words = ["half", "twice"] } ],
+]
 examples = [
   { bad = "We discussed about the plan.", fix = "We discussed the plan." },
+  { bad = "We discussed about a plan.", fix = "We discussed a plan." },
   { good = "We discussed the plan." },
+  { good = "We discussed about twenty proposals." },
+  { good = "We discussed about a dozen ideas." },
   { good = "We had a discussion about the plan." },
 ]

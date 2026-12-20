@@ -1109,6 +1109,8 @@ examples = [
   { good = "There is news from home." },
   { good = "There is lots of time." },
   { bad = "There is a lot of people here.", fix = "There are a lot of people here." },
+  { bad = "There is a couple of reasons.", fix = "There are a couple of reasons." },
+  { bad = "There was a number of problems.", fix = "There were a number of problems." },
   { good = "There is a lot of water here." },
   { good = "There is the savings account." },
   { good = "The problem here is many people forget." },

@@ -93,6 +93,40 @@ fn misspellings_are_reported_with_suggestions() {
 }
 
 #[test]
+fn a_repeated_misspelling_is_reported_each_time() {
+    // The second "teh" comes from the run's cache, not the backend.
+    let root = setup("repeat", &[]);
+    let (code, out, err) = run(
+        &root,
+        &["--spell-backend", "hunspell", "-o", "json"],
+        "It was teh end.\nThen teh again, and teh.\n",
+    );
+    assert_eq!((code, err.as_str()), (1, ""));
+    let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+    let got: Vec<_> = v["files"][0]["diagnostics"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|d| {
+            (
+                d["rule"].as_str().unwrap().to_string(),
+                d["line"].as_u64().unwrap(),
+                d["column"].as_u64().unwrap(),
+                d["suggestions"][0]["replacement"]
+                    .as_str()
+                    .unwrap()
+                    .to_string(),
+            )
+        })
+        .collect();
+    let want: Vec<_> = [(1, 8), (2, 6), (2, 21)]
+        .iter()
+        .map(|&(l, c)| ("spelling".to_string(), l, c, "the".to_string()))
+        .collect();
+    assert_eq!(got, want);
+}
+
+#[test]
 fn spelling_can_be_turned_off_or_told_about_words() {
     let root = setup(
         "off",

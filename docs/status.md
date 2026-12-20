@@ -64,6 +64,11 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 21. Rule coverage, round 7: the second `auto-fix` run
   - [x] a. 100 new `errors.txt` lines, 77 caught before and 88 after; 40 new `clean.txt` sentences
   - [x] b. Broader rules: *If your tired,*, *find you're keys*, *left there backpacks*, *I don't think there coming*, *and than went*, *spent to much*, *How will this effect my*, *My neighbor's kids plays*, *the broken headlights belong*, *Our dog always bark*, *There's a lot of reasons*
+  - [x] c. *your/their/its back* is the noun unless a cue says *returned* (*I hope your back soon*)
+  - [x] d. Misspellings are remembered for the run, so each distinct unknown word goes to the backend once
+- [x] 22. Review fixes after round 7
+  - [x] a. Lexicon: classical-only plurals (*criteria*, *phenomena*, *stimuli*); *criterions* is now an `irregular-forms` error
+  - [x] b. False positives: *took its time to*, *enjoyed their singing*, *affect that decision*, *switch to loose clothing*, *discussed about twenty*, *than him and than the others*
 
 ## Open to-dos
 
