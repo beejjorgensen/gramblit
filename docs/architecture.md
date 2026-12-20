@@ -57,6 +57,7 @@ crates/
       fixing.rs            --diff and --write
       stats.rs             --stats
       spell_process.rs     hunspell/aspell child-process SpellChecker
+      spell_cache.rs       SpellChecker wrapper that remembers misspellings for the run
       output/              one file per formatter
         mod.rs  human.rs  gnu.rs  json.rs  jsonl.rs  diff.rs
     tests/

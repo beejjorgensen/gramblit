@@ -248,3 +248,10 @@ Why: each pattern has a rare correct reading (*it was more expensive then*, the 
 Where the correct reading is cheap to spot, an antipattern keeps it: a verb after the *-ing* word (*Their coming was*), a noun after it (*their remaining bits*), or a preposition before *their*.
 *These kind of things* stays a `good` example of `determiner-noun-agreement`, as before.
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: Misspellings are remembered for the run
+
+Decision: a word the backend reports as misspelled isn't sent again in the same run; it's reported from a cache with the same suggestions.
+Why: hunspell spends about 20 ms finding suggestions for each unknown word, which was nearly all of a run's time, and the same unknown words (names, jargon) repeat.
+On a 4,200-word changelog the time went from 4.2 s to 1.9 s, with identical output.
+Docs: spelling.md (backend protocol), architecture.md (crate layout), status.md.

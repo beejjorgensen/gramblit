@@ -14,6 +14,7 @@ use crate::introspect;
 use crate::output::{FileOutcome, FileReport, Format, Options, formatter};
 use crate::print_config;
 use crate::setup::Setup;
+use crate::spell_cache::SpellCache;
 use crate::spell_process::LazySpeller;
 use crate::stats::Stats;
 
@@ -138,7 +139,11 @@ fn output_options(args: &Args, cfg: &ResolvedConfig) -> (Format, Options) {
 
 /// The spell checker, from the first input's config. It starts on first use, so nothing runs
 /// unless the `spelling` rule is on somewhere.
-fn spell_backend(setup: &mut Setup, args: &Args, inputs: &[String]) -> Option<LazySpeller> {
+fn spell_backend(
+    setup: &mut Setup,
+    args: &Args,
+    inputs: &[String],
+) -> Option<SpellCache<LazySpeller>> {
     let project = setup.project_for(&disc::start_dir(input_name(args, &inputs[0])));
     let cfg = &setup.get(project).ok()?.config;
     let backend = cfg
@@ -147,7 +152,7 @@ fn spell_backend(setup: &mut Setup, args: &Args, inputs: &[String]) -> Option<La
     let lang = cfg
         .last(|s| s.spell_lang.clone())
         .map_or("en_US".to_owned(), |(l, _)| l);
-    (backend != "none").then(|| LazySpeller::new(&backend, &lang))
+    (backend != "none").then(|| SpellCache::new(LazySpeller::new(&backend, &lang)))
 }
 
 fn test_rules(checker: &Checker, out: &mut dyn Write) -> io::Result<u8> {

@@ -35,6 +35,10 @@ There's one long-running child process per Gramblit invocation.
 5. Turn the offsets (minus 1 for the `^`) back into byte spans in the source using the prose offset map.
    Offsets are read as characters, then as bytes, and the reported word must be at that place; failing both, its first occurrence in the line is used.
 
+Finding suggestions is most of the backend's time (about 20 ms per unknown word with hunspell), so a word reported as misspelled is remembered for the rest of the run, across files.
+Before a sentence is sent, remembered words are blanked out of it and reported with their remembered suggestions; a sentence with nothing else left isn't sent at all.
+Only ASCII words are blanked, so the rest of the line keeps both its character and byte offsets.
+
 The child process is behind a `SpellChecker` trait (see [architecture.md](architecture.md)), so that tests can use a fake, and so that a future editor server can keep one process alive across checks.
 
 ## What gets checked

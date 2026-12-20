@@ -64,6 +64,9 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 
 ## Open to-dos
 
+* Spelling speed: one hunspell process finds every suggestion, at about 20 ms per distinct unknown word.
+  A batch `SpellChecker` method spread over several processes would divide that by the number of cores.
+
 * *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so `affect-effect` only checks clear frames (*the affect of*, *will effect everyone*).
 * Compound noun subjects without a second determiner (*My brother and sister is*): *my friend and colleague is* names one person, so number can't be told from tags.
 * Agreement across an object relative clause (*The man that I met yesterday were*): needs clause structure.
