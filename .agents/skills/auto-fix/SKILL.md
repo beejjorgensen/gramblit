@@ -16,7 +16,7 @@ The guiding judgment: fix what real writers get wrong most often.
 ## 1. Prepare
 
 * Branch from `main` as `auto-fix-<date>`.
-* Read [decisions.md](../../../docs/decisions.md) in full, and skim [rule-catalog.md](../../../docs/rule-catalog.md).
+* Read the [decisions](../../../docs/decisions/README.md) files `rules.md`, `lexicon.md`, and `engine.md` in full, and skim [rule-catalog.md](../../../docs/rule-catalog.md).
   Refine an earlier decision with a new entry; never silently reverse one.
 * The committed `errors.jsonl` and `clean.jsonl` in `crates/gramblit/tests/golden/` are the regression baseline: `cargo test --test golden` fails on any change to them.
 
@@ -70,7 +70,7 @@ When two behaviors can't both be kept:
   Turn the losing case into a `good` example or a known miss in `errors.txt`.
 * If neither can be kept without false positives on common correct text, drop the change.
   Make the rule default-off only if that's the only way to keep it.
-* Record each non-obvious trade-off in `docs/decisions.md`: both errors, and why one won.
+* Record each non-obvious trade-off in `docs/decisions/` (usually `rules.md`), with an index row: both errors, and why one won.
 
 ## 7. Record in the goldens
 

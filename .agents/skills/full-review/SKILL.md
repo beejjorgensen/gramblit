@@ -83,7 +83,7 @@ Then the general checks: correctness, error handling, missed edge cases, and dup
 
 * Code and spec agree.
   For drift, say which side looks right.
-* Behavior changes are in the spec, and spec changes have an entry in `docs/decisions.md`.
+* Behavior changes are in the spec, and spec changes have an entry in `docs/decisions/` and a row in its index.
 * `docs/status.md` is current.
 * One fact, one place; other places link to it.
 * Links and anchors resolve.

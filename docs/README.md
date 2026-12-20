@@ -25,7 +25,7 @@ Project tracking (not spec):
 | Document | Covers |
 |---|---|
 | [status.md](status.md) | What's implemented, open to-dos |
-| [decisions.md](decisions.md) | Log of spec changes made during implementation, and why |
+| [decisions/](decisions/README.md) | Log of spec changes made during implementation, and why, split by area |
 
 ## Where to look
 

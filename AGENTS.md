@@ -7,7 +7,8 @@ Instructions for coding agents (and humans) working on Gramblit, a Rust CLI gram
 * The spec is in [docs/](docs/README.md) and is authoritative.
   Read `docs/README.md`, then open only the docs that its "Where to look" table names for your area.
 * [docs/status.md](docs/status.md) says what's built and what's next.
-* [docs/decisions.md](docs/decisions.md) explains spec changes made during implementation.
+* [docs/decisions/](docs/decisions/README.md) explains spec changes made during implementation, one file per area.
+  Before changing an area, read its file; the README says which.
 
 ## Code
 
@@ -30,7 +31,7 @@ If your tool doesn't load skills, open the `SKILL.md` and follow it.
 ## Keeping the docs right
 
 * When code and spec disagree, decide which is right and fix the other in the same change.
-  If the spec changes, add an entry to `docs/decisions.md`.
+  If the spec changes, add an entry to the area's file in `docs/decisions/` and a row to its index.
 * Update `docs/status.md` when a milestone or to-do changes.
 * One fact, one place.
   Link to it instead of copying it.

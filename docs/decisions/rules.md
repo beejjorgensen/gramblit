@@ -1,0 +1,54 @@
+# Decisions: rules
+
+Append-only log of spec changes about the behavior of bundled rules, and the trade-offs between errors that they settle.
+See [README.md](README.md) for how to use the log and the entry format.
+
+## 2026-12-12: Tests for rules working together
+
+Decision: a unit test runs every bundled rule's examples with all default rules on, and the golden cases `errors.txt` and `clean.txt` track what common errors are caught and which correct prose must stay clean.
+A rule change that alters either golden file explains the diff in its commit message.
+Why: `--test-rules` runs each rule alone, so it can't see one rule breaking another, and new broad rules made that easy to do.
+Docs: architecture.md (testing).
+
+## 2026-12-20: Common errors win over rare correct readings in confusable rules
+
+Decision: `then-than` flags *more expensive then*, `their-there-theyre` flags *Their coming over* and a sentence-final *their*, and `noun-and-verb` flags a clause that opens with a noun phrase, then *and* and a past-tense verb (*The dog and went shopping*).
+Why: each pattern has a rare correct reading (*it was more expensive then*, the possessive gerund *their coming over was a surprise*), but the error is far more common in real writing.
+Where the correct reading is cheap to spot, an antipattern keeps it: a verb after the *-ing* word (*Their coming was*), a noun after it (*their remaining bits*), or a preposition before *their*.
+*These kind of things* stays a `good` example of `determiner-noun-agreement`, as before.
+Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: "your back" is the noun unless a cue says "returned"
+
+Decision: *back* has noun, adjective, and verb readings as well as the adverb, so the possessive + adverb variants of `its-its`, `your-youre`, and `their-there-theyre` no longer fire on it.
+A narrower variant flags *your/their/its back* only before a cue such as *soon*, *again*, or *from* (*I hope your back soon*), or at a sentence end after *glad*, *hope*, or *hear* (*So glad your back!*).
+It never fires after a preposition or a verb like *watch* or *turn*.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings": here the correct reading (*behind your back*, *arched its back*) is the common one, so it wins.
+"I see your back." is ambiguous and is left alone.
+Why: *back* was curated as an adverb only, so "He talked behind your back" was flagged as *you're*.
+Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: "There's a lot of" + a plural, and "left there" + a noun
+
+Decision: `there-is-are` flags *there is*, *there was*, and *there's* before *a lot of*, *a couple of*, or *a number of* and a plural noun (*There's a lot of reasons* → *There are*).
+*leave* is dropped from the verbs after which `their-there-theyre` reads *there* as a place, so *The students left there backpacks* is flagged.
+Why: *there's a lot of* + plural is common in speech, but in writing it's one of the most frequent agreement slips, and the mass-noun reading (*There's a lot of work*) stays clean because the noun must be plural.
+After *left*, *there* + a plural noun is almost always *their*; the place reading is followed by a time word (*left there early*, *left there years ago*), a preposition, or a name (*left there on Tuesday*), which the existing antipatterns and `pos_not` keep clean.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings in confusable rules".
+Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: The collective-noun guard applies only to subjects
+
+Decision: `noun-verb-agreement` leaves a plural verb after a collective noun (*The team are*) alone only when the collective noun starts the clause, alone or after a determiner, not when it's inside a prepositional phrase.
+Why: the old guard matched anywhere, so *Everyone on the team agree* went unchecked; there the subject is *everyone*, which is always singular.
+British usage (*The team are playing well*) stays clean.
+Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: `missing-be` and `missing-to`
+
+Decision: two new default-on, fixable grammar rules.
+`missing-be` flags a subject pronoun at a clause start followed straight by an *-ing* verb or by *very*/*so*/*too* and an adjective (*He going home*, *She very busy*), leaving *being* and *having* alone (*It being late, we left*).
+`missing-to` flags *go* + *the* + a common place (*go the park*) and *explain*/*describe* + an object pronoun + a clause or noun phrase (*explained me how*).
+`subject-verb-basic` no longer reads *She very busy* as *he go* (it suggested *busies*).
+Why: both are frequent learner errors, and the frames are narrow enough to keep correct text clean: questions invert the pronoun (*Is he going?*), and only listed places and pronouns are checked (*go the distance*, *explain the rules*).
+Docs: rule-catalog.md (on by default).
