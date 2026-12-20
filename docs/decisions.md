@@ -265,3 +265,12 @@ This refines the 2026-12-20 entry "Common errors win over rare correct readings"
 "I see your back." is ambiguous and is left alone.
 Why: *back* was curated as an adverb only, so "He talked behind your back" was flagged as *you're*.
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: "There's a lot of" + a plural, and "left there" + a noun
+
+Decision: `there-is-are` flags *there is*, *there was*, and *there's* before *a lot of*, *a couple of*, or *a number of* and a plural noun (*There's a lot of reasons* → *There are*).
+*leave* is dropped from the verbs after which `their-there-theyre` reads *there* as a place, so *The students left there backpacks* is flagged.
+Why: *there's a lot of* + plural is common in speech, but in writing it's one of the most frequent agreement slips, and the mass-noun reading (*There's a lot of work*) stays clean because the noun must be plural.
+After *left*, *there* + a plural noun is almost always *their*; the place reading is followed by a time word (*left there early*, *left there years ago*), a preposition, or a name (*left there on Tuesday*), which the existing antipatterns and `pos_not` keep clean.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings in confusable rules".
+Docs: rule-catalog.md (on by default).

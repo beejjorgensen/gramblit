@@ -1398,6 +1398,8 @@ week	week	NN
 weeks	week	NNS
 company	company	NN
 companies	company	NNS
+coworker	coworker	NN
+coworkers	coworker	NNS
 system	system	NN
 systems	system	NNS
 program	program	NN

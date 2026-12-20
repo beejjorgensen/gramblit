@@ -94740,6 +94740,8 @@ cowlstaffs	cowlstaff	NNS
 cowman	cowman	NN
 cowmans	cowman	NNS
 cowmen	cowmen	NNS
+coworker	coworker	NN
+coworkers	coworker	NNS
 cowpat	cowpat	NN
 cowpats	cowpat	NNS
 cowpea	cowpea	NN

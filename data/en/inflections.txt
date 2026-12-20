@@ -49962,6 +49962,8 @@ cowlstaff	NNS	cowlstaffs
 cowman	NN	cowman
 cowman	NNS	cowmans
 cowmen	NNS	cowmen
+coworker	NN	coworker
+coworker	NNS	coworkers
 cowpat	NN	cowpat
 cowpat	NNS	cowpats
 cowpea	NN	cowpea

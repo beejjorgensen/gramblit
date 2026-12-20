@@ -196,6 +196,21 @@ examples = [
   { bad = "Your so happy.", fix = "You're so happy." },
   { bad = "Your free to go.", fix = "You're free to go." },
   { good = "Your free trial ends today." },
+]
+
+# "If your tired, go to bed": an adjectival participle ("tired", "excited") ending the phrase.
+# A comma counts only after a clause opener, so "your tired, hungry kids" is left alone.
+[[rule.variant]]
+patterns = [
+  [ { word = "your", mark = true }, { pos = "VBN", pos_not = "NN.*|CD|DT" }, { pos = "[.:!?]|IN|TO" } ],
+  [ { words = ["if", "when", "because", "unless", "while", "since", "so"] }, { word = "your", mark = true }, { pos = "VBN", pos_not = "NN.*|CD|DT" }, { pos = "," } ],
+]
+examples = [
+  { bad = "If your tired, go to bed.", fix = "If you're tired, go to bed." },
+  { bad = "Your excited about it.", fix = "You're excited about it." },
+  { good = "Your tired, hungry kids want dinner." },
+  { good = "Thanks for your continued support." },
+  { good = "Is that your own?" },
   { good = "I like your new, shiny car." },
   { good = "Is that your own?" },
 ]
@@ -246,6 +261,24 @@ examples = [
 pattern = [ { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "VB.*|JJ.*|RB|IN|DT|PRP.*" }, { pos = "VB[DPZ]|MD" } ]
 suggest = ["your"]
 examples = [ { bad = "You're car is red.", fix = "Your car is red." }, { good = "Your car is red." }, { good = "You're toast." }, { good = "You're welcome." } ]
+
+# "find you're keys", "with you're friends": "you're" as an object, after a preposition or a
+# verb that takes a thing rather than a clause.
+[[rule.variant]]
+patterns = [
+  [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among"] }, { word = "you're", mark = true }, { pos = "JJ.*|NN.*" } ],
+  [ { lemma = ["find", "lose", "forget", "bring", "grab", "wash", "brush", "pack", "fix", "park", "sell", "borrow", "clean", "need"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*" } ],
+]
+suggest = ["your"]
+antipatterns = [ [ { word = "you're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together"] } ] ]
+examples = [
+  { bad = "I can't find you're keys anywhere.", fix = "I can't find your keys anywhere." },
+  { bad = "Say hi to you're mom.", fix = "Say hi to your mom." },
+  { good = "I found you're right." },
+  { good = "It looks like you're tired." },
+  { good = "I need you to come." },
+  { good = "I'm used to you're being late." },
+]
 
 # "your" + an adverb that can't start a noun phrase: "I hope your also happy."
 [[rule.variant]]
@@ -331,11 +364,15 @@ examples = [ { bad = "I left my book over their.", fix = "I left my book over th
 patterns = [
   [ { word = "their", mark = true }, { pos = "VBN", pos_not = "VBD|JJ.*|NN.*" }, { pos = "NN.*", not = true } ],
   [ { word = "their", mark = true }, { pos = "RB", min = 0, max = 1 }, { pos = "JJ", pos_not = "NN.*|VB.*|CD|DT" }, { pos = "[.:!?]|IN|TO" } ],
+  # An adjectival participle ("tired"); a comma counts only after a clause opener.
+  [ { word = "their", mark = true }, { pos = "VBN", pos_not = "NN.*|CD|DT" }, { pos = "[.:!?]|IN|TO" } ],
+  [ { words = ["if", "when", "because", "unless", "while", "since", "so"] }, { word = "their", mark = true }, { pos = "VBN", pos_not = "NN.*|CD|DT" }, { pos = "," } ],
 ]
 suggest = ["they're"]
 examples = [
   { bad = "I think their gone.", fix = "I think they're gone." },
   { bad = "Their happy.", fix = "They're happy." },
+  { bad = "If their tired, let them sleep.", fix = "If they're tired, let them sleep." },
   { good = "Their happy dog barked." },
   { good = "They did their best." },
   { good = "I saw their big and noisy dog." },
@@ -343,10 +380,24 @@ examples = [
 
 # "There going home": "there" with a present participle at the start of a clause.
 [[rule.variant]]
-pattern = [ { word = "there", clause_start = true, mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" } ]
+patterns = [
+  [ { word = "there", clause_start = true, mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" } ],
+  # After a verb that takes a clause: "I don't think there coming".
+  [ { lemma = ["think", "hope", "guess", "know", "believe", "suppose", "bet", "hear", "say", "sure", "maybe"] }, { word = "there", mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" } ],
+]
 suggest = ["they're"]
-antipatterns = [ [ { word = "there" }, { word = "being" } ] ]
-examples = [ { bad = "There going home.", fix = "They're going home." }, { good = "There being no objection, we left." }, { good = "Is there going to be a test?" } ]
+antipatterns = [
+  [ { word = "there" }, { word = "being" } ],
+  # "I think there going to be rain" wants "there's", not "they're".
+  [ { word = "there" }, { word = "going" }, { word = "to" }, { word = "be" } ],
+]
+examples = [
+  { bad = "There going home.", fix = "They're going home." },
+  { bad = "I don't think there coming tonight.", fix = "I don't think they're coming tonight." },
+  { good = "There being no objection, we left." },
+  { good = "Is there going to be a test?" },
+  { good = "I think there being two of them helps." },
+]
 
 # "there" or "they're" before a noun that's followed by a verb: "there car is".
 [[rule.variant]]
@@ -395,7 +446,7 @@ antipatterns = [
   # An object pronoun must follow a verb: "gave me there number".
   [ { pos = "VB.*|IN", not = true }, { pos = "PRP" }, { word = "there" } ],
   # "be" and verbs of motion or staying take "there" as a place: "Is there water?", "lived there years".
-  [ { lemma = ["be", "go", "come", "get", "stay", "live", "work", "sit", "stand", "remain", "arrive", "move", "travel", "walk", "run", "drive", "fly", "head", "return", "seem", "appear", "exist", "happen", "lie", "wait", "sleep", "keep", "leave", "put", "out", "over", "in", "up", "down", "from", "near", "around", "by", "of"] }, { pos = "PRP", min = 0, max = 1 }, { word = "there" } ],
+  [ { lemma = ["be", "go", "come", "get", "stay", "live", "work", "sit", "stand", "remain", "arrive", "move", "travel", "walk", "run", "drive", "fly", "head", "return", "seem", "appear", "exist", "happen", "lie", "wait", "sleep", "keep", "put", "out", "over", "in", "up", "down", "from", "near", "around", "by", "of"] }, { pos = "PRP", min = 0, max = 1 }, { word = "there" } ],
   [ { word = "there" }, { words = ["years", "days", "weeks", "months", "hours", "minutes", "times", "yesterday", "today", "tonight", "tomorrow", "now", "once", "twice", "all", "alone", "together", "last", "next", "this", "every", "early", "late"] } ],
 ]
 examples = [
@@ -410,6 +461,10 @@ examples = [
   { good = "We met there last year." },
   { good = "Take me there first." },
   { good = "They there and we here." },
+  { bad = "The students left there backpacks in the gym.", fix = "The students left their backpacks in the gym." },
+  { good = "We left there early." },
+  { good = "We left there years ago." },
+  { good = "They left there on Tuesday." },
 ]
 
 [[rule]]
@@ -417,6 +472,8 @@ id = "then-than"
 category = "usage"
 severity = "error"
 message = "Use \"than\" for comparisons."
+
+[[rule.variant]]
 patterns = [
   [ { pos = "JJR|RBR" }, { word = "then", mark = true } ],
   [ { words = ["rather", "other"] }, { word = "then", mark = true, skip = 3 } ],
@@ -429,6 +486,21 @@ examples = [
   { bad = "It's more expensive then I thought.", fix = "It's more expensive than I thought." },
   { good = "We ate, then left." },
   { good = "It is bigger than a car." },
+]
+
+# "and than went to bed", "Than we left": "than" for a time or sequence.
+[[rule.variant]]
+patterns = [
+  [ { word = "and" }, { word = "than", mark = true }, { pos = "VBD|VBZ|VBP|PRP|DT|RB" } ],
+  [ { word = "than", mark = true, sentence_start = true }, { pos = "VBD|VBZ|VBP|PRP|DT|RB|," } ],
+]
+message = "Use \"then\" for time or sequence."
+suggest = ["then"]
+examples = [
+  { bad = "She finished her homework and than went to bed.", fix = "She finished her homework and then went to bed." },
+  { bad = "Than we went home.", fix = "Then we went home." },
+  { good = "She finished her homework and then went to bed." },
+  { good = "It is more and more than we need." },
 ]
 
 [[rule]]
@@ -553,7 +625,7 @@ examples = [
 # "I have to many books", "I ate to much."
 [[rule.variant]]
 patterns = [
-  [ { lemma = "have" }, { word = "to", mark = true }, { words = ["many", "much"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*" } ],
+  [ { lemma = ["have", "spend", "eat", "drink", "waste", "buy", "pack", "cook", "order"] }, { word = "to", mark = true }, { words = ["many", "much"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*" } ],
   [ { word = "to", mark = true }, { words = ["many", "much"], sentence_end = true } ],
 ]
 suggest = ["too"]
@@ -562,6 +634,9 @@ antipatterns = [ [ { lemma = ["amount", "come", "add", "count", "lead", "rise", 
 examples = [
   { bad = "I have to many books.", fix = "I have too many books." },
   { bad = "I ate to much.", fix = "I ate too much." },
+  { bad = "We spent to much money.", fix = "We spent too much money." },
+  { good = "I talked to many people." },
+  { good = "I'm used to many things." },
   { good = "I spoke to many people." },
   { good = "It doesn't amount to much." },
   { good = "He isn't up to much." },
@@ -896,11 +971,12 @@ examples = [ { bad = "The side affects were mild.", fix = "The side effects were
 
 # "will effect everyone": a verb after a modal.
 [[rule.variant]]
-pattern = [
-  { pos = "MD|MD\\+RB" },
-  { pos = "RB", min = 0, max = 1 },
-  { word = "effect", mark = true },
-  { pos = "DT|PRP\\$|PRP|NN|NNS" },
+patterns = [
+  [ { pos = "MD|MD\\+RB" }, { pos = "RB", min = 0, max = 1 }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
+  # A question: "How will this effect my grade?" After "this" or "that" a noun could follow
+  # ("Does this effect size matter?"), so only a determiner or pronoun may.
+  [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["it", "he", "she", "they", "we", "you", "i"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
+  [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["this", "that"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP" } ],
 ]
 suggest = ["affect"]
 antipatterns = [
@@ -915,6 +991,11 @@ examples = [
   { good = "The new rules will affect everyone." },
   { good = "We hope to effect a change." },
   { good = "They will effect lasting reforms." },
+  { bad = "How will this effect my grade?", fix = "How will this affect my grade?" },
+  { bad = "Does it effect you?", fix = "Does it affect you?" },
+  { good = "Does this effect size matter?" },
+  { good = "Will this effect last?" },
+  { good = "Did that effect a change?" },
 ]
 
 [[rule]]

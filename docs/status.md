@@ -61,6 +61,9 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] b. Lexicon: regular plurals for WordNet exception nouns (*brothers*, *cameras*), no plural for uncountable nouns (*informations* is now an `irregular-forms` error), 33 more curated irregular verbs (*could have swore*)
   - [x] c. New rules: `noun-and-verb`, `lets-lets`, `affect-effect`, `weather-whether`, `discuss-about`
   - [x] d. Broader rules: *Its time to*, *all of it's leaves*, *your right*, *Their coming over*, *over their.*, *more expensive then*, *Don't loose hope*, *didn't saw*, *Did they finished*, *She will calls*, *My sister always forget*, *these information*
+- [x] 21. Rule coverage, round 7: the second `auto-fix` run
+  - [x] a. 100 new `errors.txt` lines, 77 caught before and 88 after; 40 new `clean.txt` sentences
+  - [x] b. Broader rules: *If your tired,*, *find you're keys*, *left there backpacks*, *I don't think there coming*, *and than went*, *spent to much*, *How will this effect my*, *My neighbor's kids plays*, *the broken headlights belong*, *Our dog always bark*, *There's a lot of reasons*
 
 ## Open to-dos
 
@@ -75,5 +78,5 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 * A word with plural-noun and *-s*-verb readings after *this* + a verb (*Does this functions return*) can't be told from a compound (*this savings account*) by tags.
 * *This mean that…*: *mean* is also a noun and adjective, so *this* + *mean* stays ambiguous.
 * A word mentioned as a word (*Pants is a funny word*) looks like a plural subject; quote or italicize it.
-* A noun subject whose verb is also a noun (*a dog bark*, *The analysis reveal*) or whose head is also an adjective (*This paper argue*) isn't checked.
+* A noun subject whose verb is also a noun (*a dog bark*, *The analysis reveal*), unless a frequency adverb sits between them (*Our dog always bark*), or whose head is also an adjective (*This paper argue*) isn't checked.
 * Tense agreement across coordinated verbs (*He paused, looked back, and keep walking*).
