@@ -688,7 +688,9 @@ lay	lie	VBD
 lain	lie	VBN
 lying	lie	VBG
 lay	lay	VB,VBP
+lays	lay	VBZ,NNS
 laid	lay	VBD,VBN
+laying	lay	VBG
 arise	arise	VB,VBP
 arises	arise	VBZ
 arose	arise	VBD
@@ -887,8 +889,8 @@ play	play	VB,VBP
 plays	play	VBZ
 played	play	VBD,VBN
 playing	play	VBG
-move	move	VB,VBP
-moves	move	VBZ
+move	move	VB,VBP,NN
+moves	move	VBZ,NNS
 moved	move	VBD,VBN
 moving	move	VBG
 live	live	VB,VBP
@@ -1442,6 +1444,10 @@ book	book	NN
 books	book	NNS
 eye	eye	NN
 eyes	eye	NNS
+boss	boss	NN,VB,VBP
+bosses	boss	NNS,VBZ
+bossed	boss	VBD,VBN
+bossing	boss	VBG
 job	job	NN
 jobs	job	NNS
 word	word	NN
@@ -1452,7 +1458,9 @@ issue	issue	NN
 issues	issue	NNS
 side	side	NN
 sides	side	NNS
-kind	kind	NN
+kind	kind	NN,JJ
+kinder	kind	JJR
+kindest	kind	JJS
 kinds	kind	NNS
 head	head	NN
 heads	head	NNS

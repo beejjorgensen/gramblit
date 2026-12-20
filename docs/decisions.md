@@ -285,3 +285,38 @@ This refines the 2026-12-20 entry "Common errors win over rare correct readings"
 `lose-loose` reads *to loose* + a noun as *lose* only after a verb like *want* or *try*, because *switch to loose clothing* is common.
 Why: a review found "two criterion" suggesting *criterions*, and false positives on common correct frames (*took its time to load*, *affect that decision*, *discussed about twenty proposals*).
 Docs: tools/lexicon/README.md, status.md.
+
+## 2026-12-20: Moby's inflected forms aren't base verbs
+
+Decision: a Moby verb ending in *-ed* or *-ing* that's a regular or WordNet form of another verb gets no base-verb readings, so *canceled* is only the past of *cancel*.
+A verb WordNet treats as irregular because of British doubling (*cancelled*), a second regular past (*burned*, *dreamed*), or an archaic spelling (*addrest*) also gets its regular forms.
+An `adj.exc` line whose form is its own lemma is skipped.
+This refines the 2026-12-10 entry on the generated lexicon; curated words still keep exactly their readings.
+Why: about 12,000 words such as *canceled* and *addressed* had a base-verb reading, so *The game was canceled* and *is addressed* were flagged as *be* + a plain verb, with *canceleding* as the fix.
+Meanwhile *spelled*, *spilled*, and *spoiled* weren't in the lexicon at all, and *customer*, *number*, and *interest* were comparative or superlative adjectives.
+On 99,000 words of license text and crate READMEs the change removes seven false positives and adds none.
+Docs: text-model.md (lexicon), tools/lexicon/README.md.
+
+## 2026-12-20: `clause_start` skips verb readings after a determiner or preposition
+
+Decision: when looking for a finite verb in an introductory phrase, a word right after a determiner, a possessive, or a preposition that can't be a verb doesn't count.
+This refines the 2026-12-13 entry "`clause_start` after an introductory phrase": *In the end, the dogs* now starts a clause at *the*, where the old rule read *end* as a possible verb and gave up.
+Why: *After the long meeting with the clients from Japan, the managers was exhausted* went unchecked because *long* and *japan* are also verbs.
+A word after *the* or *from* is the start of a noun phrase, so reading it as a verb only ever cost misses.
+Docs: rule-patterns.md (token patterns).
+
+## 2026-12-20: The collective-noun guard applies only to subjects
+
+Decision: `noun-verb-agreement` leaves a plural verb after a collective noun (*The team are*) alone only when the collective noun starts the clause, alone or after a determiner, not when it's inside a prepositional phrase.
+Why: the old guard matched anywhere, so *Everyone on the team agree* went unchecked; there the subject is *everyone*, which is always singular.
+British usage (*The team are playing well*) stays clean.
+Docs: rule-catalog.md (on by default).
+
+## 2026-12-20: `missing-be` and `missing-to`
+
+Decision: two new default-on, fixable grammar rules.
+`missing-be` flags a subject pronoun at a clause start followed straight by an *-ing* verb or by *very*/*so*/*too* and an adjective (*He going home*, *She very busy*), leaving *being* and *having* alone (*It being late, we left*).
+`missing-to` flags *go* + *the* + a common place (*go the park*) and *explain*/*describe* + an object pronoun + a clause or noun phrase (*explained me how*).
+`subject-verb-basic` no longer reads *She very busy* as *he go* (it suggested *busies*).
+Why: both are frequent learner errors, and the frames are narrow enough to keep correct text clean: questions invert the pronoun (*Is he going?*), and only listed places and pronouns are checked (*go the distance*, *explain the rules*).
+Docs: rule-catalog.md (on by default).

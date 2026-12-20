@@ -58,6 +58,29 @@ CLASSICAL_ONLY_PLURAL = [
 ]
 
 
+# Verbs that WordNet's verb.exc lists only with a doubled final consonant ("cancelled",
+# "travelled"), whose single-consonant forms are the American ones ("canceled"). They also get
+# the regular forms. Verbs ending in "l" are found automatically, less those stressed on the
+# last syllable, which double in American English too ("compelled", "controlled").
+US_SINGLE_CONSONANT = {"bias", "benefit", "worship"}
+# Verbs with a regular past as well as the irregular one WordNet lists ("burned" and "burnt",
+# "dived" and "dove"). They also get the regular forms.
+DUAL_PAST_VERBS = {
+    "burn", "dive", "dream", "dwell", "kneel", "lean", "leap", "learn", "plead", "prove",
+    "smell", "spell", "spill", "spoil",
+}
+STRESS_FINAL_L = {
+    "annul", "appal", "cabal", "canal", "compel", "control", "corral", "decontrol",
+    "disannul", "dispel", "distil", "enrol", "enthral", "excel", "expel", "extol", "fulfil",
+    "gel", "impel", "instal", "marcel", "pal", "patrol", "propel", "rappel", "rebel", "repel",
+}
+# Moby lists thousands of inflected forms as base verbs ("canceled", "abated"), which would
+# give them present readings and forms such as "canceleding". A Moby verb ending in "-ed" or
+# "-ing" that is a regular or WordNet form of another verb gets no verb readings of its own,
+# except these, which are base verbs that only look like forms ("feed", not "fee" + "-ed").
+BASE_VERBS_LIKE_FORMS = {"feed", "sting", "weed"}
+
+
 def read_curated():
     readings = {}
     with open(os.path.join(HERE, "curated.txt"), encoding="utf-8") as f:
@@ -148,6 +171,18 @@ def main(moby_path, wn_dir, out_dir):
     noun_exc = read_exc(os.path.join(wn_dir, "noun.exc"))
     adj_exc = read_exc(os.path.join(wn_dir, "adj.exc"))
     irregular_verbs = {lemma for lemmas in verb_exc.values() for lemma in lemmas}
+    exc_forms = {}
+    for form, lemmas in verb_exc.items():
+        for lemma in lemmas:
+            exc_forms.setdefault(lemma, []).append(form)
+    us_regular = {v for v, forms in exc_forms.items()
+                  if all(f in (v + v[-1] + "ed", v + v[-1] + "ing") for f in forms)
+                  and ((re.search(r"[aeiou]l$", v) and v not in STRESS_FINAL_L)
+                       or v in US_SINGLE_CONSONANT)}
+    us_regular |= DUAL_PAST_VERBS
+
+    def regular_past(v):
+        return v not in irregular_verbs or v in us_regular
     # Nouns whose exception plural is their only one; the rest also get a regular plural.
     irregular_nouns = {lemma for form, lemmas in noun_exc.items() for lemma in lemmas
                        if form == lemma or NATIVE_IRREGULAR_PLURAL.search(form)}
@@ -170,42 +205,61 @@ def main(moby_path, wn_dir, out_dir):
             out.setdefault(word, {}).setdefault(lemma, set()).update(tags)
 
     with open(moby_path, encoding="mac_roman") as f:
+        moby = []
         for line in f:
             line = line.rstrip("\r\n")
             if "\\" not in line:
                 continue
             word, codes = line.rsplit("\\", 1)
-            if not WORD.match(word) or len(word) < 2:
-                continue
-            cap = word[0].isupper()
-            for c in codes:
-                if c == "N":
-                    add(word, word, "NNP" if cap else "NN")
-                    # Not for a word that's already an irregular plural ("men", "children").
-                    if (not cap and word not in irregular_nouns and word not in curated_nouns
-                            and word not in noun_exc and word not in curated_plurals
-                            and word not in NO_PLURAL_NOUNS):
-                        add(plural(word), word, "NNS")
-                elif c == "p":
-                    add(word, word, "NNPS" if cap else "NNS")
-                elif c in "Vti" and not cap and word not in curated_verbs:
-                    add(word, word, "VB", "VBP")
-                    add(third_person(word), word, "VBZ")
-                    add(gerund(word), word, "VBG")
-                    if word not in irregular_verbs:
-                        add(past(word), word, "VBD", "VBN")
-                elif c == "A":
-                    add(word, word, "JJ")
-                elif c == "v":
-                    add(word, word, "RB")
-                elif c == "C":
-                    add(word, word, "CC")
-                elif c == "P":
-                    add(word, word, "IN")
-                elif c == "!":
-                    add(word, word, "UH")
-                elif c in "DI":
-                    add(word, word, "DT")
+            if WORD.match(word) and len(word) >= 2:
+                moby.append((word, codes))
+    moby_verbs = {w for w, codes in moby if not w[0].isupper() and set(codes) & set("Vti")}
+    # WordNet also lists archaic or variant forms ("addrest", "co-ordinated"), so a verb whose
+    # regular past Moby lists as a verb keeps it ("addressed"). Not for short verbs, whose
+    # regular past may be another word ("seed", "feed").
+    us_regular |= {v for v in irregular_verbs & moby_verbs
+                   if len(v) >= 4 and v not in curated_verbs and past(v) in moby_verbs}
+    verb_forms = {}
+    for v in moby_verbs:
+        for form in [gerund(v)] + ([past(v)] if regular_past(v) else []):
+            verb_forms.setdefault(form, set()).add(v)
+    for form, lemmas in verb_exc.items():
+        verb_forms.setdefault(form, set()).update(lemmas)
+    not_base = {w for w in moby_verbs
+                if w.endswith(("ed", "ing")) and verb_forms.get(w, set()) - {w}
+                and w not in BASE_VERBS_LIKE_FORMS}
+
+    for word, codes in moby:
+        cap = word[0].isupper()
+        for c in codes:
+            if c == "N":
+                add(word, word, "NNP" if cap else "NN")
+                # Not for a word that's already an irregular plural ("men", "children").
+                if (not cap and word not in irregular_nouns and word not in curated_nouns
+                        and word not in noun_exc and word not in curated_plurals
+                        and word not in NO_PLURAL_NOUNS):
+                    add(plural(word), word, "NNS")
+            elif c == "p":
+                add(word, word, "NNPS" if cap else "NNS")
+            elif (c in "Vti" and not cap and word not in curated_verbs
+                  and word not in not_base):
+                add(word, word, "VB", "VBP")
+                add(third_person(word), word, "VBZ")
+                add(gerund(word), word, "VBG")
+                if regular_past(word):
+                    add(past(word), word, "VBD", "VBN")
+            elif c == "A":
+                add(word, word, "JJ")
+            elif c == "v":
+                add(word, word, "RB")
+            elif c == "C":
+                add(word, word, "CC")
+            elif c == "P":
+                add(word, word, "IN")
+            elif c == "!":
+                add(word, word, "UH")
+            elif c in "DI":
+                add(word, word, "DT")
 
     for verb in ZERO_PAST_VERBS:
         if verb not in curated_verbs:
@@ -242,6 +296,10 @@ def main(moby_path, wn_dir, out_dir):
                 add(form, lemma, "NNS")
     for form, lemmas in adj_exc.items():
         for lemma in lemmas:
+            # A word listed as its own lemma ("customer", "interest") is one WordNet's
+            # stemmer must leave alone, not a comparative.
+            if form == lemma:
+                continue
             if form.endswith("est"):
                 add(form, lemma, "JJS")
             elif form.endswith("er") or form != lemma:

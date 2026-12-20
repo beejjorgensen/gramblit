@@ -69,6 +69,12 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 - [x] 22. Review fixes after round 7
   - [x] a. Lexicon: classical-only plurals (*criteria*, *phenomena*, *stimuli*); *criterions* is now an `irregular-forms` error
   - [x] b. False positives: *took its time to*, *enjoyed their singing*, *affect that decision*, *switch to loose clothing*, *discussed about twenty*, *than him and than the others*
+- [x] 23. Rule coverage, round 8: the third `auto-fix` run
+  - [x] a. 100 new `errors.txt` lines, 63 caught before and 88 after; 84 new `clean.txt` sentences
+  - [x] b. Lexicon: no base-verb readings for Moby's inflected forms (*was canceled* was flagged as *be* + a plain verb); regular forms for *canceled*, *spelled*, *dreamed*, *addressed*; *customer*, *number*, *interest* are no longer comparatives; *laying*, *kindest*, the noun *move*
+  - [x] c. `clause_start`: a word after a determiner or preposition isn't a finite verb (*After the long meeting…, the managers was*)
+  - [x] d. New rules: `missing-be` (*He going*, *She very busy*), `missing-to` (*go the park*, *explained me how*)
+  - [x] e. Broader rules: *Everyone on the team agree*, *My brother, who …, come*, *the instructions on the back of the box doesn't*, *Do your sister still work*, *can't believed*, *have to returned*, *an UX*, *Its getting late*, *Is that you're dog?*, *Me to!*, *loose track*, *Whose ready*, *will effect small businesses*, *my husband or I*, *gave Tom and I a raise*, *an advice*, *Many of my friend*, *Every students must*, *Here's the papers*
 
 ## Open to-dos
 
@@ -77,7 +83,9 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 
 * *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so `affect-effect` only checks clear frames (*the affect of*, *will effect everyone*).
 * Compound noun subjects without a second determiner (*My brother and sister is*): *my friend and colleague is* names one person, so number can't be told from tags.
-* Agreement across an object relative clause (*The man that I met yesterday were*): needs clause structure.
+* Agreement across an object relative clause (*The man that I met yesterday were*), or after a subject relative clause with no commas (*The people who work in the office downstairs is*): needs clause structure.
+* A missing *be* before a participle or noun (*The game was cancel*, *He is work at a bank*), and *-ing*/*-ed* adjective mix-ups (*I'm interesting in*, *I was very boring*).
+* *lay*/*lie* (*He was laying on the couch*), *along with* (*The teacher, along with her students, were*), and *married with*.
 * Questions led by a wh-phrase longer than one word (*What time do the store open?*).
 * Mass versus count nouns (*There are a lot of problem*) and notional agreement (*These kind of things happens*, *Who are going*).
 * A word with plural-noun and *-s*-verb readings after *this* + a verb (*Does this functions return*) can't be told from a compound (*this savings account*) by tags.

@@ -27,6 +27,24 @@ examples = [
   { good = "It's raining again." },
 ]
 
+# "Its getting late": an -ing word that can't be a noun or adjective. A noun after it makes
+# the possessive ("its remaining players"), and "its being" is a possessive gerund.
+[[rule.variant]]
+pattern = [ { word = "its", mark = true }, { pos = "VBG", pos_not = "NN.*|JJ.*" } ]
+suggest = ["it's"]
+antipatterns = [
+  [ { word = "its" }, { pos = "VBG" }, { pos = "NN.*", pos_not = "RB|IN|DT" } ],
+  [ { word = "its" }, { word = "being" } ],
+]
+examples = [
+  { bad = "Its getting late, so we should leave.", fix = "It's getting late, so we should leave." },
+  { bad = "I think its starting to work.", fix = "I think it's starting to work." },
+  { good = "It's getting late." },
+  { good = "The team lost its remaining players." },
+  { good = "We noted its being late." },
+  { good = "It is part of its formatting routine." },
+]
+
 # "Its time to go": "it's time" before "to" or "for".
 [[rule.variant]]
 pattern = [ { word = "its", mark = true }, { word = "time" }, { words = ["to", "for"] } ]
@@ -284,6 +302,19 @@ examples = [
   { good = "It looks like you're tired." },
   { good = "I need you to come." },
   { good = "I'm used to you're being late." },
+]
+
+# "Is that you're dog?": "you're" + a noun ending the sentence, after "is", "that", or "this".
+[[rule.variant]]
+pattern = [ { words = ["is", "was", "that", "this", "that's", "it's"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "JJ.*|RB|VB.*|IN|DT|PRP.*", sentence_end = true } ]
+suggest = ["your"]
+antipatterns = [ [ { word = "you're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together"] } ] ]
+examples = [
+  { bad = "Is that you're dog?", fix = "Is that your dog?" },
+  { bad = "That's you're problem.", fix = "That's your problem." },
+  { good = "Is that your dog?" },
+  { good = "I know that you're tired." },
+  { good = "I think that you're right." },
 ]
 
 # "your" + an adverb that can't start a noun phrase: "I hope your also happy."
@@ -561,6 +592,16 @@ examples = [
   { good = "The dog broke loose yesterday." },
 ]
 
+# "loose track of time": the idiom is "lose track".
+[[rule.variant]]
+pattern = [ { pos = "DT|PRP\\$|JJ.*", not = true }, { word = "loose", mark = true }, { word = "track" }, { word = "of" } ]
+suggest = ["lose"]
+examples = [
+  { bad = "I always loose track of time.", fix = "I always lose track of time." },
+  { good = "I always lose track of time." },
+  { good = "A loose track of gravel ran along the wall." },
+]
+
 [[rule.variant]]
 pattern = [ { word = "loosing", mark = true } ]
 suggest = ["losing"]
@@ -611,6 +652,19 @@ examples = [
   { bad = "Whose been here?", fix = "Who's been here?" },
   { good = "Who's going to the party?" },
   { good = "The man whose winning ticket was lost." },
+]
+
+# "Whose ready?": "whose" + an adjective that describes a person, with no noun after it.
+[[rule.variant]]
+pattern = [ { word = "whose", mark = true }, { words = ["ready", "next", "responsible", "available", "hungry", "free", "awake", "there", "here", "in", "up", "out", "home", "coming", "interested", "excited", "right", "afraid", "sure"] }, { pos = "NN.*|JJ.*|VBG", not = true } ]
+suggest = ["who's"]
+antipatterns = [ [ { word = "whose" }, { word = "next" }, { pos = "NN.*" } ] ]
+examples = [
+  { bad = "Whose ready for dessert?", fix = "Who's ready for dessert?" },
+  { bad = "Whose next?", fix = "Who's next?" },
+  { good = "Who's ready for dessert?" },
+  { good = "The woman whose next book is out." },
+  { good = "Whose free time is it?" },
 ]
 
 [[rule]]
@@ -679,6 +733,12 @@ examples = [
   { good = "Me too, they said." },
   { good = "I'll go too this time." },
 ]
+
+# "Me to!": "me too" as a reply.
+[[rule.variant]]
+pattern = [ { word = "me", sentence_start = true }, { word = "to", mark = true, sentence_end = true } ]
+suggest = ["too"]
+examples = [ { bad = "Me to!", fix = "Me too!" }, { good = "Me too!" }, { good = "Give it to me." } ]
 
 [[rule]]
 id = "supposed-to"
@@ -1000,7 +1060,7 @@ examples = [ { bad = "The side affects were mild.", fix = "The side effects were
 # "will effect everyone": a verb after a modal.
 [[rule.variant]]
 patterns = [
-  [ { pos = "MD|MD\\+RB" }, { pos = "RB", min = 0, max = 1 }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
+  [ { pos = "MD|MD\\+RB" }, { pos = "RB", min = 0, max = 1 }, { word = "effect", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
   # A question: "How will this effect my grade?" After "this" or "that" a noun could follow
   # ("Does this effect size matter?"), so only a determiner or pronoun may.
   [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["it", "he", "she", "they", "we", "you", "i"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
@@ -1016,6 +1076,7 @@ antipatterns = [
 examples = [
   { bad = "The new rules will effect everyone.", fix = "The new rules will affect everyone." },
   { bad = "It won't effect the result.", fix = "It won't affect the result." },
+  { bad = "The new law will effect small businesses.", fix = "The new law will affect small businesses." },
   { good = "The new rules will affect everyone." },
   { good = "We hope to effect a change." },
   { good = "They will effect lasting reforms." },

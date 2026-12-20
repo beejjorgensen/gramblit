@@ -363,7 +363,17 @@ mod tests {
             [0..1, 2..3],
             "a past that may be a participle isn't finite"
         );
-        assert_eq!(starts("In the end/NN,VBP , the dogs"), [0..1]);
+        assert_eq!(
+            starts("In the/DT end/NN,VBP , the dogs"),
+            [0..1, 4..5],
+            "a word right after a determiner isn't a finite verb"
+        );
+        assert_eq!(starts("Then we/PRP end/NN,VBP , the dogs"), [0..1]);
+        assert_eq!(
+            starts("After/IN,RB lunch/NN,VBP , the dogs"),
+            [0..1, 3..4],
+            "nor is a word right after a preposition"
+        );
         let t = toks("It was good");
         assert_eq!(spans(&pattern(r#"[{ sentence_end = true }]"#), &t), [2..3]);
     }

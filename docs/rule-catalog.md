@@ -12,16 +12,16 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 
 | id | Category | Severity | Fixable | Matcher | Example → suggestion |
 |---|---|---|---|---|---|
-| `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university*; *a hour* → *an hour* |
+| `a-an` | grammar | error | yes | variants | *a apple* → *an apple*; *an university* → *a university*; *a hour* → *an hour*; *an UX designer* → *a* |
 | `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
 | `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
-| `its-its` | usage | error | no | variants | *its raining*, *its gone*, *Its time to* → *it's*; *it's tail*, *all of it's leaves* → *its* |
-| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right*, *If your tired,*, *I hope your back soon* → *you're*; *You're car is*, *find you're keys* → *Your* |
+| `its-its` | usage | error | no | variants | *its raining*, *its gone*, *Its time to*, *Its getting late* → *it's*; *it's tail*, *all of it's leaves* → *its* |
+| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right*, *If your tired,*, *I hope your back soon* → *you're*; *You're car is*, *find you're keys*, *Is that you're dog?* → *Your* |
 | `their-there-theyre` | usage | error | no | variants | *their is*, *over their.* → *there*; *there car*, *left there backpacks* → *their*; *There going*, *I think there coming*, *Their coming over* → *They're* |
 | `then-than` | usage | error | no | variants | *bigger then*, *more expensive then* → *than*; *and than went* → *then* |
 | `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |
-| `whose-whos` | usage | error | yes | variants | *who's book* → *whose*; *whose going* → *who's* |
-| `to-too` | usage | error | yes | variants | *is to tall* → *too*; *went too the store* → *to*; *have to many*, *spent to much money* → *too* |
+| `whose-whos` | usage | error | yes | variants | *who's book* → *whose*; *whose going*, *Whose ready?* → *who's* |
+| `to-too` | usage | error | yes | variants | *is to tall* → *too*; *went too the store* → *to*; *have to many*, *spent to much money*, *Me to!* → *too* |
 | `supposed-to` | usage | error | yes | variants | *was suppose to* → *supposed*; *not use to it* → *used* |
 | `double-negative` | usage | warning | no | variants | *don't have no money* → *any*; *can't hardly* (no suggestion) |
 | `irregardless` | usage | warning | yes | phrases | *irregardless* → *regardless* |
@@ -29,24 +29,26 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `compound-verb` | usage | warning | no | variants | *will payoff* → *pay off*; *to setup the server* → *set up* |
 | `apostrophe-plural` | usage | warning | no | variants | *three apple's*, *The boy's are playing* (no suggestion) |
 | `alot` | typo | error | yes | phrases | *alot* → *a lot* |
-| `lose-loose` | usage | warning | no | variants | *loose the game*, *Don't loose hope* → *lose* |
+| `lose-loose` | usage | warning | no | variants | *loose the game*, *Don't loose hope*, *loose track of* → *lose* |
 | `lets-lets` | usage | error | yes | pattern (`sentence_start`) | *Lets go* → *Let's* |
-| `affect-effect` | usage | warning | no | variants | *the affect of* → *effect*; *will effect everyone*, *How will this effect my grade?* → *affect* |
+| `affect-effect` | usage | warning | no | variants | *the affect of* → *effect*; *will effect everyone*, *will effect small businesses*, *How will this effect my grade?* → *affect* |
 | `weather-whether` | usage | error | yes | patterns | *weather or not*, *know weather to* → *whether* |
 | `discuss-about` | usage | warning | yes | phrases | *discussed about* → *discussed* |
-| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he* → *does*; *She were late* → *was* |
-| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs*, *My neighbor's kids plays* → *run*, *play*; *The dog go*, *Our dog always bark* → *goes*, *barks*; *Everyone have* → *has*; *One of the dogs are* → *is*; *Learning a language are* → *is*; *The list of items are* → *is*; *The man who live* → *lives*; *The news are* → *is*; *Arrays decays* → *decay*; *A lot of time were* → *was*; *Neither the teacher nor the students was* → *were* |
-| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people*; *one of my friend* → *friends*; *these information* → *this* |
+| `subject-verb-basic` | grammar | error | no | variants | *he go* → *goes*; *they goes* → *go*; *I is* → *I am*; *he don't* → *doesn't*; *Is they* → *Are*; *Why do he*, *Do your sister still work* → *does*; *She were late* → *was* |
+| `noun-verb-agreement` | grammar | warning | no | variants | *The dogs runs*, *My neighbor's kids plays* → *run*, *play*; *The dog go*, *Our dog always bark* → *goes*, *barks*; *Everyone have*, *Everyone on the team agree* → *has*, *agrees*; *One of the dogs are* → *is*; *Learning a language are* → *is*; *The list of items are* → *is*; *the instructions on the back of the box doesn't* → *don't*; *My brother, who lives in Seattle, come* → *comes*; *The man who live* → *lives*; *The news are* → *is*; *Arrays decays* → *decay*; *A lot of time were* → *was*; *Neither the teacher nor the students was* → *were* |
+| `determiner-noun-agreement` | grammar | warning | no | variants | *this apples* → *apple*; *these apple*, *two dog* → *apples*, *dogs*; *much friends* → *many*; *a thousand peoples* → *people*; *one of my friend*, *many of my friend* → *friends*; *an advice* → *some*; *these information* → *this* |
 | `if-would-have` | grammar | warning | yes | patterns | *If I would have known* → *had* |
 | `noun-and-verb` | grammar | warning | no | patterns (`clause_start`) | *The dog and went shopping* (no suggestion) |
+| `missing-be` | grammar | warning | yes | variants (`clause_start`) | *He going home* → *He is*; *She very busy* → *She is* |
+| `missing-to` | grammar | warning | yes | variants | *go the park* → *to the*; *explained me how* → *to me* |
 | `resumptive-pronoun` | grammar | warning | yes | pattern (`sentence_end`) | *dinner, which it was delicious* → drop *it* |
-| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help*; *I am agree* → *I agree*; *Why does the loop runs* → *run* |
+| `verb-form` | grammar | error | no | variants | *has went* → *gone*; *can goes* → *go*; *didn't went* → *go*; *could been* → *could have been*; *I seen* → *saw*; *Has he ate* → *eaten*; *Can you helps* → *help*; *can't believed*, *have to returned* → *believe*, *return*; *I am agree* → *I agree*; *Why does the loop runs* → *run* |
 | `double-comparative` | grammar | warning | yes | variants | *more taller* → *taller*; *most smartest* → *smartest*; *the most easiest way* → *the easiest way* |
 | `irregular-forms` | grammar | error | partly | phrases (generated) | *catched* → *caught*; *runned* → *ran*/*run*; *childs* → *children* |
-| `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is*; *There's three*, *There's a lot of reasons* → *There are* |
+| `there-is-are` | grammar | warning | no | variants | *There is many people* → *are*; *There are a problem* → *is*; *There's three*, *There's a lot of reasons* → *There are*; *Here's the papers* → *Here are* |
 | `compound-subject-verb` | grammar | warning | no | variants | *the cat and the dog is* → *are*; *my brother and I goes* → *go* |
 | `object-pronoun-subject` | grammar | error | yes | variants | *Her went* → *She went*; *Me and my brother went* → *My brother and I went*; *Me and him went* → *He and I went*; *Us students need* → *We* |
-| `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me*; *invited my wife and I* → *me* |
+| `subject-pronoun-object` | grammar | error | no | variants | *to he* → *to him*; *between you and I* → *between you and me*; *invited my wife and I*, *call my husband or I*, *gave Tom and I a raise* → *me* |
 | `who-whom` | grammar | warning | yes | pattern | *the man whom lives here* → *who* |
 | `sentence-capital` | punctuation | warning | yes | pattern (`sentence_start`) | *the end. then…* → *Then* |
 | `unclosed-relative-clause` | punctuation | warning | no | pattern | *The talk, which was held in May was busy* → *May,* |

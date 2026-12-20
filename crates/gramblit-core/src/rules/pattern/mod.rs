@@ -159,7 +159,7 @@ const CLAUSE_COORDINATORS: [&str; 3] = ["but", "yet", "so"];
 /// Sets `clause_start` on the first word, and on each word after `;`, `:`, a word in
 /// [`CLAUSE_OPENERS`], a comma plus a word in [`CLAUSE_COORDINATORS`], or a comma ending an
 /// introductory phrase: one with no finite verb since the clause started (*Yesterday, the
-/// students*).
+/// students*). A word right after a determiner or a preposition isn't counted as a finite verb.
 pub(crate) fn mark_clause_starts(items: &mut [TokenView]) {
     let mut finite_seen = false;
     for i in 0..items.len() {
@@ -178,8 +178,22 @@ pub(crate) fn mark_clause_starts(items: &mut [TokenView]) {
         if t.clause_start {
             finite_seen = false;
         }
-        finite_seen |= is_finite_verb(t);
+        finite_seen |= is_finite_verb(&items[i]) && !(i > 0 && rules_out_verb(&items[i - 1]));
     }
+}
+
+/// Whether the word after `t` can't be a finite verb, even if it could be on its own: `t` is
+/// only a determiner or possessive (*the long meeting*), or a preposition that can't be a verb
+/// (*after lunch*, *from Japan*). Not *that*, which may end a clause (*so that works*).
+fn rules_out_verb(t: &TokenView) -> bool {
+    let only_det = !t.tags.is_empty() && t.tags.iter().all(|tag| tag == "DT" || tag == "PRP$");
+    let preposition = t.tags.iter().any(|tag| tag == "IN")
+        && !t
+            .tags
+            .iter()
+            .any(|tag| tag.starts_with("VB") || tag.starts_with("MD"))
+        && t.lower != "that";
+    only_det || preposition
 }
 
 /// Whether `t` may be a finite verb: a present, past, or modal tag, alone or in a contraction

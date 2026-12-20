@@ -33,3 +33,7 @@ The regular plurals of `CLASSICAL_ONLY_PLURAL` nouns (*criterions*), and an *-s*
 A verb whose past tense and participle equal its base (*cost*, *hurt*) goes in `ZERO_PAST_VERBS` in `generate.py` instead: WordNet's `verb.exc` leaves those out, so they'd get no past reading.
 An irregular verb that's a curated verb plus a prefix in `VERB_PREFIXES` (*overcome*, *outrun*) gets the root's base-form past readings automatically.
 A curated word keeps exactly the readings listed there, and the generator doesn't add forms for a curated lemma.
+A Moby verb ending in *-ed* or *-ing* that's a regular or WordNet form of another verb (*canceled*, *abated*) gets no base readings; a real base verb that only looks like a form (*feed*, *sting*) goes in `BASE_VERBS_LIKE_FORMS`.
+WordNet's `verb.exc` marks a verb irregular even when its only exception is British doubling (*cancelled*) or an archaic or variant spelling (*addrest*, *co-ordinated*).
+Such a verb also gets its regular forms when it ends in an unstressed *-l* (stress-final ones such as *control* are in `STRESS_FINAL_L`), is in `US_SINGLE_CONSONANT` or `DUAL_PAST_VERBS` (*burned*, *dreamed*), or has a regular past that Moby lists as a verb.
+An `adj.exc` line whose form is its own lemma (*customer customer*) only tells WordNet's stemmer to leave the word alone, so it's skipped.
