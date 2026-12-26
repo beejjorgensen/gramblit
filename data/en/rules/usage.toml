@@ -292,12 +292,15 @@ examples = [ { bad = "You're car is red.", fix = "Your car is red." }, { good = 
 [[rule.variant]]
 patterns = [
   [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among", "for", "in", "on", "by"] }, { word = "you're", mark = true }, { pos = "JJ.*|NN.*" } ],
-  [ { lemma = ["find", "lose", "forget", "bring", "grab", "wash", "brush", "pack", "fix", "park", "sell", "borrow", "clean", "need"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*" } ],
+  [ { lemma = ["find", "lose", "forget", "bring", "grab", "wash", "brush", "pack", "fix", "park", "sell", "borrow", "clean", "need", "see", "meet", "visit", "use", "like", "check"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*" } ],
 ]
 suggest = ["your"]
 antipatterns = [ [ { word = "you're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together"] } ] ]
 examples = [
   { bad = "I can't find you're keys anywhere.", fix = "I can't find your keys anywhere." },
+  { bad = "I can't wait to see you're new house.", fix = "I can't wait to see your new house." },
+  { good = "I see you're new here." },
+  { good = "I see you're home." },
   { bad = "Say hi to you're mom.", fix = "Say hi to your mom." },
   { bad = "Thanks for you're help.", fix = "Thanks for your help." },
   { good = "I found you're right." },
@@ -308,15 +311,28 @@ examples = [
 
 # "Is that you're dog?": "you're" + a noun ending the sentence, after "is", "that", or "this".
 [[rule.variant]]
-pattern = [ { words = ["is", "was", "that", "this", "that's", "it's"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "JJ.*|RB|VB.*|IN|DT|PRP.*", sentence_end = true } ]
+pattern = [ { words = ["is", "was", "that", "this", "that's", "it's"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS?", pos_not = "JJ.*|RB|VB[DGNZ]|IN|DT|PRP.*", sentence_end = true } ]
 suggest = ["your"]
 antipatterns = [ [ { word = "you're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together"] } ] ]
 examples = [
   { bad = "Is that you're dog?", fix = "Is that your dog?" },
   { bad = "That's you're problem.", fix = "That's your problem." },
+  { bad = "Is this you're coat?", fix = "Is this your coat?" },
+  { good = "I know that you're lying." },
   { good = "Is that your dog?" },
   { good = "I know that you're tired." },
   { good = "I think that you're right." },
+]
+
+# "Thanks for you help": a dropped "r" before the noun.
+[[rule.variant]]
+pattern = [ { lemma = ["thank", "thanks"] }, { word = "you", min = 0, max = 1 }, { word = "for" }, { word = "you", mark = true }, { pos = "NN|NNS", pos_not = "PRP.*|DT|IN|RB|JJ.*" } ]
+suggest = ["your"]
+examples = [
+  { bad = "Thanks for you help.", fix = "Thanks for your help." },
+  { bad = "Thank you for you time.", fix = "Thank you for your time." },
+  { good = "Thanks for your help." },
+  { good = "Thanks for you all coming." },
 ]
 
 # "your" + an adverb that can't start a noun phrase: "I hope your also happy."
@@ -400,9 +416,13 @@ examples = [
 
 # "their" ending a sentence: "I left it over their."
 [[rule.variant]]
-pattern = [ { word = "their", mark = true }, { pos = "[.!?]" } ]
+patterns = [
+  [ { word = "their", mark = true }, { pos = "[.!?]" } ],
+  # A place word, then a preposition or comma: "parked over their by the fence".
+  [ { words = ["over", "out", "up", "down", "back", "right", "in"] }, { word = "their", mark = true }, { words = ["by", "on", "in", "at", "near", "under", "behind", "next", ",", "and", "for", "with", "until", "yesterday", "today", "now"] } ],
+]
 suggest = ["there"]
-examples = [ { bad = "I left my book over their.", fix = "I left my book over there." }, { good = "I left my book over there." }, { good = "It was theirs." } ]
+examples = [ { bad = "We parked over their by the fence.", fix = "We parked over there by the fence." }, { good = "It went over their heads." }, { good = "They looked over their notes and left." }, { bad = "I left my book over their.", fix = "I left my book over there." }, { good = "I left my book over there." }, { good = "It was theirs." } ]
 
 # "their done", "Their happy."
 [[rule.variant]]
@@ -462,13 +482,15 @@ examples = [
 [[rule.variant]]
 patterns = [
   [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among", "for", "in", "on", "by"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
-  [ { lemma = ["find", "lose", "forget", "bring", "sell", "buy", "fix", "park", "clean", "pack", "paint", "visit", "miss", "share", "wash", "grab", "borrow", "brush"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
+  [ { lemma = ["find", "lose", "forget", "bring", "sell", "buy", "fix", "park", "clean", "pack", "paint", "visit", "miss", "share", "wash", "grab", "borrow", "brush", "leave", "see", "meet", "use", "like"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
 ]
 suggest = ["their"]
 antipatterns = [ [ { word = "they're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together", "here", "there"] } ] ]
 examples = [
   { bad = "My parents sold they're house.", fix = "My parents sold their house." },
   { bad = "I went with they're kids.", fix = "I went with their kids." },
+  { bad = "The kids left they're toys in the yard.", fix = "The kids left their toys in the yard." },
+  { good = "I see they're new here." },
   { good = "My parents sold their house." },
   { good = "You'll find they're cheap." },
   { good = "I'm happy for they're here." },
@@ -780,6 +802,19 @@ pattern = [ { word = "me", sentence_start = true }, { word = "to", mark = true, 
 suggest = ["too"]
 examples = [ { bad = "Me to!", fix = "Me too!" }, { good = "Me too!" }, { good = "Give it to me." } ]
 
+# "I want to come with you to.": "too" (also) ending the sentence after an object pronoun.
+# Not after "it" ("What did you compare it to?") or before a question mark.
+[[rule.variant]]
+pattern = [ { words = ["you", "me", "him", "her", "them", "us"] }, { word = "to", mark = true, sentence_end = true }, { regex = "[.!]" } ]
+suggest = ["too"]
+examples = [
+  { bad = "I want to come with you to.", fix = "I want to come with you too." },
+  { bad = "I love you to!", fix = "I love you too!" },
+  { good = "I want to come with you too." },
+  { good = "Who did you give it to?" },
+  { good = "Which one are you referring to?" },
+]
+
 [[rule]]
 id = "supposed-to"
 category = "usage"
@@ -807,6 +842,20 @@ examples = [
   { good = "I'm not used to it." },
   { good = "There is no use to complaining." },
   { good = "It isn't much use to anyone." },
+]
+
+# "We use to go camping": the past habit is "used to".
+[[rule.variant]]
+pattern = [ { words = ["i", "we", "they", "you"], clause_start = true }, { word = "use", mark = true }, { word = "to" }, { pos = "VB", pos_not = "NN.*|JJ.*|DT|IN|RB|PRP.*" } ]
+suggest = ["used"]
+# The verb "use" with a fronted object: "what I use to clean it", "the tool that we use to cut".
+antipatterns = [ [ { words = ["what", "that", "which", "how", "whatever"] }, { words = ["i", "we", "they", "you"] }, { word = "use" } ] ]
+examples = [
+  { bad = "We use to go camping every summer.", fix = "We used to go camping every summer." },
+  { good = "We used to go camping every summer." },
+  { good = "This is what I use to clean it." },
+  { good = "The tool that we use to cut wood is sharp." },
+  { good = "The knife I use to cut bread is dull." },
 ]
 
 [[rule]]
@@ -1191,11 +1240,16 @@ description = "\"Lay down\" with nothing being laid (\"I need to lay down for a 
 patterns = [
   [ { words = ["to", "will", "can", "could", "should", "must", "might", "gonna", "wanna", "let's", "please", "don't", "i'll", "you'll", "we'll"] }, { word = "lay", mark = true }, { word = "down" }, { regex = "[.,!?;]|for|on|and|now|here|there|in|after|until|awhile|again|flat" } ],
   [ { word = "lay", sentence_start = true, mark = true }, { word = "down" }, { regex = "[.,!?;]|for|on|and|now|here|there|in|after|until|awhile|again|flat" } ],
+  # No "down", but a place follows: "likes to lay in the sun".
+  [ { words = ["to", "will", "can", "could", "should", "must", "might", "gonna", "wanna", "let's", "please", "don't", "i'll", "you'll", "we'll"] }, { word = "lay", mark = true }, { words = ["in", "on", "around", "by", "under", "beside", "next"] }, { words = ["the", "a", "my", "his", "her", "their", "our", "your", "bed"] }, { pos = "JJ.*", min = 0, max = 1 }, { pos = "NN.*", pos_not = "VB.*" } ],
 ]
 suggest = ["lie"]
+antipatterns = [ [ { word = "lay" }, { word = "on" }, { word = "the" }, { words = ["charm", "pressure"] } ] ]
 examples = [
   { bad = "I need to lay down for a while.", fix = "I need to lie down for a while." },
   { bad = "Lay down on the bed.", fix = "Lie down on the bed." },
+  { bad = "The dog likes to lay in the sun.", fix = "The dog likes to lie in the sun." },
+  { good = "Be sure to lay on the charm." },
   { good = "I need to lie down for a while." },
   { good = "Yesterday I lay down for a nap." },
   { good = "You need to lay down the law." },

@@ -346,7 +346,7 @@ message = "Use an object pronoun after \"{1}\": \"{suggestion}\"."
 description = "A subject pronoun (I, he, she, we, they) as the object of a preposition, alone (\"to he\") or joined by \"and\" (\"between you and I\")."
 antipatterns = [
   # A clause, not an object: "for he is a good fellow".
-  [ { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", min = 0, max = 2 }, { pos = "VB[DPZ]|MD|(VB[DPZ]?|MD)\\+RB" } ],
+  [ { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", pos_not = "JJ.*", min = 0, max = 2 }, { pos = "VB[DPZ]|MD|(VB[DPZ]?|MD)\\+RB" } ],
 ]
 
 [[rule.variant]]
@@ -387,6 +387,7 @@ patterns = [
   [ { pos = "VB[DPZ]?" }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { words = ["and", "or"] }, { words = ["i", "he", "she", "we", "they"], mark = true }, { pos = "IN|TO" } ],
   # An indirect object: "The boss gave Tom and I a raise."
   [ { pos = "VB[DPZ]?" }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { words = ["and", "or"] }, { words = ["i", "he", "she", "we", "they"], mark = true }, { words = ["a", "an", "the", "some", "our", "their", "his", "her"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*" } ],
+  [ { pos = "VB[DPZ]?" }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { words = ["and", "or"] }, { words = ["i", "he", "she", "we", "they"], mark = true }, { pos = "JJ", pos_not = "VB.*|DT" }, { pos = "NN.*", pos_not = "VBD|VBN|VBG|VBZ" } ],
 ]
 suggest = ["{4:object}"]
 message = "Use an object pronoun here: \"{suggestion}\"."
@@ -394,13 +395,16 @@ antipatterns = [
   # After "be" it's a complement: "It was my wife and I."
   [ { lemma = ["be", "become", "remain", "seem", "say"] }, { pos = "PRP\\$|DT|JJ|NNP?S?|CD|PRP", min = 1, max = 4 }, { words = ["and", "or"] } ],
   # A new clause: "I called my mother and I told her."
-  [ { words = ["and", "or"] }, { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", min = 0, max = 2 }, { pos = "VB[DPZ]|MD|(VB[DPZ]?|MD)\\+RB" } ],
+  [ { words = ["and", "or"] }, { words = ["i", "he", "she", "we", "they"] }, { pos = "RB", pos_not = "JJ.*", min = 0, max = 2 }, { pos = "VB[DPZ]|MD|(VB[DPZ]?|MD)\\+RB" } ],
 ]
 examples = [
   { bad = "They invited my wife and I.", fix = "They invited my wife and me." },
   { bad = "She asked Tom and I to help.", fix = "She asked Tom and me to help." },
   { bad = "Please call my husband or I if you need anything.", fix = "Please call my husband or me if you need anything." },
   { bad = "The boss gave Tom and I a raise.", fix = "The boss gave Tom and me a raise." },
+  { bad = "The teacher gave Maria and I extra credit.", fix = "The teacher gave Maria and me extra credit." },
+  { good = "I told Tom and I just left." },
+  { good = "We met Sam and I really liked him." },
   { good = "They invited my wife and me." },
   { good = "It was my wife and I who called." },
   { good = "I called my mother and I told her." },
@@ -559,6 +563,18 @@ examples = [
   { good = "We guys always lose." },
   { bad = "We looks forward to working with you.", fix = "We look forward to working with you." },
   { bad = "It rained, and they goes home.", fix = "It rained, and they go home." },
+]
+
+# "I hope you has": "you" after a verb that takes a clause.
+[[rule.variant]]
+pattern = [ { lemma = ["hope", "think", "know", "guess", "believe", "wish", "bet", "say", "suppose", "sure"] }, { word = "you" }, { pos = "RB", min = 0, max = 1 }, { pos = "VBZ", mark = true } ]
+suggest = ["{4:base}"]
+message = "\"{4}\" doesn't agree with \"{2}\"."
+antipatterns = [ [ { word = "you" }, { pos = "RB", min = 0, max = 1 }, { lemma = "be" } ] ]
+examples = [
+  { bad = "I hope you has a great weekend.", fix = "I hope you have a great weekend." },
+  { good = "I hope you have a great weekend." },
+  { good = "The book I lent you has a stain." },
 ]
 
 # Forms of "be" and contractions, which don't inflect regularly.
@@ -740,6 +756,19 @@ examples = [
   { good = "Why do the work yourself?" },
 ]
 
+# "Is your parents coming?": singular "is" or "has" before a plural noun subject.
+[[rule.variant]]
+message = "\"{1}\" doesn't agree with \"{4}\": use \"{suggestion}\"."
+pattern = [ { words = ["is", "was", "isn't", "wasn't", "has", "hasn't"], sentence_start = true, mark = true }, { words = ["the", "my", "your", "his", "her", "our", "their", "these", "those"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|NNP.*|JJ.*|VB.*" }, { pos = "VBG|VBN|JJ.*" } ]
+suggest = ["{1:plural_verb}"]
+antipatterns = [ [ { words = ["news", "series", "species", "means", "physics", "mathematics", "economics", "politics", "athletics", "ethics", "headquarters"] } ] ]
+examples = [
+  { bad = "Is your parents coming to the wedding?", fix = "Are your parents coming to the wedding?" },
+  { bad = "Was the kids happy?", fix = "Were the kids happy?" },
+  { good = "Are your parents coming to the wedding?" },
+  { good = "Is the savings account open?" },
+]
+
 # "Does your parents think so?": singular "does" before a plural noun subject and a plain verb.
 [[rule.variant]]
 message = "\"{1}\" doesn't agree with \"{4}\": use \"{suggestion}\"."
@@ -881,6 +910,19 @@ examples = [
   { good = "If the cat were here, it would be fine." },
 ]
 
+# A person noun can't start a compound with a verb, so the verb may also be a noun when a
+# preposition, object, or adverb follows: "My sister work at the hospital".
+[[rule.variant]]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the", "my", "your", "his", "her", "its", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["sister", "brother", "mom", "dad", "mother", "father", "friend", "boss", "wife", "husband", "son", "daughter", "aunt", "uncle", "cousin", "neighbor", "neighbour", "teacher", "manager", "roommate", "girlfriend", "boyfriend", "grandmother", "grandfather", "grandma", "grandpa", "coworker", "colleague", "partner", "doctor", "coach"] }, { verb_number = "plural", pos_not = "JJ.*", mark = true }, { pos = "IN|TO|DT|PRP\\$|RB", pos_not = "NN.*|JJ.*|VB.*" } ]
+suggest = ["{4:singular_verb}"]
+examples = [
+  { bad = "My sister work at the hospital on weekends.", fix = "My sister works at the hospital on weekends." },
+  { bad = "My dad cook every Sunday.", fix = "My dad cooks every Sunday." },
+  { good = "My sister works at the hospital on weekends." },
+  { good = "My friend request was denied." },
+  { good = "The teacher training at the school was useful." },
+]
+
 # A frequency adverb rules out a compound noun, so the verb may also be a noun: "Our dog always bark".
 [[rule.variant]]
 pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the", "my", "your", "his", "her", "its", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["always", "never", "often", "usually", "sometimes", "rarely", "seldom", "also", "still", "really", "actually", "normally", "generally", "constantly"] }, { verb_number = "plural", pos_not = "JJ.*", mark = true } ]
@@ -895,7 +937,7 @@ examples = [
 
 # A prepositional phrase after the head noun: "The keys to the car is", "The list of items are".
 [[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
 suggest = ["{9:plural_verb}"]
 examples = [
   { bad = "The keys to the car is missing.", fix = "The keys to the car are missing." },
@@ -905,11 +947,12 @@ examples = [
   { good = "The dogs in the yard bark." },
   { bad = "The return values of this function is ignored.", fix = "The return values of this function are ignored." },
   { good = "The return value of this function is ignored." },
+  { good = "My sister works at the hospital on weekends." },
 ]
 
 # Two prepositional phrases: "The instructions on the back of the box doesn't".
 [[rule.variant]]
-pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+pattern = [ { pos = "DT|PRP\\$", clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NNS", pos_not = "NN|NNP.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
 suggest = ["{13:plural_verb}"]
 antipatterns = [ [ { words = ["a", "an", "this", "that", "each", "every", "another", "one"], clause_start = true } ] ]
 examples = [
@@ -918,7 +961,7 @@ examples = [
 ]
 
 [[rule.variant]]
-pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+pattern = [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
 suggest = ["{9:singular_verb}"]
 antipatterns = [
   # A quantity or group takes its number from what follows "of": "A number of people are".
@@ -945,9 +988,9 @@ examples = [
 # Two prepositional phrases after a singular head: "The house on the hill with the big windows need".
 [[rule.variant]]
 patterns = [
-  [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ],
+  [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ],
   # A verb that is also a noun, before its object: "need a new roof".
-  [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NNS|JJ.*", mark = true }, { pos = "DT|PRP\\$|TO" } ],
+  [ { words = ["a", "an", "this", "that", "each", "every", "another", "the"], clause_start = true }, { pos = "JJ.*|NN", min = 0, max = 3 }, { pos = "NN", pos_not = "NNS|NNP.*|JJ.*" }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*|VBN", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NNS|JJ.*", mark = true }, { pos = "DT|PRP\\$|TO" } ],
 ]
 suggest = ["{13:singular_verb}"]
 antipatterns = [
@@ -1104,10 +1147,16 @@ examples = [
 
 # "Everyone in the office were"
 [[rule.variant]]
-pattern = [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ]
+patterns = [
+  [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NN.*|JJ.*", mark = true } ],
+  # A verb that is also a noun, before its object: "love pizza".
+  [ { words = ["everyone", "everybody", "someone", "somebody", "anyone", "anybody", "nobody", "everything", "something", "anything", "nothing"], clause_start = true }, { words = ["of", "in", "on", "at", "for", "with", "from", "to", "by", "near", "under", "behind", "beside", "about", "without", "inside", "outside", "across", "along", "around", "between", "among", "over", "above", "below", "into", "onto", "through", "throughout", "within"] }, { pos = "DT|PRP\\$|CD", min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", min = 1, max = 2 }, { pos = "RB", pos_not = "IN", min = 0, max = 1 }, { verb_number = "plural", pos_not = "NNS|JJ.*", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS", pos_not = "VB.*|IN|RB" } ],
+]
 suggest = ["{7:singular_verb}"]
 examples = [
   { bad = "Everyone in the office were surprised.", fix = "Everyone in the office was surprised." },
+  { bad = "Everybody in my family love pizza.", fix = "Everybody in my family loves pizza." },
+  { good = "Everybody in the family room watched TV." },
   { good = "Everyone in the office was surprised." },
   { good = "Everyone at the parties was happy." },
   { bad = "Everyone on the team agree with the plan.", fix = "Everyone on the team agrees with the plan." },
@@ -1598,6 +1647,19 @@ suggest = ["{4:base}"]
 message = "Use \"{suggestion}\" after \"{1} {2}\"."
 examples = [ { bad = "Can you helps me?", fix = "Can you help me?" }, { good = "Can you help me?" }, { good = "Will they come?" } ]
 
+# The same with a past form that's also a participle: "Can you sent me the file?" A bare
+# participle can't follow an inverted modal either.
+[[rule.variant]]
+pattern = [
+  { pos = "MD|MD\\+RB", sentence_start = true },
+  { words = ["i", "you", "he", "she", "it", "we", "they"] },
+  { pos = "RB", min = 0, max = 1 },
+  { pos = "VBD", pos_not = "VB|VBP|NN|NNP.*|JJ.*", mark = true },
+]
+suggest = ["{4:base}"]
+message = "Use \"{suggestion}\" after \"{1} {2}\"."
+examples = [ { bad = "Can you sent me the file?", fix = "Can you send me the file?" }, { bad = "Could you finished it?", fix = "Could you finish it?" }, { good = "Could you have finished it?" } ]
+
 [[rule.variant]]
 pattern = [
   { lemma = "have", sentence_start = true },
@@ -2084,4 +2146,40 @@ antipatterns = [
 examples = [
   { bad = "I'm interesting in learning Spanish.", fix = "I'm interested in learning Spanish." },
   { good = "I'm boring in meetings." },
+]
+
+[[rule]]
+id = "will-in-time-clause"
+category = "grammar"
+severity = "warning"
+fixable = true
+message = "Use the present tense after \"{2}\": \"{suggestion}\"."
+description = "\"Will\" in a time clause whose main clause is already future: \"I will call you when I will get home\" → \"when I get home\". Only after an earlier \"will\", and not after \"know\", \"tell\", or \"ask\", where \"when\" starts a question (\"I'll tell you when he will arrive\")."
+antipatterns = [
+  [ { lemma = ["know", "tell", "ask", "wonder", "sure", "decide", "say", "idea", "see", "find", "guess", "remember", "forget", "unsure", "clear", "explain", "announce", "confirm", "check"] }, { pos = "PRP", min = 0, max = 1 }, { words = ["when", "after", "before", "until", "once"] } ],
+  # "be" has no regular present to suggest.
+  [ { words = ["when", "after", "before", "until", "once"] }, { words = ["i", "you", "we", "they", "he", "she", "it"] }, { word = "will" }, { word = "be" } ],
+  # "the day when I will retire": a relative "when" after a noun.
+  [ { pos = "NN.*" }, { word = "when" } ],
+]
+
+[[rule.variant]]
+pattern = [ { word = "will" }, { words = ["when", "after", "before", "until", "once"], skip = 10 }, { words = ["i", "you", "we", "they"] }, { word = "will", mark = true }, { pos = "VB", pos_not = "JJ.*|MD", mark = true } ]
+suggest = ["{5}"]
+examples = [
+  { bad = "I will call you when I will get home.", fix = "I will call you when I get home." },
+  { bad = "We will eat after they will arrive.", fix = "We will eat after they arrive." },
+  { good = "I will call you when I get home." },
+  { good = "I will tell you when I will know more." },
+  { good = "I will be happy when I will be done." },
+  { good = "I don't know when they will arrive." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "will" }, { words = ["when", "after", "before", "until", "once"], skip = 10 }, { words = ["he", "she", "it"] }, { word = "will", mark = true }, { pos = "VB", pos_not = "JJ.*|MD", mark = true } ]
+suggest = ["{5:present_3s}"]
+examples = [
+  { bad = "We will leave when she will finish.", fix = "We will leave when she finishes." },
+  { good = "We will leave when she finishes." },
+  { good = "I'll ask her when she will arrive." },
 ]

@@ -80,6 +80,11 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] b. New rules: `lay-lie`, `breath-breathe`, `quite-quiet`, `were-where`, `advice-advise`, `worse-worst`, `ing-ed-adjective`
   - [x] c. Broader rules: *a A on the test*, *How much do this jacket cost*, *What does your parents think*, *Does anybody knows*, *Who want*, *Every one of … are*, *together with … are*, *The cookies she baked was*, two prepositional phrases after a singular head, *There isn't any eggs*, *There has been many*, *must to*, *looking forward to see*, *enjoys to read*, *going to buying*, *sure your okay*, *for you're help*, *sold they're house*, *who's phone this is*, *didn't effect*, *My belt is lose*, *want go*, *listens music*, *talk you about*, *Myself and John*, *many money*, *a good news*
   - [x] d. False positives: *an A on the test*, *an F*
+- [x] 25. Rule coverage, round 10: the fifth `auto-fix` run
+  - [x] a. 100 new `errors.txt` lines, 78 caught before and 92 after; 24 new `clean.txt` lines
+  - [x] b. New rule: `will-in-time-clause` (*when I will get home*)
+  - [x] c. Broader rules: *My sister work at*, *Everybody in my family love pizza*, *Is your parents coming*, *I hope you has*, *Can you sent*, *gave Maria and I extra credit*, *Is this you're coat?*, *see you're new house*, *Thanks for you help*, *left they're toys*, *over their by the fence*, *with you to.*, *We use to go*, *likes to lay in the sun*
+  - [x] d. False positive: *My sister works at the hospital on weekends*
 
 ## Open to-dos
 

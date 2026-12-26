@@ -66,3 +66,17 @@ This refines the 2026-12-20 entry "Common errors win over rare correct readings 
 *These kind of things* stays clean, as that entry says.
 Why: auto-fix round 4 found these among the most common misses, and a before/after run on 78,000 words of READMEs and license text added one false positive (fixed: *need be*) and removed four (*an* before a letter).
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-26: Narrower frames for verbs that are also nouns, and `will-in-time-clause`
+
+Decision: agreement rules accept a verb that's also a noun when the frame rules out a compound noun: after a person noun such as *sister* or *boss* before a preposition or object (*My sister work at*), and after *everyone in …* before an object (*Everybody in my family love pizza*).
+Before the verb in the prepositional-phrase variants of `noun-verb-agreement`, the optional adverb can't be a preposition, so *My sister works at the hospital on weekends* no longer reads *on* as an adverb and *weekends* as the verb.
+In `subject-pronoun-object`, the guard for a clause after the pronoun (*for he is*) skips only true adverbs, so *gave Maria and I extra credit* is checked: *extra* is also an adjective.
+New default-on rule `will-in-time-clause` flags *will* after *when*, *after*, *before*, *until*, or *once* only when the main clause already has *will* (*I will call you when I will get home*); not after *know*, *tell*, *ask*, and the like, where *when* starts an indirect question (*I'll tell you when he will arrive*), not after a noun (*the day when I will retire*), and not before *be*, which has no regular present to suggest.
+`to-too` reads a sentence-final *to* after an object pronoun as *too* (*with you to.*), but not after *it* or before a question mark (*Who did you give it to?*).
+`supposed-to` reads *I/we/they/you use to* + a verb at a clause start as *used to*, but not after *what* or *that* (*what I use to clean it*).
+*I been waiting* stays a known miss: *They been there before* is a `good` example of `verb-form`, as a dialect form.
+*A group of tourists were* is left alone as notional agreement.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings in confusable rules" and today's entry on six new confusable rules.
+Why: auto-fix round 5 found these among the most common misses, and the same 78,000-word before/after run showed no new diagnostics.
+Docs: rule-catalog.md (on by default).
