@@ -76,3 +76,5 @@ Docs: the files and sections changed.
 | 2026-12-20 | `missing-be` and `missing-to` | [rules](rules.md) | |
 | 2026-12-26 | Six new confusable rules, `ing-ed-adjective`, and where each stops | [rules](rules.md) | |
 | 2026-12-26 | Narrower frames for verbs that are also nouns, and `will-in-time-clause` | [rules](rules.md) | |
+| 2026-12-26 | Question phrases, "lots of", and a comparative before a time word | [rules](rules.md) | |
+| 2026-12-26 | Curated comparatives that Moby lists as other words | [lexicon](lexicon.md) | |

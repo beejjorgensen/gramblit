@@ -85,6 +85,10 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] b. New rule: `will-in-time-clause` (*when I will get home*)
   - [x] c. Broader rules: *My sister work at*, *Everybody in my family love pizza*, *Is your parents coming*, *I hope you has*, *Can you sent*, *gave Maria and I extra credit*, *Is this you're coat?*, *see you're new house*, *Thanks for you help*, *left they're toys*, *over their by the fence*, *with you to.*, *We use to go*, *likes to lay in the sun*
   - [x] d. False positive: *My sister works at the hospital on weekends*
+- [x] 26. Rule coverage, round 11: the sixth `auto-fix` run
+  - [x] a. 100 new `errors.txt` lines, 79 caught before and 95 after; 23 new `clean.txt` lines
+  - [x] b. Lexicon: comparative readings for 19 words Moby lists as other words (*warmer*, *cooler*, *cleaner*, *closer*, *quieter*)
+  - [x] c. Broader rules: *How long have she*, *What was they*, *Why is the kids*, *Where is the keys*, *what time it start*, *The police is*, *Everyone of us have*, *The baby cry every*, *There is lots of reasons*, *must finished*, *Who did you went with*, *raised it's prices*, *warmer today then yesterday*, *the park, than we got*, *seem to effect him*, *she still don't*, *boring during*
 
 ## Open to-dos
 

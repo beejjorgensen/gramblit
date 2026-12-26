@@ -189,6 +189,31 @@ examples = [
   { good = "Because it's late, we left." },
 ]
 
+# The same with a plural noun: "raised it's prices again".
+[[rule.variant]]
+pattern = [ { word = "it's", mark = true }, { pos = "JJ", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|VB[DPN]?|JJ.*|RB|PRP|DT|CD" } ]
+suggest = ["its"]
+antipatterns = [
+  # Only after a verb or preposition.
+  [ { word = "it's", sentence_start = true } ],
+  [ { pos = "VB.*|IN|TO", pos_not = "MD", not = true }, { word = "it's" } ],
+  # A verb that takes a clause: "I knew it's time", "He said it's fine".
+  [ { lemma = ["know", "think", "say", "guess", "hope", "believe", "feel", "mean", "bet", "suppose", "realize", "realise", "see", "find", "announce", "decide", "admit", "agree", "hear", "notice", "seem", "wish", "worry", "fear", "sure", "claim", "show", "prove", "swear", "assume", "figure", "reckon", "understand", "tell", "learn", "read", "remember", "forget", "expect", "imagine", "insist", "argue", "explain", "note", "ensure", "confirm", "deny", "mention", "report", "discover", "suggest", "warn", "promise", "be", "because", "if", "that", "when", "while", "since", "until", "unless", "although", "though", "whether", "as", "so", "like", "once", "before", "after"] }, { word = "it's" } ],
+  # Time and amounts: "it's years since", "it's thanks to you".
+  [ { word = "it's" }, { words = ["years", "ages", "days", "weeks", "months", "hours", "minutes", "decades", "lots", "loads", "tons", "thanks", "tens", "dozens", "hundreds", "thousands", "millions", "billions", "odds"] } ],
+  # A cleft or comparison: "It's dogs that bark".
+  [ { word = "it's" }, { pos = "NNS" }, { words = ["that", "who", "which", "like", "and", "or", "than"] } ],
+  # Nouns that follow "it is" without an article: "it's time", "it's kind of".
+  [ { word = "it's" }, { pos = "JJ", min = 0, max = 2 }, { words = ["time", "fun", "okay", "ok", "nothing", "something", "everything", "anything", "money", "lunch", "dinner", "breakfast", "noon", "midnight", "kind", "sort", "half", "part", "enough", "home", "bedtime", "chaos", "work"] } ],
+]
+
+examples = [
+  { bad = "The company raised it's prices again.", fix = "The company raised its prices again." },
+  { good = "The company raised its prices again." },
+  { good = "I think it's ants again." },
+  { good = "He said it's years away." },
+]
+
 [[rule]]
 id = "your-youre"
 category = "usage"
@@ -587,6 +612,29 @@ examples = [
   { good = "She finished her homework and then went to bed." },
   { good = "It is more and more than we need." },
   { good = "She runs faster than him and than the others." },
+]
+
+# A time word between the comparative and "then": "warmer today then yesterday".
+[[rule.variant]]
+pattern = [ { pos = "JJR|RBR" }, { words = ["today", "now", "here", "there", "already", "still", "tonight", "lately"] }, { word = "then", mark = true }, { pos = "NN.*|DT|CD|IN|RB", pos_not = "VB.*|PRP" } ]
+suggest = ["than"]
+examples = [
+  { bad = "It's warmer today then yesterday.", fix = "It's warmer today than yesterday." },
+  { good = "It's warmer today than yesterday." },
+  { good = "It got colder today, then it rained." },
+  { good = "It was warmer today then it rained." },
+]
+
+# ", than" + a subject and a past verb: "we went to the park, than we got ice cream".
+[[rule.variant]]
+pattern = [ { regex = "," }, { word = "than", mark = true }, { words = ["i", "we", "he", "she", "they", "you", "it"] }, { pos = "VBD|MD", pos_not = "JJ.*" } ]
+suggest = ["then"]
+# A comparison with a stray comma: "It was bigger, than I thought."
+antipatterns = [ [ { pos = "JJR|RBR" }, { regex = ",", skip = 3 }, { word = "than" } ], [ { words = ["more", "less", "rather", "other", "fewer"] }, { regex = ",", skip = 4 }, { word = "than" } ] ]
+examples = [
+  { bad = "First we went to the park, than we got ice cream.", fix = "First we went to the park, then we got ice cream." },
+  { good = "First we went to the park, then we got ice cream." },
+  { good = "It was bigger, than I thought." },
 ]
 
 [[rule]]
@@ -1155,6 +1203,8 @@ patterns = [
   [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["it", "he", "she", "they", "we", "you", "i"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
   [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["this", "that"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP" } ],
   [ { words = ["don't", "doesn't", "didn't"] }, { pos = "RB", min = 0, max = 1 }, { word = "effect", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
+  # "seem to effect him": "effect" means "bring about", which never takes a person.
+  [ { word = "to" }, { word = "effect", mark = true }, { words = ["me", "him", "her", "us", "them", "you", "everyone", "anyone", "people"] } ],
 ]
 suggest = ["affect"]
 antipatterns = [
@@ -1173,6 +1223,8 @@ examples = [
   { bad = "How will this effect my grade?", fix = "How will this affect my grade?" },
   { bad = "Does it effect you?", fix = "Does it affect you?" },
   { bad = "The medicine didn't effect me at all.", fix = "The medicine didn't affect me at all." },
+  { bad = "The noise didn't seem to effect him.", fix = "The noise didn't seem to affect him." },
+  { good = "They worked to effect change." },
   { good = "The protests didn't effect any change." },
   { good = "Does this effect size matter?" },
   { good = "Will this effect last?" },

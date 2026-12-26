@@ -80,3 +80,15 @@ New default-on rule `will-in-time-clause` flags *will* after *when*, *after*, *b
 This refines the 2026-12-20 entry "Common errors win over rare correct readings in confusable rules" and today's entry on six new confusable rules.
 Why: auto-fix round 5 found these among the most common misses, and the same 78,000-word before/after run showed no new diagnostics.
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-26: Question phrases, "lots of", and a comparative before a time word
+
+Decision: `subject-verb-basic` checks number after a two-word question phrase (*How long have she lived here?*), after *what* and *who* as well as *where* and *why* (*What was they doing?*), after a question word + *is* + a plural noun (*Why is the kids still awake?*, *Where is the keys?*), and after *what*/*how* inside a sentence (*what time it start*).
+*The police is* and *The people is* are checked there, because `noun-verb-agreement` leaves *police* alone everywhere as a plural-looking word.
+`there-is-are` checks *lots of*, *plenty of*, and the like before a plural noun (*There is lots of reasons*); *There is lots of time* stays clean because the noun must be plural.
+This refines the 2026-12-20 entry "There's a lot of + a plural", whose antipattern kept *lots* out of every variant.
+`then-than` flags a comparative, a time word, and *then* before a noun or adverb (*warmer today then yesterday*); with the new comparative readings, *It was warmer then* is flagged as before for *more expensive then*, per the 2026-12-20 entry "Common errors win over rare correct readings".
+`verb-form` flags *must*, *should*, *would*, *could*, or *might* + a past form, offering both the plain verb and *have* + the participle (*must finished*); *will*, *may*, and *can* are left out because they're also nouns (*his will stated*).
+*The bus leave at seven* stays a known miss: a noun that isn't a person + a verb that's also a noun can be a compound (*the bus stop at the corner*).
+Why: auto-fix round 6 found these among the most common misses.
+Docs: rule-catalog.md (on by default).

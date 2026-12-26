@@ -33093,7 +33093,6 @@ closeout	NN	closeout
 closeout	NNS	closeouts
 closer	NN	closer
 closer	NNS	closers
-closer	VB	closer
 closer	VBD	closered
 closer	VBG	closering
 closer	VBN	closered
@@ -156913,7 +156912,6 @@ quieten	VBN	quietened
 quieten	VBZ	quietens
 quietener	NN	quietener
 quietener	NNS	quieteners
-quieter	NN	quieter
 quieter	NNS	quieters
 quietism	NN	quietism
 quietism	NNS	quietisms
@@ -170942,7 +170940,6 @@ roughen	VBN	roughened
 roughen	VBZ	roughens
 roughener	NN	roughener
 roughener	NNS	rougheners
-rougher	NN	rougher
 rougher	NNS	roughers
 roughhouse	NN	roughhouse
 roughhouse	NNS	roughhouses
@@ -218411,7 +218408,6 @@ wildcatter	NNS	wildcatters
 wildebeest	NN	wildebeest
 wildebeest	NNS	wildebeests
 wildebeeste	NNS	wildebeeste
-wilder	VB	wilder
 wilder	VBD	wildered
 wilder	VBG	wildering
 wilder	VBN	wildered

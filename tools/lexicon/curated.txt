@@ -1672,3 +1672,32 @@ free	free	JJ
 real	real	JJ
 whole	whole	JJ
 true	true	JJ
+
+# Regular comparatives that Moby also lists as another word ("a warmer", "a cleaner"), so the
+# generator leaves them alone. Each keeps its Moby readings and gains the comparative.
+warmer	warmer	NN
+warmer	warm	JJR
+cooler	cooler	NN
+cooler	cool	JJR
+nearer	near	JJR,RBR
+wider	wide	JJR,RBR
+lighter	lighter	NN
+lighter	light	JJR
+cleaner	cleaner	NN
+cleaner	clean	JJR
+closer	closer	NN
+closer	close	JJR,RBR
+fresher	fresher	NN
+fresher	fresh	JJR
+quieter	quiet	JJR,RBR
+nicer	nice	JJR
+sharper	sharper	NN
+sharper	sharp	JJR,RBR
+sicker	sick	JJR
+wilder	wild	JJR
+wiser	wise	JJR
+braver	brave	JJR
+finer	fine	JJR
+purer	pure	JJR
+rarer	rare	JJR
+rougher	rough	JJR

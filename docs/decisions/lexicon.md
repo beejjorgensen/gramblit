@@ -69,3 +69,11 @@ Why: about 12,000 words such as *canceled* and *addressed* had a base-verb readi
 Meanwhile *spelled*, *spilled*, and *spoiled* weren't in the lexicon at all, and *customer*, *number*, and *interest* were comparative or superlative adjectives.
 On 99,000 words of license text and crate READMEs the change removes seven false positives and adds none.
 Docs: text-model.md (lexicon), tools/lexicon/README.md.
+
+## 2026-12-26: Curated comparatives that Moby lists as other words
+
+Decision: 19 regular comparatives that the generator skipped because Moby lists them as another word (*warmer*, *cooler*, *cleaner*, *closer*, *quieter*, *nicer*, *wiser*) are curated with their comparative reading, keeping a real noun reading where there is one (*a cleaner*, *a closer*).
+Moby's verb readings of *closer* and *wilder* and its noun readings of *quieter* and *rougher* are dropped.
+This refines the 2026-12-20 entry on Moby's inflected forms, which left a form that's already a word alone ("*number* from *numb*").
+Why: *It's warmer today then yesterday* went unchecked because *warmer* was only a noun, and `double-comparative` and `then-than` need the comparative tag.
+Docs: tools/lexicon/README.md.

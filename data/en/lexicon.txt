@@ -66686,7 +66686,7 @@ braved	brave	VBD,VBN
 bravely	bravely	RB
 braveness	braveness	NN
 bravenesses	braveness	NNS
-braver	braver	JJ
+braver	brave	JJR
 braveries	braveries	NNS
 braveries	bravery	NNS
 bravery	bravery	NN
@@ -78715,6 +78715,7 @@ clean-skin	clean-skin	NN
 clean-skins	clean-skin	NNS
 cleanable	cleanable	JJ
 cleaned	clean	VBD,VBN
+cleaner	clean	JJR
 cleaner	cleaner	NN
 cleaners	cleaner	NNS
 cleanest	clean	JJS
@@ -79334,7 +79335,8 @@ closeness	closeness	NN
 closenesses	closeness	NNS
 closeout	closeout	NN
 closeouts	closeout	NNS
-closer	closer	NN,VB,VBP
+closer	close	JJR,RBR
+closer	closer	NN
 closered	closer	VBD,VBN
 closering	closer	VBG
 closers	closer	NNS,VBZ
@@ -85141,6 +85143,7 @@ coolamons	coolamon	NNS
 coolant	coolant	NN
 coolants	coolant	NNS
 cooled	cool	VBD,VBN
+cooler	cool	JJR
 cooler	cooler	NN
 coolers	cooler	NNS
 coolest	cool	JJS
@@ -116394,7 +116397,7 @@ fined	fined	RB
 finely	finely	RB
 fineness	fineness	NN
 finenesses	fineness	NNS
-finer	finer	JJ
+finer	fine	JJR
 fineries	fineries	NNS
 fineries	finery	NNS
 finery	finery	NN
@@ -120918,6 +120921,7 @@ freshener	freshener	NN
 fresheners	freshener	NNS
 freshening	freshen	VBG
 freshens	freshen	VBZ
+fresher	fresh	JJR
 fresher	fresher	NN
 freshers	fresher	NNS
 freshes	fresh	NNS,VBZ
@@ -157047,6 +157051,7 @@ lightening	lighten	VBG
 lightening	lightening	NN
 lightenings	lightening	NNS
 lightens	lighten	VBZ
+lighter	light	JJR
 lighter	lighter	NN
 lighter-than-air	lighter-than-air	JJ
 lighterage	lighterage	NN
@@ -172021,6 +172026,7 @@ nearbier	nearby	JJR
 nearbiest	nearby	JJS
 nearby	nearby	JJ,RB
 neared	near	VBD,VBN
+nearer	near	JJR,RBR
 nearing	near	VBG
 nearly	nearly	RB
 nearness	nearness	NN
@@ -173072,7 +173078,7 @@ nice-nellyisms	nice-nellyism	NNS
 nicely	nicely	RB
 niceness	niceness	NN
 nicenesses	niceness	NNS
-nicer	nicer	JJ
+nicer	nice	JJR
 nicest	nicest	JJ
 niceties	niceties	NNS
 niceties	nicety	NNS
@@ -217051,7 +217057,7 @@ purehearted	purehearted	JJ
 purely	purely	RB
 pureness	pureness	NN
 purenesses	pureness	NNS
-purer	purer	JJ
+purer	pure	JJR
 purest	purest	JJ
 purfle	purfle	NN,VB,VBP
 purfled	purfle	VBD,VBN
@@ -219438,7 +219444,7 @@ quietener	quietener	NN
 quieteners	quietener	NNS
 quietening	quieten	VBG
 quietens	quieten	VBZ
-quieter	quieter	NN
+quieter	quiet	JJR,RBR
 quieters	quieter	NNS
 quietest	quiet	JJS
 quieting	quiet	VBG
@@ -220760,7 +220766,7 @@ rarefying	rarefy	VBG
 rarely	rarely	RB
 rareness	rareness	NN
 rarenesses	rareness	NNS
-rarer	rarer	JJ
+rarer	rare	JJR
 rareripe	rareripe	JJ,NN
 rareripes	rareripe	NNS
 rarest	rarest	JJ
@@ -232386,7 +232392,7 @@ roughener	roughener	NN
 rougheners	roughener	NNS
 roughening	roughen	VBG
 roughens	roughen	VBZ
-rougher	rougher	NN
+rougher	rough	JJR
 roughers	rougher	NNS
 roughest	rough	JJS
 roughhouse	roughhouse	NN,VB,VBP
@@ -241479,6 +241485,7 @@ sharpen	sharpen	VB,VBP
 sharpened	sharpen	VBD,VBN
 sharpening	sharpen	VBG
 sharpens	sharpen	VBZ
+sharper	sharp	JJR,RBR
 sharper	sharper	NN
 sharpers	sharper	NNS
 sharpest	sharp	JJS
@@ -242878,7 +242885,7 @@ sickening	sicken	VBG
 sickening	sickening	JJ
 sickeningly	sickeningly	RB
 sickens	sicken	VBZ
-sicker	sicker	JJ,RB
+sicker	sick	JJR
 sickest	sick	JJS
 sickie	sickie	NN
 sickies	sickie	NNS
@@ -293141,6 +293148,7 @@ warm-hearted	warm-hearted	JJ
 warm-up	warm-up	NN
 warm-ups	warm-up	NNS
 warmed	warm	VBD,VBN
+warmer	warm	JJR
 warmer	warmer	NN
 warmers	warmer	NNS
 warmest	warm	JJS
@@ -295908,7 +295916,7 @@ widener	widener	NN
 wideners	widener	NNS
 widening	widen	VBG
 widens	widen	VBZ
-wider	wider	JJ
+wider	wide	JJR,RBR
 wides	wide	NNS
 widespread	widespread	JJ
 widest	widest	JJ
@@ -296023,7 +296031,7 @@ wildcatting	wildcat	VBG
 wildebeest	wildebeest	NN
 wildebeeste	wildebeeste	NNS
 wildebeests	wildebeest	NNS
-wilder	wilder	VB,VBP
+wilder	wild	JJR
 wildered	wilder	VBD,VBN
 wildering	wilder	VBG
 wilderness	wilderness	NN
@@ -296528,7 +296536,7 @@ wisenheimer	wisenheimer	NN
 wisenheimers	wisenheimer	NNS
 wisent	wisent	NN
 wisents	wisent	NNS
-wiser	wiser	JJ
+wiser	wise	JJR
 wises	wis	VBZ
 wises	wise	NNS,VBZ
 wisest	wisest	JJ
