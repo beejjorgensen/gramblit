@@ -75,6 +75,11 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] c. `clause_start`: a word after a determiner or preposition isn't a finite verb (*After the long meeting…, the managers was*)
   - [x] d. New rules: `missing-be` (*He going*, *She very busy*), `missing-to` (*go the park*, *explained me how*)
   - [x] e. Broader rules: *Everyone on the team agree*, *My brother, who …, come*, *the instructions on the back of the box doesn't*, *Do your sister still work*, *can't believed*, *have to returned*, *an UX*, *Its getting late*, *Is that you're dog?*, *Me to!*, *loose track*, *Whose ready*, *will effect small businesses*, *my husband or I*, *gave Tom and I a raise*, *an advice*, *Many of my friend*, *Every students must*, *Here's the papers*
+- [x] 24. Rule coverage, round 9: the fourth `auto-fix` run
+  - [x] a. 100 new `errors.txt` lines, 47 caught before and 82 after; 51 new `clean.txt` lines
+  - [x] b. New rules: `lay-lie`, `breath-breathe`, `quite-quiet`, `were-where`, `advice-advise`, `worse-worst`, `ing-ed-adjective`
+  - [x] c. Broader rules: *a A on the test*, *How much do this jacket cost*, *What does your parents think*, *Does anybody knows*, *Who want*, *Every one of … are*, *together with … are*, *The cookies she baked was*, two prepositional phrases after a singular head, *There isn't any eggs*, *There has been many*, *must to*, *looking forward to see*, *enjoys to read*, *going to buying*, *sure your okay*, *for you're help*, *sold they're house*, *who's phone this is*, *didn't effect*, *My belt is lose*, *want go*, *listens music*, *talk you about*, *Myself and John*, *many money*, *a good news*
+  - [x] d. False positives: *an A on the test*, *an F*
 
 ## Open to-dos
 
@@ -84,9 +89,9 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
 * *affect*/*effect*: tags can't tell the noun *affect* or the verb *effect* from the errors, so `affect-effect` only checks clear frames (*the affect of*, *will effect everyone*).
 * Compound noun subjects without a second determiner (*My brother and sister is*): *my friend and colleague is* names one person, so number can't be told from tags.
 * Agreement across an object relative clause (*The man that I met yesterday were*), or after a subject relative clause with no commas (*The people who work in the office downstairs is*): needs clause structure.
-* A missing *be* before a participle or noun (*The game was cancel*, *He is work at a bank*), and *-ing*/*-ed* adjective mix-ups (*I'm interesting in*, *I was very boring*).
-* *lay*/*lie* (*He was laying on the couch*), *along with* (*The teacher, along with her students, were*), and *married with*.
-* Questions led by a wh-phrase longer than one word (*What time do the store open?*).
+* A missing *be* before a participle or noun (*The game was cancel*, *He is work at a bank*), and *-ing*/*-ed* adjective mix-ups with a subject other than *I* or *we* (*The movie was so bored*).
+* *married with*, and a missing article (*She is teacher*): role nouns (*She is president*) take none.
+* Compound subjects after an introductory clause (*Although the roads were icy, my sister and her kids still drives*): `clause_start` stops at the first finite verb.
 * Mass versus count nouns (*There are a lot of problem*) and notional agreement (*These kind of things happens*, *Who are going*).
 * A word with plural-noun and *-s*-verb readings after *this* + a verb (*Does this functions return*) can't be told from a compound (*this savings account*) by tags.
 * *This mean that…*: *mean* is also a noun and adjective, so *this* + *mean* stays ambiguous.

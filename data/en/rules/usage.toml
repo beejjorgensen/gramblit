@@ -200,11 +200,12 @@ suggest = ["you're"]
 [[rule.variant]]
 pattern = [
   { word = "your", mark = true },
-  { words = ["welcome", "not", "going", "doing", "so", "too", "a", "an", "the", "sure", "late", "kidding", "joking"] },
+  { words = ["welcome", "not", "going", "doing", "so", "too", "a", "an", "the", "sure", "late", "kidding", "joking", "okay", "ok", "alright"] },
 ]
 examples = [
   { bad = "Your welcome.", fix = "You're welcome." },
   { bad = "I think your going to win.", fix = "I think you're going to win." },
+  { bad = "Are you sure your okay?", fix = "Are you sure you're okay?" },
   { good = "Your car is red." },
   { good = "You're welcome." },
 ]
@@ -290,7 +291,7 @@ examples = [ { bad = "You're car is red.", fix = "Your car is red." }, { good = 
 # verb that takes a thing rather than a clause.
 [[rule.variant]]
 patterns = [
-  [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among"] }, { word = "you're", mark = true }, { pos = "JJ.*|NN.*" } ],
+  [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among", "for", "in", "on", "by"] }, { word = "you're", mark = true }, { pos = "JJ.*|NN.*" } ],
   [ { lemma = ["find", "lose", "forget", "bring", "grab", "wash", "brush", "pack", "fix", "park", "sell", "borrow", "clean", "need"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*" } ],
 ]
 suggest = ["your"]
@@ -298,6 +299,7 @@ antipatterns = [ [ { word = "you're" }, { words = ["right", "fine", "welcome", "
 examples = [
   { bad = "I can't find you're keys anywhere.", fix = "I can't find your keys anywhere." },
   { bad = "Say hi to you're mom.", fix = "Say hi to your mom." },
+  { bad = "Thanks for you're help.", fix = "Thanks for your help." },
   { good = "I found you're right." },
   { good = "It looks like you're tired." },
   { good = "I need you to come." },
@@ -456,6 +458,22 @@ examples = [
   { good = "Over there people were waiting." },
 ]
 
+# "sold they're house", "with they're friends": "they're" as an object.
+[[rule.variant]]
+patterns = [
+  [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among", "for", "in", "on", "by"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
+  [ { lemma = ["find", "lose", "forget", "bring", "sell", "buy", "fix", "park", "clean", "pack", "paint", "visit", "miss", "share", "wash", "grab", "borrow", "brush"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
+]
+suggest = ["their"]
+antipatterns = [ [ { word = "they're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together", "here", "there"] } ] ]
+examples = [
+  { bad = "My parents sold they're house.", fix = "My parents sold their house." },
+  { bad = "I went with they're kids.", fix = "I went with their kids." },
+  { good = "My parents sold their house." },
+  { good = "You'll find they're cheap." },
+  { good = "I'm happy for they're here." },
+]
+
 # "their" + an adverb that can't start a noun phrase: "I think their also happy."
 [[rule.variant]]
 pattern = [ { word = "their", mark = true }, { pos = "RB", pos_not = "JJ.*|NN.*|DT|CD|VB.*" }, { pos = "JJ.*|VBN|VBD|VBZ|VBG|RB|DT|IN|TO|MD|[.,:;!?]" } ]
@@ -602,6 +620,18 @@ examples = [
   { good = "A loose track of gravel ran along the wall." },
 ]
 
+# "My belt is lose", "came lose": the adjective ending a phrase.
+[[rule.variant]]
+pattern = [ { words = ["is", "are", "was", "were", "be", "been", "came", "come", "comes", "coming", "broke", "break", "breaks", "too", "so", "very", "cut", "set", "hang", "hanging"] }, { word = "lose", mark = true }, { pos = "[.,:!?]|CC" } ]
+suggest = ["loose"]
+examples = [
+  { bad = "My belt is lose.", fix = "My belt is loose." },
+  { bad = "The dog broke lose and ran.", fix = "The dog broke loose and ran." },
+  { good = "My belt is loose." },
+  { good = "We have nothing to lose." },
+  { good = "Win or lose, we tried." },
+]
+
 [[rule.variant]]
 pattern = [ { word = "loosing", mark = true } ]
 suggest = ["losing"]
@@ -642,6 +672,16 @@ examples = [
   { good = "Whose book is this?" },
   { good = "Who's home?" },
   { good = "Who's ready?" },
+]
+
+# "Do you know who's phone this is?": the noun, then a pronoun and "is".
+[[rule.variant]]
+pattern = [ { word = "who's", mark = true }, { pos = "NNS?", pos_not = "VBG|VBN|JJ.*|RB|IN|DT|NNP.*" }, { words = ["this", "that", "these", "those", "it", "he", "she", "they", "you", "i", "we"] }, { words = ["is", "are", "was", "were", "am"] } ]
+suggest = ["whose"]
+examples = [
+  { bad = "Do you know who's phone this is?", fix = "Do you know whose phone this is?" },
+  { good = "Do you know whose phone this is?" },
+  { good = "Who's there?" },
 ]
 
 [[rule.variant]]
@@ -1065,12 +1105,13 @@ patterns = [
   # ("Does this effect size matter?"), so only a determiner or pronoun may.
   [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["it", "he", "she", "they", "we", "you", "i"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
   [ { lemma = ["do", "will", "would", "can", "could", "might", "may", "should", "must", "shall"] }, { words = ["this", "that"] }, { word = "effect", mark = true }, { pos = "DT|PRP\\$|PRP" } ],
+  [ { words = ["don't", "doesn't", "didn't"] }, { pos = "RB", min = 0, max = 1 }, { word = "effect", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "DT|PRP\\$|PRP|NN|NNS" } ],
 ]
 suggest = ["affect"]
 antipatterns = [
   # "effect a change", "effect reforms": bring about.
   [ { word = "effect" }, { words = ["a", "an"] } ],
-  [ { word = "effect" }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["change", "changes", "reform", "reforms", "repairs", "improvement", "improvements", "transformation", "cure", "escape", "settlement", "compromise"] } ],
+  [ { word = "effect" }, { words = ["any", "some", "real", "lasting", "the"], min = 0, max = 1 }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["change", "changes", "reform", "reforms", "repairs", "improvement", "improvements", "transformation", "cure", "escape", "settlement", "compromise"] } ],
   [ { words = ["into", "in", "of", "the", "an", "no", "any", "side"] }, { pos = "RB", min = 0, max = 1 }, { word = "effect" } ],
 ]
 examples = [
@@ -1082,6 +1123,8 @@ examples = [
   { good = "They will effect lasting reforms." },
   { bad = "How will this effect my grade?", fix = "How will this affect my grade?" },
   { bad = "Does it effect you?", fix = "Does it affect you?" },
+  { bad = "The medicine didn't effect me at all.", fix = "The medicine didn't affect me at all." },
+  { good = "The protests didn't effect any change." },
   { good = "Does this effect size matter?" },
   { good = "Will this effect last?" },
   { good = "Did that effect a change?" },
@@ -1096,12 +1139,13 @@ message = "Did you mean \"whether\"?"
 description = "\"Whether\" introduces a choice (\"whether to go\"); \"weather\" is rain and sun."
 patterns = [
   [ { word = "weather", mark = true }, { word = "or" }, { word = "not" } ],
-  [ { lemma = ["know", "wonder", "decide", "ask", "sure", "unsure", "doubt", "determine", "question", "matter", "care"] }, { word = "weather", mark = true }, { words = ["to", "or", "it", "he", "she", "they", "we", "i", "you", "this", "that", "there", "the"] } ],
+  [ { lemma = ["know", "wonder", "decide", "ask", "sure", "unsure", "doubt", "determine", "question", "matter", "care"] }, { word = "weather", mark = true }, { words = ["to", "or", "it", "he", "she", "they", "we", "i", "you", "this", "that", "there", "the", "it's", "he's", "she's", "they're", "we're", "you're", "i'm", "there's", "that's"] } ],
 ]
 suggest = ["whether"]
 examples = [
   { bad = "I don't know weather to go.", fix = "I don't know whether to go." },
   { bad = "Tell me weather or not you agree.", fix = "Tell me whether or not you agree." },
+  { bad = "I'm not sure weather he's coming.", fix = "I'm not sure whether he's coming." },
   { good = "I don't know whether to go." },
   { good = "We checked the weather or the news." },
   { good = "I know weather patterns well." },
@@ -1133,4 +1177,179 @@ examples = [
   { good = "We discussed about twenty proposals." },
   { good = "We discussed about a dozen ideas." },
   { good = "We had a discussion about the plan." },
+]
+
+[[rule]]
+id = "lay-lie"
+category = "usage"
+severity = "warning"
+fixable = true
+message = "\"Lie\" is to recline; \"lay\" takes an object: \"{suggestion}\"?"
+description = "\"Lay down\" with nothing being laid (\"I need to lay down for a while\") should be \"lie down\". Only after \"to\", a modal, or at the start of a command, because \"lay\" is also the past of \"lie\" (\"I lay down for a nap\")."
+
+[[rule.variant]]
+patterns = [
+  [ { words = ["to", "will", "can", "could", "should", "must", "might", "gonna", "wanna", "let's", "please", "don't", "i'll", "you'll", "we'll"] }, { word = "lay", mark = true }, { word = "down" }, { regex = "[.,!?;]|for|on|and|now|here|there|in|after|until|awhile|again|flat" } ],
+  [ { word = "lay", sentence_start = true, mark = true }, { word = "down" }, { regex = "[.,!?;]|for|on|and|now|here|there|in|after|until|awhile|again|flat" } ],
+]
+suggest = ["lie"]
+examples = [
+  { bad = "I need to lay down for a while.", fix = "I need to lie down for a while." },
+  { bad = "Lay down on the bed.", fix = "Lie down on the bed." },
+  { good = "I need to lie down for a while." },
+  { good = "Yesterday I lay down for a nap." },
+  { good = "You need to lay down the law." },
+  { good = "Lay down your weapons." },
+]
+
+[[rule.variant]]
+pattern = [ { word = "laying", mark = true }, { word = "down", min = 0, max = 1 }, { regex = "[.!?]|on|in|around|awake|still" }, { regex = "the|a|my|his|her|their|our|bed|[.!?]|awake" } ]
+suggest = ["lying"]
+antipatterns = [ [ { word = "laying" }, { word = "down" }, { pos = "DT|PRP\\$" } ] ]
+examples = [
+  { bad = "He was laying on the couch all day.", fix = "He was lying on the couch all day." },
+  { bad = "She was laying in bed.", fix = "She was lying in bed." },
+  { good = "He was lying on the couch all day." },
+  { good = "They are laying down the rules." },
+  { good = "The hens are laying eggs." },
+]
+
+[[rule]]
+id = "breath-breathe"
+category = "usage"
+severity = "error"
+fixable = true
+message = "The verb is \"breathe\"; \"breath\" is the noun."
+description = "\"Breath\" used as a verb: after \"to\", a modal, or a subject pronoun (\"I can't breath\"), or starting a command (\"Breath in\")."
+
+[[rule.variant]]
+patterns = [
+  [ { words = ["to", "can", "can't", "cannot", "could", "couldn't", "will", "won't", "should", "must", "don't", "didn't", "i", "we", "they", "you"] }, { pos = "RB", min = 0, max = 1 }, { word = "breath", mark = true } ],
+  [ { word = "breath", sentence_start = true, mark = true }, { words = ["in", "out", "deeply", "slowly"] } ],
+]
+suggest = ["breathe"]
+# "from breath to breath", "out of breath": the noun after a preposition.
+antipatterns = [ [ { word = "breath" }, { word = "to" }, { word = "breath" } ] ]
+examples = [
+  { bad = "I can't breath in here.", fix = "I can't breathe in here." },
+  { bad = "Breath in slowly.", fix = "Breathe in slowly." },
+  { bad = "Try to breath deeply.", fix = "Try to breathe deeply." },
+  { good = "I can't breathe in here." },
+  { good = "Take a deep breath." },
+  { good = "I was out of breath." },
+  { good = "Breath mints are on sale." },
+]
+
+[[rule]]
+id = "quite-quiet"
+category = "usage"
+severity = "warning"
+fixable = true
+message = "Did you mean \"quiet\" (not loud)?"
+description = "\"Quite\" (rather) where \"quiet\" (not loud) belongs: \"Please be quite.\", \"Keep quite about it\", \"quite in the library\"."
+
+[[rule.variant]]
+patterns = [
+  [ { lemma = ["be", "keep", "stay", "remain", "go", "fall"] }, { word = "quite", mark = true }, { pos = "[.,:!?]" } ],
+  [ { lemma = ["keep", "stay", "remain"] }, { word = "quite", mark = true }, { words = ["about", "and", "or", "for", "while", "during", "in"] } ],
+  [ { lemma = ["be", "keep", "stay", "remain"] }, { word = "quite", mark = true }, { words = ["in", "during"] }, { words = ["the", "this", "our", "my", "your", "their", "his", "her"] }, { words = ["library", "room", "house", "classroom", "class", "office", "hall", "building", "theater", "theatre", "car", "hospital", "church", "morning", "evening", "night", "meeting", "movie", "test", "exam", "lecture"] } ],
+  [ { word = "quite", mark = true }, { word = "please" } ],
+]
+suggest = ["quiet"]
+examples = [
+  { bad = "Please be quite in the library.", fix = "Please be quiet in the library." },
+  { bad = "Please be quite.", fix = "Please be quiet." },
+  { bad = "Keep quite about it.", fix = "Keep quiet about it." },
+  { bad = "Quite please!", fix = "Quiet please!" },
+  { good = "Please be quiet in the library." },
+  { good = "It was quite good." },
+  { good = "Keep quite still." },
+  { good = "I'm not quite sure." },
+  { good = "He was quite at home there." },
+  { good = "It is quite in line with the plan." },
+]
+
+[[rule]]
+id = "were-where"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Did you mean \"where\" (the place)?"
+description = "\"Were\" (the verb) where \"where\" belongs: after \"know\", \"wonder\", and the like before a clause (\"I don't know were I put it\"), before \"to\" + a verb, or opening a question (\"Were are you?\")."
+
+[[rule.variant]]
+patterns = [
+  [ { lemma = ["know", "wonder", "remember", "forget", "tell", "ask", "see", "sure", "idea", "show", "find", "guess", "care", "matter", "decide"] }, { word = "were", mark = true }, { words = ["i", "you", "he", "she", "we", "they", "it"] }, { pos = "VBD|VBP|VBZ|MD|(VBD|VBP|VBZ|MD)\\+RB", pos_not = "JJ.*|TO" } ],
+  [ { lemma = ["know", "wonder", "remember", "forget", "tell", "ask", "sure", "idea", "show", "decide"] }, { word = "were", mark = true }, { word = "to" }, { pos = "VB" } ],
+  [ { word = "were", sentence_start = true, mark = true }, { words = ["are", "is", "was", "were", "do", "does", "did", "can", "should", "will", "would", "have", "has"] } ],
+  [ { words = ["that's", "here's", "there's"] }, { word = "were", mark = true } ],
+]
+suggest = ["where"]
+examples = [
+  { bad = "I don't know were I put my keys.", fix = "I don't know where I put my keys." },
+  { bad = "Were are you going?", fix = "Where are you going?" },
+  { bad = "I don't know were to start.", fix = "I don't know where to start." },
+  { bad = "That's were we met.", fix = "That's where we met." },
+  { good = "I don't know where I put my keys." },
+  { good = "I knew they were tired." },
+  { good = "I know, were I you, I'd go." },
+  { good = "Were they happy?" },
+  { good = "I wonder if they were told." },
+]
+
+[[rule]]
+id = "advice-advise"
+category = "usage"
+severity = "error"
+fixable = true
+message = "Did you mean \"{suggestion}\"?"
+description = "\"Advise\" is the verb (\"I advise you to rest\"); \"advice\" is the noun (\"good advice\")."
+
+[[rule.variant]]
+pattern = [ { words = ["i", "we", "they", "would", "to", "strongly", "i'd", "we'd", "will", "can", "should"] }, { word = "advice", mark = true }, { words = ["you", "him", "her", "them", "me", "us", "everyone", "against"] } ]
+suggest = ["advise"]
+examples = [
+  { bad = "I advice you to rest.", fix = "I advise you to rest." },
+  { bad = "We strongly advice against it.", fix = "We strongly advise against it." },
+  { good = "I advise you to rest." },
+  { good = "Thanks for the advice." },
+  { good = "I gave advice to them." },
+]
+
+[[rule.variant]]
+pattern = [ { words = ["some", "good", "my", "your", "his", "her", "our", "their", "the", "any", "bad", "great", "legal", "medical", "expert", "much", "no", "for", "of"] }, { word = "advise", mark = true } ]
+suggest = ["advice"]
+examples = [
+  { bad = "Thanks for the advise.", fix = "Thanks for the advice." },
+  { bad = "She gave me some good advise.", fix = "She gave me some good advice." },
+  { good = "Please advise." },
+  { good = "We advise caution." },
+]
+
+[[rule]]
+id = "worse-worst"
+category = "usage"
+severity = "warning"
+fixable = true
+message = "Did you mean \"worst\" (the superlative)?"
+description = "\"The worse\" before a noun where the superlative is meant: \"the worse day of my life\", \"worse case scenario\". Comparing two (\"the worse of the two\", \"the worse option of the two\") is left alone."
+
+[[rule.variant]]
+patterns = [
+  [ { words = ["the", "my", "your", "his", "her", "our", "their"] }, { word = "worse", mark = true }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?", pos_not = "IN|RB|JJ.*" } ],
+  [ { word = "worse", mark = true }, { word = "case" }, { words = ["scenario", "scenarios"] } ],
+]
+suggest = ["worst"]
+antipatterns = [
+  [ { word = "worse" }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?" }, { word = "of" }, { words = ["the", "these", "those"] }, { word = "two" } ],
+  [ { word = "worse" }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?" }, { word = "of" }, { word = "both" } ],
+  [ { word = "worse" }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?" }, { word = "than" } ],
+]
+examples = [
+  { bad = "This is the worse day of my life.", fix = "This is the worst day of my life." },
+  { bad = "In the worse case scenario, we wait.", fix = "In the worst case scenario, we wait." },
+  { good = "This is the worst day of my life." },
+  { good = "It was the worse option of the two." },
+  { good = "It took a turn for the worse." },
+  { good = "He looked none the worse for wear." },
 ]

@@ -74,3 +74,4 @@ Docs: the files and sections changed.
 | 2026-12-20 | `clause_start` skips verb readings after a determiner or preposition | [engine](engine.md) | |
 | 2026-12-20 | The collective-noun guard applies only to subjects | [rules](rules.md) | |
 | 2026-12-20 | `missing-be` and `missing-to` | [rules](rules.md) | |
+| 2026-12-26 | Six new confusable rules, `ing-ed-adjective`, and where each stops | [rules](rules.md) | |

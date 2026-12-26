@@ -16,6 +16,8 @@ suggest = [""]
 antipatterns = [
   [ { word = "that" }, { word = "that" } ],
   [ { word = "had" }, { word = "had" } ],
+  # The article and then the letter: "a A on the test" is a-an's.
+  [ { word = "a", case_sensitive = true }, { word = "A", case_sensitive = true } ],
 ]
 examples = [
   { bad = "It was the the best.", fix = "It was the best." },

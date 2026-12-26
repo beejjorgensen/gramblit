@@ -52,3 +52,17 @@ Decision: two new default-on, fixable grammar rules.
 `subject-verb-basic` no longer reads *She very busy* as *he go* (it suggested *busies*).
 Why: both are frequent learner errors, and the frames are narrow enough to keep correct text clean: questions invert the pronoun (*Is he going?*), and only listed places and pronouns are checked (*go the distance*, *explain the rules*).
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-26: Six new confusable rules, `ing-ed-adjective`, and where each stops
+
+Decision: new default-on, fixable rules `lay-lie`, `breath-breathe`, `quite-quiet`, `were-where`, `advice-advise`, `worse-worst`, and `ing-ed-adjective`.
+Each fires only in a frame where the wrong word is almost never right: `lay-lie` only after *to*, a modal, or at the start of a command, because *lay* is also the past of *lie* (*I lay down for a nap*); `ing-ed-adjective` only with *I* or *we* and a preposition, because *I am boring* can be meant.
+`lay-lie` also flags *laying* + *on*/*in* + a noun phrase (*was laying in bed*), so *The hens were laying in the barn* is a known false positive: the error is far more common than the intransitive egg-laying reading.
+`verb-form` now flags *to* + *-ing* after *going* or *want* (*going to buying*), but not after *used*, since *used to working* is right; and *suggested to* + a verb only outside the passive (*It is suggested to restart* is common in instructions).
+`missing-to` flags *want*/*need* + a listed plain verb, without *be*, since modal *need* takes it (*no special care need be taken*).
+A capital *A* after a lowercase word is the letter, so *an A on the test* is clean and *a A* is `a-an`'s, not `repeated-word`'s.
+*evidences* stays a known miss: it's also a verb, so it can't go in `irregular-forms`.
+This refines the 2026-12-20 entry "Common errors win over rare correct readings in confusable rules".
+*These kind of things* stays clean, as that entry says.
+Why: auto-fix round 4 found these among the most common misses, and a before/after run on 78,000 words of READMEs and license text added one false positive (fixed: *need be*) and removed four (*an* before a letter).
+Docs: rule-catalog.md (on by default).
