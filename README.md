@@ -19,6 +19,9 @@ For each fix-up pass, I have it generate 100 bad grammar examples, run against t
 |  1  |             39% |              1% |
 |  2  |             23% |              0% |
 |  3  |             37% |              1% |
+|  4  |             53% |              1% |
+|  5  |             22% |              1% |
+|  6  |             21% |              0% |
 
 I'll keep running them to see if we're realizing any general gain in accuracy.
 
