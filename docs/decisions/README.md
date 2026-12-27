@@ -78,3 +78,4 @@ Docs: the files and sections changed.
 | 2026-12-26 | Narrower frames for verbs that are also nouns, and `will-in-time-clause` | [rules](rules.md) | |
 | 2026-12-26 | Question phrases, "lots of", and a comparative before a time word | [rules](rules.md) | |
 | 2026-12-26 | Curated comparatives that Moby lists as other words | [lexicon](lexicon.md) | |
+| 2026-12-27 | Fixable means safe on common correct text | [rules](rules.md) | |

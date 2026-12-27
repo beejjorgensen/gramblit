@@ -89,6 +89,7 @@ Each one ends with a binary that builds and passes the AGENTS.md checks.
   - [x] a. 100 new `errors.txt` lines, 79 caught before and 95 after; 23 new `clean.txt` lines
   - [x] b. Lexicon: comparative readings for 19 words Moby lists as other words (*warmer*, *cooler*, *cleaner*, *closer*, *quieter*)
   - [x] c. Broader rules: *How long have she*, *What was they*, *Why is the kids*, *Where is the keys*, *what time it start*, *The police is*, *Everyone of us have*, *The baby cry every*, *There is lots of reasons*, *must finished*, *Who did you went with*, *raised it's prices*, *warmer today then yesterday*, *the park, than we got*, *seem to effect him*, *she still don't*, *boring during*
+- [x] 27. Review of rounds 9–11: false positives on common correct text fixed in nine rules (*I was worrying about you*, *a turn for the worse last year*, *the friend I wanted to introduce you to.*, *what I could to help*, *Who has the keys?*, *My friend request to her*, *I see you're friends with Bob*), with 41 new `clean.txt` lines; *see you're new house* is a known miss again
 
 ## Open to-dos
 

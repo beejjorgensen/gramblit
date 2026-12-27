@@ -317,13 +317,15 @@ examples = [ { bad = "You're car is red.", fix = "Your car is red." }, { good = 
 [[rule.variant]]
 patterns = [
   [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among", "for", "in", "on", "by"] }, { word = "you're", mark = true }, { pos = "JJ.*|NN.*" } ],
-  [ { lemma = ["find", "lose", "forget", "bring", "grab", "wash", "brush", "pack", "fix", "park", "sell", "borrow", "clean", "need", "see", "meet", "visit", "use", "like", "check"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*" } ],
+  [ { lemma = ["find", "lose", "forget", "bring", "grab", "wash", "brush", "pack", "fix", "park", "sell", "borrow", "clean", "need", "meet", "visit", "use", "check"] }, { word = "you're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*" } ],
 ]
 suggest = ["your"]
 antipatterns = [ [ { word = "you're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together"] } ] ]
 examples = [
   { bad = "I can't find you're keys anywhere.", fix = "I can't find your keys anywhere." },
-  { bad = "I can't wait to see you're new house.", fix = "I can't wait to see your new house." },
+  # Not "see" or "like", which take a clause: "I see you're friends with Bob", "It's like you're family".
+  { good = "I see you're friends with Bob." },
+  { good = "It's like you're family to me." },
   { good = "I see you're new here." },
   { good = "I see you're home." },
   { bad = "Say hi to you're mom.", fix = "Say hi to your mom." },
@@ -353,11 +355,14 @@ examples = [
 [[rule.variant]]
 pattern = [ { lemma = ["thank", "thanks"] }, { word = "you", min = 0, max = 1 }, { word = "for" }, { word = "you", mark = true }, { pos = "NN|NNS", pos_not = "PRP.*|DT|IN|RB|JJ.*" } ]
 suggest = ["your"]
+# "you" + a word naming the group: "Thank you for you guys coming".
+antipatterns = [ [ { word = "you" }, { words = ["guys", "people", "folks", "kids", "girls", "boys", "ladies", "lot", "two", "three", "all", "both"] } ] ]
 examples = [
   { bad = "Thanks for you help.", fix = "Thanks for your help." },
   { bad = "Thank you for you time.", fix = "Thank you for your time." },
   { good = "Thanks for your help." },
   { good = "Thanks for you all coming." },
+  { good = "Thank you for you guys coming." },
 ]
 
 # "your" + an adverb that can't start a noun phrase: "I hope your also happy."
@@ -507,7 +512,7 @@ examples = [
 [[rule.variant]]
 patterns = [
   [ { words = ["of", "with", "to", "into", "onto", "from", "at", "without", "through", "about", "behind", "under", "during", "against", "between", "toward", "towards", "among", "for", "in", "on", "by"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
-  [ { lemma = ["find", "lose", "forget", "bring", "sell", "buy", "fix", "park", "clean", "pack", "paint", "visit", "miss", "share", "wash", "grab", "borrow", "brush", "leave", "see", "meet", "use", "like"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
+  [ { lemma = ["lose", "forget", "bring", "sell", "buy", "fix", "park", "clean", "pack", "paint", "visit", "miss", "share", "wash", "grab", "borrow", "brush", "leave", "meet", "use"] }, { word = "they're", mark = true }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NN.*", pos_not = "JJ.*|RB|VBN|VBG|DT|PRP.*|IN" } ],
 ]
 suggest = ["their"]
 antipatterns = [ [ { word = "they're" }, { words = ["right", "fine", "welcome", "home", "back", "done", "safe", "alone", "together", "here", "there"] } ] ]
@@ -516,6 +521,10 @@ examples = [
   { bad = "I went with they're kids.", fix = "I went with their kids." },
   { bad = "The kids left they're toys in the yard.", fix = "The kids left their toys in the yard." },
   { good = "I see they're new here." },
+  # Not "see", "like", or "find", which take a clause.
+  { good = "I see they're friends now." },
+  { good = "It's like they're family." },
+  { good = "You'll find they're experts." },
   { good = "My parents sold their house." },
   { good = "You'll find they're cheap." },
   { good = "I'm happy for they're here." },
@@ -851,9 +860,10 @@ suggest = ["too"]
 examples = [ { bad = "Me to!", fix = "Me too!" }, { good = "Me too!" }, { good = "Give it to me." } ]
 
 # "I want to come with you to.": "too" (also) ending the sentence after an object pronoun.
-# Not after "it" ("What did you compare it to?") or before a question mark.
+# Only after "with", "love", "miss", or "thank" + the pronoun: a stranded preposition is common
+# otherwise ("the friend I wanted to introduce you to."). Not before a question mark.
 [[rule.variant]]
-pattern = [ { words = ["you", "me", "him", "her", "them", "us"] }, { word = "to", mark = true, sentence_end = true }, { regex = "[.!]" } ]
+pattern = [ { lemma = ["with", "love", "miss", "thank"] }, { words = ["you", "me", "him", "her", "them", "us"] }, { word = "to", mark = true, sentence_end = true }, { regex = "[.!]" } ]
 suggest = ["too"]
 examples = [
   { bad = "I want to come with you to.", fix = "I want to come with you too." },
@@ -861,6 +871,9 @@ examples = [
   { good = "I want to come with you too." },
   { good = "Who did you give it to?" },
   { good = "Which one are you referring to?" },
+  { good = "Here is the friend I wanted to introduce you to." },
+  { good = "These are the people I sent them to." },
+  { bad = "We miss you to.", fix = "We miss you too." },
 ]
 
 [[rule]]
@@ -1296,7 +1309,11 @@ patterns = [
   [ { words = ["to", "will", "can", "could", "should", "must", "might", "gonna", "wanna", "let's", "please", "don't", "i'll", "you'll", "we'll"] }, { word = "lay", mark = true }, { words = ["in", "on", "around", "by", "under", "beside", "next"] }, { words = ["the", "a", "my", "his", "her", "their", "our", "your", "bed"] }, { pos = "JJ.*", min = 0, max = 1 }, { pos = "NN.*", pos_not = "VB.*" } ],
 ]
 suggest = ["lie"]
-antipatterns = [ [ { word = "lay" }, { word = "on" }, { word = "the" }, { words = ["charm", "pressure"] } ] ]
+antipatterns = [
+  [ { word = "lay" }, { word = "on" }, { word = "the" }, { words = ["charm", "pressure"] } ],
+  # "lay in" is also to stock up: "lay in a supply of firewood".
+  [ { word = "lay" }, { word = "in" }, { words = ["a", "some", "the", "our", "their", "your", "my"] }, { pos = "JJ.*", min = 0, max = 1 }, { words = ["supply", "supplies", "stock", "stocks", "store", "stores", "provisions", "food", "firewood"] } ],
+]
 examples = [
   { bad = "I need to lay down for a while.", fix = "I need to lie down for a while." },
   { bad = "Lay down on the bed.", fix = "Lie down on the bed." },
@@ -1306,9 +1323,13 @@ examples = [
   { good = "Yesterday I lay down for a nap." },
   { good = "You need to lay down the law." },
   { good = "Lay down your weapons." },
+  { good = "We need to lay in a supply of firewood." },
 ]
 
+# Not fixable: "laying" is also right with an object left out ("The hens were laying in the
+# barn", "Workers were laying in the new cable").
 [[rule.variant]]
+fixable = false
 pattern = [ { word = "laying", mark = true }, { word = "down", min = 0, max = 1 }, { regex = "[.!?]|on|in|around|awake|still" }, { regex = "the|a|my|his|her|their|our|bed|[.!?]|awake" } ]
 suggest = ["lying"]
 antipatterns = [ [ { word = "laying" }, { word = "down" }, { pos = "DT|PRP\\$" } ] ]
@@ -1335,7 +1356,12 @@ patterns = [
 ]
 suggest = ["breathe"]
 # "from breath to breath", "out of breath": the noun after a preposition.
-antipatterns = [ [ { word = "breath" }, { word = "to" }, { word = "breath" } ] ]
+# "attention to breath", "listened to breath sounds": the noun after "to".
+antipatterns = [
+  [ { word = "breath" }, { word = "to" }, { word = "breath" } ],
+  [ { words = ["attention", "back", "return", "returns", "returning", "awareness", "close"] }, { word = "to" }, { word = "breath" } ],
+  [ { word = "breath" }, { words = ["sounds", "sound", "work", "rate", "control", "mints", "test", "tests", "awareness", "count", "spray"] } ],
+]
 examples = [
   { bad = "I can't breath in here.", fix = "I can't breathe in here." },
   { bad = "Breath in slowly.", fix = "Breathe in slowly." },
@@ -1344,6 +1370,8 @@ examples = [
   { good = "Take a deep breath." },
   { good = "I was out of breath." },
   { good = "Breath mints are on sale." },
+  { good = "Bring your attention to breath and let thoughts pass." },
+  { good = "The nurse listened to breath sounds." },
 ]
 
 [[rule]]
@@ -1362,6 +1390,8 @@ patterns = [
   [ { word = "quite", mark = true }, { word = "please" } ],
 ]
 suggest = ["quiet"]
+# "quite, quite lovely": the repeated intensifier.
+antipatterns = [ [ { word = "quite" }, { regex = "," }, { word = "quite" } ] ]
 examples = [
   { bad = "Please be quite in the library.", fix = "Please be quiet in the library." },
   { bad = "Please be quite.", fix = "Please be quiet." },
@@ -1373,6 +1403,7 @@ examples = [
   { good = "I'm not quite sure." },
   { good = "He was quite at home there." },
   { good = "It is quite in line with the plan." },
+  { good = "It was quite, quite lovely." },
 ]
 
 [[rule]]
@@ -1423,12 +1454,14 @@ examples = [
 ]
 
 [[rule.variant]]
-pattern = [ { words = ["some", "good", "my", "your", "his", "her", "our", "their", "the", "any", "bad", "great", "legal", "medical", "expert", "much", "no", "for", "of"] }, { word = "advise", mark = true } ]
+# Not "her": also the object ("I heard her advise the client").
+pattern = [ { words = ["some", "good", "my", "your", "his", "our", "their", "the", "any", "bad", "great", "legal", "medical", "expert", "much", "no", "for", "of"] }, { word = "advise", mark = true } ]
 suggest = ["advice"]
 examples = [
   { bad = "Thanks for the advise.", fix = "Thanks for the advice." },
   { bad = "She gave me some good advise.", fix = "She gave me some good advice." },
   { good = "Please advise." },
+  { good = "I heard her advise the client." },
   { good = "We advise caution." },
 ]
 
@@ -1447,6 +1480,8 @@ patterns = [
 ]
 suggest = ["worst"]
 antipatterns = [
+  # "a turn for the worse last year": the idiom, then a time phrase.
+  [ { word = "for" }, { word = "the" }, { word = "worse" } ],
   [ { word = "worse" }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?" }, { word = "of" }, { words = ["the", "these", "those"] }, { word = "two" } ],
   [ { word = "worse" }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?" }, { word = "of" }, { word = "both" } ],
   [ { word = "worse" }, { pos = "JJ", min = 0, max = 1 }, { pos = "NNS?" }, { word = "than" } ],
@@ -1457,5 +1492,7 @@ examples = [
   { good = "This is the worst day of my life." },
   { good = "It was the worse option of the two." },
   { good = "It took a turn for the worse." },
+  { good = "His health took a turn for the worse last year." },
+  { good = "Things changed for the worse this week." },
   { good = "He looked none the worse for wear." },
 ]

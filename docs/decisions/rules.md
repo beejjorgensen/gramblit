@@ -92,3 +92,15 @@ This refines the 2026-12-20 entry "There's a lot of + a plural", whose antipatte
 *The bus leave at seven* stays a known miss: a noun that isn't a person + a verb that's also a noun can be a compound (*the bus stop at the corner*).
 Why: auto-fix round 6 found these among the most common misses.
 Docs: rule-catalog.md (on by default).
+
+## 2026-12-27: Fixable means safe on common correct text
+
+Decision: a review of auto-fix rounds 4–6 found that their rules were tuned only against corrected versions of their own errors, so several fired on common correct English; each is narrowed rather than turned off.
+The `laying` variant of `lay-lie` is no longer fixable: *The hens were laying in the barn* stays a known false positive, as the round-4 entry says, but `--write` no longer rewrites it, per [rule-catalog.md § Adding](../rule-catalog.md#adding-to-this-catalog).
+`ing-ed-adjective` drops *worrying* and *tiring*, which are progressive verbs (*I was worrying about you*, *I'm tiring of his excuses*).
+`to-too` reads a sentence-final *to* as *too* only after *with*, *love*, *miss*, or *thank* + a pronoun, because a stranded preposition is common (*the friend I wanted to introduce you to.*).
+`your-youre` drops *see* and *like*, and the *they're* object variant drops *see*, *like*, and *find*, because they take a clause (*I see you're friends with Bob*, *You'll find they're experts*); *see you're new house* is a known miss again.
+`noun-verb-agreement` drops *friend*, *doctor*, *coach*, and *child* from its person nouns, since they start compounds (*friend request*, *child support*), and lists compound heads for the rest (*father figure*, *manager review*); this refines yesterday's entry on verbs that are also nouns.
+Smaller exceptions: *for the worse* in `worse-worst`, an elliptical modal (*what I could to help*) in `verb-form`, *has* as a main verb (*Who has the keys?*) in `subject-verb-basic`, object *her* in `advice-advise`, *attention to breath* in `breath-breathe`, *lay in a supply* in `lay-lie`, *quite, quite* in `quite-quiet`, and *you guys* in `your-youre`.
+Why: a fixable rule must be safe to apply without a human looking, and a false positive on everyday text costs more than the miss it trades for.
+Docs: rule-catalog.md.

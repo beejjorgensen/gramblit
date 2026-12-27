@@ -16,7 +16,7 @@ The rule files hold the authoritative examples, which `--test-rules` runs.
 | `repeated-word` | typo | error | yes | pattern (`same_as`) | *the the* → *the* |
 | `could-of` | grammar | error | yes | phrases | *could of* → *could have* |
 | `its-its` | usage | error | no | variants | *its raining*, *its gone*, *Its time to*, *Its getting late* → *it's*; *it's tail*, *all of it's leaves*, *raised it's prices* → *its* |
-| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right*, *If your tired,*, *I hope your back soon*, *sure your okay* → *you're*; *Thanks for you help* → *your*; *You're car is*, *find you're keys*, *Thanks for you're help*, *see you're new house*, *Is this you're coat?*, *Is that you're dog?* → *Your* |
+| `your-youre` | usage | error | no | variants | *your welcome*, *your done*, *Your late.*, *I think your right*, *If your tired,*, *I hope your back soon*, *sure your okay* → *you're*; *Thanks for you help* → *your*; *You're car is*, *find you're keys*, *Thanks for you're help*, *Is this you're coat?*, *Is that you're dog?* → *Your* |
 | `their-there-theyre` | usage | error | no | variants | *their is*, *over their.*, *over their by the fence* → *there*; *there car*, *left there backpacks*, *sold they're house*, *left they're toys* → *their*; *There going*, *I think there coming*, *Their coming over* → *They're* |
 | `then-than` | usage | error | no | variants | *bigger then*, *more expensive then*, *warmer today then yesterday* → *than*; *and than went*, *the park, than we got* → *then* |
 | `less-fewer` | usage | info | yes | pattern | *less friends* → *fewer friends* |

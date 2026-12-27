@@ -567,7 +567,7 @@ examples = [
 
 # Plural with no -s: "The police is looking", "The people is".
 [[rule.variant]]
-pattern = [ { words = ["the", "these", "those", "many", "some", "local", "most"] }, { words = ["police", "people", "cattle"] }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", mark = true } ]
+pattern = [ { words = ["the", "these", "those", "many", "some", "local", "most"] }, { words = ["police", "people", "cattle"] }, { pos = "RB", min = 0, max = 1 }, { verb_number = "singular", pos_not = "NNS", mark = true } ]
 suggest = ["{4:plural_verb}"]
 message = "\"{2}\" is plural: use \"{suggestion}\"."
 examples = [
@@ -575,6 +575,7 @@ examples = [
   { bad = "The people was angry.", fix = "The people were angry." },
   { good = "The police are looking for the driver." },
   { good = "The people's choice was clear." },
+  { good = "The police checks were thorough." },
 ]
 
 # "I hope you has": "you" after a verb that takes a clause.
@@ -799,9 +800,16 @@ examples = [
 message = "\"{3}\" doesn't agree with \"{6}\": use \"{suggestion}\"."
 pattern = [ { words = ["how", "what", "why", "where", "when", "which", "who"], sentence_start = true }, { pos = "NN|JJ|RB", min = 0, max = 1 }, { words = ["is", "was", "isn't", "wasn't", "has", "hasn't"], mark = true }, { words = ["the", "my", "your", "his", "her", "our", "their", "these", "those"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS", pos_not = "NN|NNP.*|JJ.*" }, { pos = "VBG|VBN|JJ.*|RB|\\.", pos_not = "NN.*" } ]
 suggest = ["{3:plural_verb}"]
-antipatterns = [ [ { words = ["news", "series", "species", "means", "physics", "mathematics", "economics", "politics", "athletics", "ethics", "headquarters"] } ] ]
+antipatterns = [
+  [ { words = ["news", "series", "species", "means", "physics", "mathematics", "economics", "politics", "athletics", "ethics", "headquarters"] } ],
+  # "has" as the main verb, with "who" or "which" as the subject: "Who has the keys?"
+  [ { words = ["has", "hasn't"] }, { words = ["the", "my", "your", "his", "her", "our", "their", "these", "those"] }, { pos = "JJ.*", min = 0, max = 2 }, { pos = "NNS" }, { pos = "VBN", not = true } ],
+]
 examples = [
   { bad = "Why is the kids still awake?", fix = "Why are the kids still awake?" },
+  { bad = "What has the boys done?", fix = "What have the boys done?" },
+  { good = "Who has the keys?" },
+  { good = "Which has the lower prices?" },
   { bad = "Where is the keys?", fix = "Where are the keys?" },
   { good = "Why are the kids still awake?" },
   { good = "Where is the news?" },
@@ -963,15 +971,18 @@ examples = [
   { good = "If the cat were here, it would be fine." },
 ]
 
-# A person noun can't start a compound with a verb, so the verb may also be a noun when a
-# preposition, object, or adverb follows: "My sister work at the hospital".
+# A person noun seldom starts a compound with a verb, so the verb may also be a noun when a
+# preposition, object, or adverb follows: "My sister work at the hospital". Left out: nouns that
+# often do start one ("friend request", "doctor visit", "coach trip", "child support").
 [[rule.variant]]
 patterns = [
-  [ { words = ["a", "an", "this", "that", "each", "every", "another", "the", "my", "your", "his", "her", "its", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["sister", "brother", "mom", "dad", "mother", "father", "friend", "boss", "wife", "husband", "son", "daughter", "aunt", "uncle", "cousin", "neighbor", "neighbour", "teacher", "manager", "roommate", "girlfriend", "boyfriend", "grandmother", "grandfather", "grandma", "grandpa", "coworker", "colleague", "partner", "doctor", "coach"] }, { verb_number = "plural", pos_not = "JJ.*", mark = true }, { pos = "IN|TO|DT|PRP\\$|RB", pos_not = "NN.*|JJ.*|VB.*" } ],
+  [ { words = ["a", "an", "this", "that", "each", "every", "another", "the", "my", "your", "his", "her", "its", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["sister", "brother", "mom", "dad", "mother", "father", "boss", "wife", "husband", "son", "daughter", "aunt", "uncle", "cousin", "neighbor", "neighbour", "teacher", "manager", "roommate", "girlfriend", "boyfriend", "grandmother", "grandfather", "grandma", "grandpa", "coworker", "colleague", "partner"] }, { verb_number = "plural", pos_not = "JJ.*", mark = true }, { pos = "IN|TO|DT|PRP\\$|RB", pos_not = "NN.*|JJ.*|VB.*" } ],
   # Young ones too, but only before an object or adverb: "The baby cry every time" (not "The baby shower at").
-  [ { words = ["a", "an", "this", "that", "the", "my", "your", "his", "her", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["baby", "kid", "child", "toddler", "puppy", "kitten"] }, { verb_number = "plural", pos_not = "JJ.*", mark = true }, { pos = "DT|PRP\\$|RB", pos_not = "NN.*|JJ.*|VB.*|IN" } ],
+  [ { words = ["a", "an", "this", "that", "the", "my", "your", "his", "her", "our", "their"], clause_start = true }, { pos = "JJ.*", min = 0, max = 2 }, { words = ["baby", "kid", "toddler", "puppy", "kitten"] }, { verb_number = "plural", pos_not = "JJ.*", mark = true }, { pos = "DT|PRP\\$|RB", pos_not = "NN.*|JJ.*|VB.*|IN" } ],
 ]
 suggest = ["{4:singular_verb}"]
+# Compounds that the remaining nouns do start: "the manager review on Friday", "a father figure to".
+antipatterns = [ [ { words = ["sister", "brother", "mom", "dad", "mother", "father", "boss", "wife", "husband", "son", "daughter", "aunt", "uncle", "cousin", "neighbor", "neighbour", "teacher", "manager", "roommate", "girlfriend", "boyfriend", "grandmother", "grandfather", "grandma", "grandpa", "coworker", "colleague", "partner", "baby", "kid", "toddler", "puppy", "kitten"] }, { words = ["request", "visit", "trip", "support", "figure", "review", "ship", "circle", "group", "list", "call", "check", "talk", "boom", "care", "proof", "step", "sit", "sitting"] } ] ]
 examples = [
   { bad = "My sister work at the hospital on weekends.", fix = "My sister works at the hospital on weekends." },
   { bad = "My dad cook every Sunday.", fix = "My dad cooks every Sunday." },
@@ -980,6 +991,11 @@ examples = [
   { good = "My sister works at the hospital on weekends." },
   { good = "My friend request was denied." },
   { good = "The teacher training at the school was useful." },
+  { good = "My friend request to her was ignored." },
+  { good = "The doctor visit at noon went fine." },
+  { good = "The coach trip to Paris was fun." },
+  { good = "My child support this month was late." },
+  { good = "The manager review on Friday went well." },
 ]
 
 # A frequency adverb rules out a compound noun, so the verb may also be a noun: "Our dog always bark".
@@ -1923,9 +1939,15 @@ pattern = [
 ]
 suggest = [""]
 message = "\"{1}\" takes a plain verb: drop \"to\"."
-antipatterns = [ [ { word = "can", pos = "NN" }, { word = "to", skip = 0 } ] ]
+antipatterns = [
+  [ { word = "can", pos = "NN" }, { word = "to", skip = 0 } ],
+  # An elliptical modal, its verb left out: "I did what I could to help", "as fast as she could to".
+  [ { words = ["what", "as", "everything", "all", "anything", "whatever", "much", "best", "than", "where", "wherever"] }, { pos = "PRP|DT|NN.*", min = 1, max = 2 }, { words = ["can", "could", "would", "might", "should", "must"] }, { word = "to" } ],
+]
 examples = [
   { bad = "He must to finish the report today.", fix = "He must finish the report today." },
+  { good = "I did what I could to help." },
+  { good = "She ran as fast as she could to catch the bus." },
   { bad = "I can't to swim.", fix = "I can't swim." },
   { good = "He must finish the report today." },
   { good = "He had to go." },
@@ -2214,7 +2236,7 @@ message = "Use \"{suggestion}\" for how you feel; \"{4}\" describes what causes 
 description = "\"I am exciting about\", \"I'm interesting in\": an -ing adjective (what causes the feeling) where the -ed one (how the speaker feels) belongs. Only with \"I\" or \"we\" and a preposition after, since \"I am boring\" can be meant."
 
 [[rule.variant]]
-pattern = [ { words = ["i", "we"] }, { words = ["am", "was", "were", "are", "feel", "felt", "get", "got"] }, { words = ["very", "so", "really", "too", "extremely", "quite", "always", "not", "getting", "never", "also"], min = 0, max = 1 }, { words = ["exciting", "interesting", "boring", "tiring", "confusing", "annoying", "worrying", "frightening", "terrifying", "embarrassing", "disappointing", "surprising", "exhausting"], mark = true }, { words = ["about", "in", "with", "by", "of", "during"] } ]
+pattern = [ { words = ["i", "we"] }, { words = ["am", "was", "were", "are", "feel", "felt", "get", "got"] }, { words = ["very", "so", "really", "too", "extremely", "quite", "always", "not", "getting", "never", "also"], min = 0, max = 1 }, { words = ["exciting", "interesting", "boring", "confusing", "annoying", "frightening", "terrifying", "embarrassing", "disappointing", "surprising", "exhausting"], mark = true }, { words = ["about", "in", "with", "by", "of", "during"] } ]
 suggest = ["{4:past_participle}"]
 antipatterns = [
   [ { word = "interesting" }, { word = "in" }, { word = "person" } ],
@@ -2228,11 +2250,14 @@ examples = [
   { good = "I was boring in meetings." },
   { good = "The trip is exciting." },
   { good = "I find it interesting." },
+  # Progressive verbs, not adjectives.
+  { good = "I was worrying about you all night." },
+  { good = "I'm tiring of his excuses." },
 ]
 
 # The same after a contraction: "I'm interesting in".
 [[rule.variant]]
-pattern = [ { regex = "i'm|we're" }, { words = ["very", "so", "really", "too", "extremely", "quite", "always", "not", "getting", "never", "also"], min = 0, max = 1 }, { words = ["exciting", "interesting", "boring", "tiring", "confusing", "annoying", "worrying", "frightening", "terrifying", "embarrassing", "disappointing", "surprising", "exhausting"], mark = true }, { words = ["about", "in", "with", "by", "of"] } ]
+pattern = [ { regex = "i'm|we're" }, { words = ["very", "so", "really", "too", "extremely", "quite", "always", "not", "getting", "never", "also"], min = 0, max = 1 }, { words = ["exciting", "interesting", "boring", "confusing", "annoying", "frightening", "terrifying", "embarrassing", "disappointing", "surprising", "exhausting"], mark = true }, { words = ["about", "in", "with", "by", "of"] } ]
 suggest = ["{3:past_participle}"]
 message = "Use \"{suggestion}\" for how you feel; \"{3}\" describes what causes it."
 antipatterns = [
@@ -2242,6 +2267,7 @@ antipatterns = [
 examples = [
   { bad = "I'm interesting in learning Spanish.", fix = "I'm interested in learning Spanish." },
   { good = "I'm boring in meetings." },
+  { good = "I'm not worrying about it." },
 ]
 
 [[rule]]

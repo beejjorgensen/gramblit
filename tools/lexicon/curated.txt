@@ -1674,7 +1674,7 @@ whole	whole	JJ
 true	true	JJ
 
 # Regular comparatives that Moby also lists as another word ("a warmer", "a cleaner"), so the
-# generator leaves them alone. Each keeps its Moby readings and gains the comparative.
+# generator leaves them alone. Each keeps its real Moby readings and gains the comparative.
 warmer	warmer	NN
 warmer	warm	JJR
 cooler	cooler	NN
